@@ -36,9 +36,12 @@ const tabs = [
   </noscript>
 
   <!-- 未登录：登录 / 注册 -->
-  <div id="account-auth" class="mx-auto hidden max-w-md px-4 pt-14 pb-16 sm:px-6 sm:pt-20">
-    <div class="rounded-xl border border-line bg-surface p-6 sm:p-8">
-      <div class="flex gap-6 border-b border-line" role="tablist">
+  <div id="account-auth" class="archive-container hidden py-12 sm:py-20">
+    <div class="mx-auto max-w-xl border-y border-ink py-8 sm:px-8">
+      <p class="mono-label text-muted">Aglaia / Account</p>
+      <h1 class="display-title mt-4 text-4xl sm:text-5xl">{en ? "Keep your work and conversations together." : "把作品、方法与交流，放在一起。"}</h1>
+      <p class="mt-4 text-[15px] leading-relaxed text-ink2">{en ? "One account for publishing, saving useful references, following creators and direct messages." : "一个账号即可发布作品、收藏参考、关注创作者并收发私信。"}</p>
+      <div class="mt-8 flex gap-6 border-b border-line" role="tablist">
         <button id="tab-login" type="button" role="tab" class="-mb-px border-b-2 border-ink px-1 pb-3 font-semibold">{a.loginTab}</button>
         <button id="tab-register" type="button" role="tab" class="-mb-px border-b-2 border-transparent px-1 pb-3 text-ink2">{a.signupTab}</button>
       </div>
@@ -79,7 +82,8 @@ const tabs = [
         </div>
         <div>
           <label for="reg-password" class={labelCls}>{a.password}</label>
-          <input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder={a.passwordPlaceholder} class={inputCls} />
+          <input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder={a.passwordPlaceholder} class={inputCls} aria-describedby="reg-password-strength" />
+          <p id="reg-password-strength" class="mt-2 text-xs text-muted">{en ? "Use at least 8 characters; a mix of letters, numbers and symbols is stronger." : "至少 8 位；混合字母、数字和符号会更安全。"}</p>
           <p id="reg-password-err" class={errCls}></p>
         </div>
         <div>
@@ -93,18 +97,24 @@ const tabs = [
   </div>
 
   <!-- 已登录：个人页（微博 / 成熟论坛式的壳；社区未上线，五个 tab 全部是空状态，不放假数据） -->
-  <div id="account-profile" class="mx-auto hidden max-w-2xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16">
-    <div class="flex items-start gap-5">
-      <img id="profile-avatar" src="" alt="" width="96" height="96" class="h-24 w-24 shrink-0 rounded-full object-cover" />
+  <div id="account-profile" class="archive-container hidden py-12 sm:py-16">
+    <div class="flex flex-col gap-6 border-b border-ink pb-8 sm:flex-row sm:items-start">
+      <img id="profile-avatar" src="/brand/avatars/original.webp" alt="" width="96" height="96" class="h-24 w-24 shrink-0 rounded-full object-cover" />
       <div class="min-w-0 flex-1">
-        <h1 id="profile-nickname" class="truncate text-2xl font-bold tracking-tight"></h1>
+        <p class="mono-label text-muted">Creator profile</p>
+        <h1 id="profile-nickname" class="display-title mt-2 truncate text-4xl"></h1>
         <p class="mt-1 text-sm text-muted"><span>{a.joined}</span> <span id="profile-joined"></span></p>
         <p id="profile-bio" class="mt-3 leading-relaxed text-ink2"></p>
       </div>
       <a href={settingsHref} class="shrink-0 rounded-md border border-linestrong px-3.5 py-1.5 text-sm font-medium hover:bg-subtle">{a.settings}</a>
     </div>
 
-    <div class="mt-10 flex gap-1 overflow-x-auto border-b border-line" role="tablist">
+    <div id="profile-stats" class="mt-6 grid grid-cols-3 gap-4 border-b border-line pb-6 sm:max-w-xl">
+      <div><span class="font-mono text-2xl" data-activity-count="posts">—</span><span class="ml-2 text-sm text-muted">{a.tabPosts}</span></div>
+      <div><span class="font-mono text-2xl" data-activity-count="following">—</span><span class="ml-2 text-sm text-muted">{a.tabFollowing}</span></div>
+      <div><span class="font-mono text-2xl" data-activity-count="followers">—</span><span class="ml-2 text-sm text-muted">{a.tabFollowers}</span></div>
+    </div>
+    <div class="mt-8 flex gap-1 overflow-x-auto border-b border-line" role="tablist">
       {tabs.map((t, i) => (
         <button
           type="button"
@@ -116,9 +126,8 @@ const tabs = [
       ))}
     </div>
     {tabs.map((t, i) => (
-      <div data-profile-panel={t.key} class={i === 0 ? "py-16 text-center" : "hidden py-16 text-center"}>
-        <p class="text-muted">{t.empty}</p>
-        <p class="mt-2 text-sm text-muted">{a.communitySoon}</p>
+      <div data-profile-panel={t.key} data-empty={t.empty} class={i === 0 ? "py-8" : "hidden py-8"}>
+        <div data-activity-list={t.key}><p class="text-muted">{a.loading}</p></div>
       </div>
     ))}
   </div>
@@ -126,6 +135,7 @@ const tabs = [
   <script>
     import { ApiError, getMe, login, register, uploadAvatar, formatDate, initialAvatar, notifyAuthChanged } from "../lib/account-client";
     import { initAvatarPicker } from "../lib/avatar-picker";
+    import { getActivity } from "../lib/community-client";
     import { dict } from "../lib/i18n";
 
     // 注意：不能用 define:vars 传文案——带 define:vars 的脚本会被 Astro 内联成经典脚本，无法使用 import。
@@ -155,8 +165,9 @@ const tabs = [
     function setErr(id, msg) {
       const el = $(id);
       if (!el) return;
-      if (msg) { el.textContent = msg; el.classList.remove("hidden"); }
-      else { el.textContent = ""; el.classList.add("hidden"); }
+      const input = $(id.replace(/-err$/, ""));
+      if (msg) { el.textContent = msg; el.classList.remove("hidden"); input?.setAttribute("aria-invalid", "true"); }
+      else { el.textContent = ""; el.classList.add("hidden"); input?.removeAttribute("aria-invalid"); }
     }
 
     function switchTab(tab) {
@@ -180,6 +191,21 @@ const tabs = [
     }
     tabLoginBtn?.addEventListener("click", () => switchTab("login"));
     tabRegisterBtn?.addEventListener("click", () => switchTab("register"));
+    $("reg-password")?.addEventListener("input", (event) => {
+      const value = event.target.value;
+      let score = Math.min(3, Math.floor(value.length / 6));
+      if (/[a-zA-Z]/.test(value) && /\d/.test(value)) score++;
+      if (/[^a-zA-Z0-9]/.test(value)) score++;
+      const label = !value ? (LANG === "en" ? "Use at least 8 characters; a mix of letters, numbers and symbols is stronger." : "至少 8 位；混合字母、数字和符号会更安全。")
+        : value.length < 8 ? (LANG === "en" ? "Too short — at least 8 characters." : "还不够长——至少需要 8 位。")
+        : score >= 4 ? (LANG === "en" ? "Strong password" : "密码强度：强")
+        : score >= 2 ? (LANG === "en" ? "Good — adding a symbol makes it stronger." : "密码强度：中；加入符号会更安全。")
+        : (LANG === "en" ? "Weak — mix letters and numbers." : "密码强度：弱；建议混合字母和数字。");
+      $("reg-password-strength").textContent = label;
+    });
+    document.querySelectorAll("#form-login input, #form-register input").forEach((input) => {
+      input.addEventListener("input", () => setErr(`${input.id}-err`, ""));
+    });
 
     const picker = initAvatarPicker(document.querySelector("[data-avatar-picker]"), {
       onError: (kind) => setErr("reg-avatar-err", kind === "size" ? STR.errAvatarSize : STR.errAvatarType),
@@ -203,6 +229,32 @@ const tabs = [
       authEl.classList.add("hidden");
       profileEl.classList.remove("hidden");
       document.title = `${user.nickname} · Aglaia ${LANG === "en" ? "" : "阿格莱亚"}`.trim();
+      loadActivity();
+    }
+
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    function activityPost(post) {
+      return `<article class="border-t border-line py-5"><div class="flex flex-wrap items-center gap-2 text-xs text-muted"><span>${post.kind === "work" ? (LANG === "en" ? "Work" : "作品") : (LANG === "en" ? "Discussion" : "讨论")}</span><span>·</span><time>${escapeHtml(formatDate(post.created_at, LANG))}</time></div><h3 class="display-title mt-2 text-2xl">${escapeHtml(post.title)}</h3><p class="mt-2 line-clamp-3 text-sm leading-relaxed text-ink2">${escapeHtml(post.body)}</p>${post.image_url ? `<img src="${escapeHtml(post.image_url)}" alt="${escapeHtml(post.title)}" class="mt-4 max-h-80 border border-line object-contain" loading="lazy" />` : ""}<p class="mt-3 text-xs text-muted">${post.like_count} ${LANG === "en" ? "likes" : "喜欢"} · ${post.comments.length} ${LANG === "en" ? "comments" : "评论"}</p></article>`;
+    }
+    function activityPerson(person) {
+      return `<article class="flex items-center gap-3 border-t border-line py-4"><img src="${escapeHtml(person.avatar_url || initialAvatar(person.nickname))}" alt="" class="h-11 w-11 rounded-full border border-line object-cover" loading="lazy" /><div class="min-w-0 flex-1"><h3 class="font-semibold">${escapeHtml(person.nickname)}</h3><p class="mt-1 line-clamp-2 text-sm text-muted">${escapeHtml(person.bio)}</p></div><a href="${LANG === "en" ? "/en/community?tab=people" : "/community?tab=people"}" class="btn-secondary !min-h-9 !px-3 !py-1.5 text-xs">${LANG === "en" ? "View" : "查看"}</a></article>`;
+    }
+    async function loadActivity() {
+      try {
+        const activity = await getActivity();
+        for (const key of ["posts", "likes", "favorites", "following", "followers"]) {
+          const panel = document.querySelector(`[data-profile-panel='${key}']`);
+          const list = document.querySelector(`[data-activity-list='${key}']`);
+          const values = activity[key] || [];
+          if (list) list.innerHTML = values.length
+            ? (key === "following" || key === "followers" ? values.map(activityPerson).join("") : values.map(activityPost).join(""))
+            : `<div class="border-y border-line py-12 text-center"><p class="text-muted">${escapeHtml(panel?.getAttribute("data-empty") || "")}</p><a href="${LANG === "en" ? "/en/community" : "/community"}" class="btn-secondary mt-5">${LANG === "en" ? "Explore the community" : "去社区看看"}</a></div>`;
+          const count = document.querySelector(`[data-activity-count='${key}']`);
+          if (count) count.textContent = String(values.length);
+        }
+      } catch (error) {
+        document.querySelectorAll("[data-activity-list]").forEach((list) => { list.innerHTML = `<p class="border border-line p-4 text-sm text-danger">${escapeHtml(error.message || STR.errGeneric)}</p>`; });
+      }
     }
 
     // 个人页 tab 切换

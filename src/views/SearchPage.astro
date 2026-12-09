@@ -9,11 +9,13 @@ const en = lang === "en";
 ---
 
 <Base lang={lang} title={en ? "Search" : "搜索"} current="">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-10">
-    <h1 class="text-3xl font-bold tracking-tight">{en ? "Search" : "搜索"}</h1>
-    <form id="search-form" class="mt-6 flex max-w-xl gap-2" role="search">
-      <input id="search-input" type="search" name="q" placeholder={d.searchPlaceholder} class="w-full rounded-md border border-linestrong bg-surface px-4 py-3 text-base placeholder:text-muted" />
-      <button class="shrink-0 rounded-md bg-primary px-5 py-3 font-semibold text-onprimary hover:opacity-90 transition-opacity">{d.searchBtn}</button>
+  <div class="archive-container py-10 sm:py-16">
+    <p class="mono-label text-muted">Find in 280 registry items</p>
+    <h1 class="display-title mt-4 text-5xl sm:text-7xl">{en ? "Search the archive" : "搜索设计档案"}</h1>
+    <p class="mt-5 max-w-2xl text-[17px] leading-relaxed text-ink2">{en ? "Search by the thing you want to make, a standard component name, or a visual direction." : "可以按你想做的东西、标准组件名或视觉方向来搜索。"}</p>
+    <form id="search-form" class="mt-8 flex max-w-2xl items-end gap-3" role="search">
+      <input id="search-input" type="search" name="q" placeholder={d.searchPlaceholder} class="field-input" />
+      <button class="btn-primary shrink-0">{d.searchBtn}</button>
     </form>
 
     <section id="kw-section" class="mt-8 hidden">
@@ -28,7 +30,7 @@ const en = lang === "en";
     </section>
   </div>
 
-  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  {import.meta.env.PROD && <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />}
   <script>
     const LANG = document.documentElement.lang === "en" ? "en" : "zh";
     const input = document.getElementById("search-input") as HTMLInputElement;
@@ -54,7 +56,7 @@ const en = lang === "en";
         const name = LANG === "en" ? it.name_en : it.name_zh;
         const sum = LANG === "en" ? it.description : it.summary_zh;
         const href = (LANG === "en" ? (it.path === "/" ? "/en" : "/en" + it.path) : it.path);
-        return `<a href="${esc(href)}" class="flex flex-col rounded-lg border border-line bg-surface p-4 hover:border-linestrong">
+        return `<a href="${esc(href)}" class="flex flex-col border-t border-line bg-bg py-4 hover:bg-subtle">
           <span class="text-[11px] font-semibold text-muted">${esc(it.kind)}</span>
           <span class="mt-1 font-semibold">${esc(name)}</span>
           <span class="mt-1 line-clamp-2 text-sm text-ink2" style="color:var(--color-ink-secondary)">${esc(sum)}</span></a>`;
@@ -80,7 +82,8 @@ const en = lang === "en";
       } catch { if (note) note.textContent = LANG === "en" ? "Full-text index unavailable." : "全文索引暂不可用。"; }
     };
     s.onerror = () => { if (note) note.textContent = LANG === "en" ? "Full-text index is generated at build time; keyword matches above work immediately." : "全文索引在构建时生成；上方的索引命中可直接用。"; };
-    document.body.appendChild(s);
+    if (import.meta.env.PROD) document.body.appendChild(s);
+    else if (note) note.textContent = LANG === "en" ? "Full-text search is available in the production build; keyword matching works in this preview." : "全文检索在正式构建后启用；当前预览可直接使用上方的索引匹配。";
 
     document.getElementById("search-form")?.addEventListener("submit", (ev) => {
       ev.preventDefault();

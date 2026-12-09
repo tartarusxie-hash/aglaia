@@ -15,10 +15,10 @@ const d = dict(lang);
 // 槽位数恒为 9（全部 + 八分区），胶囊宽 (100%-8px)/9。
 const activeIndex = active === "all" ? 0 : active === "" ? -1 : LIBRARY_SECTIONS.findIndex((s) => s.key === active) + 1;
 const label = (key: LibrarySection) => d.nav[key];
-const capsuleClass = "absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/9)] rounded-full bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.10)] ring-1 ring-black/[0.05] backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]";
+const capsuleClass = "absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/9)] rounded-full bg-accent shadow-[0_1px_3px_rgba(0,0,0,0.10)] ring-1 ring-black/[0.05] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]";
 ---
 
-<nav aria-label={lang === "en" ? "Library sections" : "资源库分区"} class="sticky top-14 z-30 -mx-4 mt-6 overflow-x-auto bg-bg/90 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6">
+<nav aria-label={lang === "en" ? "Library sections" : "资源库分区"} class="sticky top-16 z-30 -mx-4 mt-6 overflow-x-auto border-b border-line bg-bg/95 px-4 py-2 backdrop-blur-md sm:top-[72px] sm:-mx-8 sm:px-8">
   <div
     data-lib-track
     class="relative flex min-w-[420px] rounded-full bg-subtle p-1"
@@ -81,7 +81,7 @@ const capsuleClass = "absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/9)] roun
         capsule.setAttribute("data-lib-capsule", "");
         capsule.setAttribute("data-lib-fresh", "1");
         capsule.setAttribute("aria-hidden", "true");
-        capsule.className = "absolute bottom-1 left-1 top-1 rounded-full bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.10)] ring-1 ring-black/[0.05] backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]";
+        capsule.className = "absolute bottom-1 left-1 top-1 rounded-full bg-accent shadow-[0_1px_3px_rgba(0,0,0,0.10)] ring-1 ring-black/[0.05] backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]";
         const count = track.querySelectorAll("[data-lib-track-link]").length || 9;
         capsule.style.width = `calc((100% - 8px) / ${count})`;
         capsule.style.transform = "translateX(0)";
