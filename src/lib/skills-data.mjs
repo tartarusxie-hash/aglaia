@@ -5,7 +5,8 @@
 // figma/mcp-server-guide（无许可，受 Figma 开发者条款约束）、motion-ui（许可不明）、
 // himoose/aeo-skills、dev-gtm-claude-skills（SEO/GEO）、noxpublishing/mobile-design-mcp
 // （非商业许可）、anima / mobbin-skill（未核实）。
-// stars 为 2026-11-15 核实值，3dviz-pro-max 为 2026-11-16 核实值（MIT 许可已对原仓库复核）；
+// stars 为 2026-11-15 核实值，3dviz-pro-max 为 2026-11-16 核实值（MIT 许可已对原仓库复核），
+// vane-gpt-image-skills 与 awesome-design-md 为 2026-12-09 核实值；
 // 按 stars 降序排列，Landingfolio 无 GitHub 星数，排最后。
 
 export const SKILLS = [
@@ -31,6 +32,18 @@ export const SKILLS = [
     flag: "premium",
     summaryZh: "80 种可检索 UI 风格、192 套配色、74 组字体搭配、192 条行业推理规则，可生成设计系统。",
     summaryEn: "80 searchable UI styles, 192 palettes, 74 font pairings, 192 industry reasoning rules, design-system generator.",
+  },
+  {
+    id: "awesome-design-md",
+    name: "awesome-design-md",
+    repo: "https://github.com/voltagent/awesome-design-md",
+    author: "VoltAgent",
+    license: "MIT",
+    stars: 137849,
+    category: "design",
+    flag: "pro",
+    summaryZh: "134 份按真实品牌（Apple、Tesla、Airbnb、Shopify……）分析的 DESIGN.md 文件，丢进项目就能让 AI 按大厂设计语言生成 UI。",
+    summaryEn: "134 DESIGN.md files analyzed from real brands (Apple, Tesla, Airbnb, Shopify…); drop one into a project and AI generates UI in that brand's design language.",
   },
   {
     id: "taste-skill",
@@ -155,6 +168,17 @@ export const SKILLS = [
     summaryEn: "65 skills drawn from bestselling books; the UX pack covers refactoring-ui, iOS HIG, ux-heuristics, microinteractions and more.",
   },
   {
+    id: "vane-gpt-image-skills",
+    name: "vane-gpt-image-skills",
+    repo: "https://github.com/VaneAi888/vane-gpt-image-skills",
+    author: "VaneAi888",
+    license: "MIT",
+    stars: 1970,
+    category: "design",
+    summaryZh: "7 个 GPT Image 2.6 skills（贴纸、海报、封面、社交图）：一句话出图，带提示词流程与参考素材。",
+    summaryEn: "7 GPT Image 2.6 skills (stickers, posters, covers, social visuals): one-line image generation with prompt workflows and reference assets.",
+  },
+  {
     id: "claudedesignskills",
     name: "claudedesignskills",
     repo: "https://github.com/freshtechbro/claudedesignskills",
@@ -245,5 +269,6 @@ export const SKILL_CATEGORIES = {
 export const SKILL_FLAGS = {
   premium: { zh: "另有付费 Premium 层", en: "Paid Premium tier alongside" },
   upsell: { zh: "另有付费 Cloud/Go", en: "Paid Cloud/Go upsell" },
+  pro: { zh: "另有付费 Pro 版", en: "Paid Pro version alongside" },
   "self-stated": { zh: "许可见其官网标注，无 GitHub 仓库", en: "License as stated on its own site; no GitHub repo" },
 };
