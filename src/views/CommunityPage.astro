@@ -1,107 +1,146 @@
 ---
 import Base from "../layouts/Base.astro";
 import { lp, nameOf, type Lang } from "../lib/i18n";
-import { patterns, entries, scenes, entriesOfPattern } from "../lib/content";
+import { patterns, entriesOfPattern } from "../lib/content";
 import { patternHref } from "../lib/links";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const en = lang === "en";
-// 暂无条目的模式：如实算出来的缺口，不手工写死。
-const emptyPatterns = patterns.filter((p) => entriesOfPattern(p.id).length === 0);
-const harmonyCount = entries.filter((e) => (e.platforms || []).includes("harmonyos")).length;
+const emptyPatterns = patterns.filter((p) => entriesOfPattern(p.id).length === 0).slice(0, 6);
+const tabs = [
+  ["feed", en ? "Latest" : "社区动态"],
+  ["works", en ? "Works" : "作品"],
+  ["people", en ? "People" : "找人"],
+  ["messages", en ? "Messages" : "私信"],
+] as const;
 ---
 
-<Base lang={lang} title={en ? "Community" : "社区"} description={en ? "Aglaia is a co-creation community: bring your effects, interactions and UI/UX work, and help the library grow." : "阿格莱亚是共创型社区：把你的动效、交互与 UI/UX 作品带进来，和大家一起把资源库做大。"} current="community">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-10">
-    <h1 class="text-3xl font-bold tracking-tight">{en ? "Community" : "社区"}</h1>
-    <p class="mt-3 max-w-2xl leading-relaxed text-ink2">
-      {en
-        ? "Aglaia is a co-creation community. The library grows because people bring their own work in — an effect, an interaction, a UI/UX case — and share it with everyone."
-        : "阿格莱亚是共创型社区。资源库是靠大家把自己的作品带进来才长大的——一个动效、一次交互、一个 UI/UX 案例，拿出来和所有人共享。"}
-    </p>
+<Base lang={lang} title={en ? "Creator community" : "创作者社区"} description={en ? "Share design work and recipes, discuss interactions, find collaborators and continue the conversation." : "分享设计作品与配方、讨论交互、找到合作者，并通过私信继续交流。"} current="community">
+  <div class="archive-container py-10 sm:py-16">
+    <header class="grid gap-8 border-b border-ink pb-10 lg:grid-cols-[1.35fr_1fr] lg:items-end" data-reveal>
+      <div>
+        <p class="mono-label text-ink2">Aglaia / Co-creation</p>
+        <h1 class="display-title mt-5 max-w-[12ch] text-5xl sm:text-7xl">{en ? "Make. Explain. Share." : "做出作品，讲清方法，分享出去。"}</h1>
+      </div>
+      <div>
+        <p class="max-w-xl text-[17px] leading-relaxed text-ink2">{en ? "A working community for designers and AI creators. Publish a case with its recipe, exchange useful feedback, find a collaborator and pick up the conversation in a direct message." : "面向设计师与 AI 创作者的实践社区。发布作品时附上方法，交换真正有用的反馈，找到合作者，再通过私信把讨论继续下去。"}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" class="btn-primary" data-open-composer>{en ? "Publish your work" : "发布作品或话题"}<span aria-hidden="true">＋</span></button>
+          <a href="#community-guidelines" class="btn-secondary">{en ? "Contribution guide" : "社区公约"}</a>
+        </div>
+        <p id="community-preview-note" class="mt-4 hidden border-l-2 border-accent pl-3 text-sm leading-relaxed text-ink2">{en ? "Interactive local preview: accounts and posts persist only in this browser. Production uses the Cloudflare community API." : "当前为本地可操作预览：账号、作品与消息仅保存在此浏览器中；正式环境使用 Cloudflare 社区服务。"}</p>
+      </div>
+    </header>
 
-    <h2 class="mt-12 text-xl font-bold">{en ? "How to contribute" : "贡献指南"}</h2>
-    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      <div class="rounded-lg border border-line bg-surface p-5">
-        <div class="font-semibold">{en ? "What to bring" : "带什么来"}</div>
-        <p class="mt-2 text-sm leading-relaxed text-ink2">
-          {en
-            ? "Effects, interactions, UI/UX cases, components and prompt flows — anything that helps someone describe a design to an AI."
-            : "动效、交互、UI/UX 案例、组件、提示词——凡是能帮人把设计说给 AI 听的东西，都欢迎。"}
-        </p>
-      </div>
-      <div class="rounded-lg border border-line bg-surface p-5">
-        <div class="font-semibold">{en ? "Keep it clean" : "来路要干净"}</div>
-        <p class="mt-2 text-sm leading-relaxed text-ink2">
-          {en
-            ? "Your own work, or open material with its source and license clearly stated. We check the license before anything is listed."
-            : "自己的作品，或者注明来源与许可的公开素材。收录之前，我们会先核对许可。"}
-        </p>
-      </div>
-      <div class="rounded-lg border border-line bg-surface p-5">
-        <div class="font-semibold">{en ? "Say what it is for" : "说清它是干什么的"}</div>
-        <p class="mt-2 text-sm leading-relaxed text-ink2">
-          {en
-            ? "A plain-language note — where it is used, what it does — matters as much as the work itself. Beginners read that first."
-            : "用大白话写清它用在哪、是干什么的，这和作品本身一样重要——新手先读这句。"}
-        </p>
+    <div class="sticky top-16 z-20 -mx-4 mt-8 overflow-x-auto border-b border-line bg-bg/95 px-4 backdrop-blur-md sm:top-[72px] sm:-mx-8 sm:px-8">
+      <div class="flex min-w-max" role="tablist" aria-label={en ? "Community views" : "社区功能"}>
+        {tabs.map(([key, label], index) => (
+          <button type="button" role="tab" id={`community-tab-${key}`} aria-controls={`community-panel-${key}`} aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? "0" : "-1"} data-community-tab={key} class={`community-tab ${index === 0 ? "is-active" : ""}`}>{label}<span data-tab-count={key} class="ml-2 font-mono text-xs text-muted"></span></button>
+        ))}
       </div>
     </div>
 
-    <h2 class="mt-12 text-xl font-bold">{en ? "What we're missing most" : "我们最缺什么"}</h2>
-    <p class="mt-3 max-w-2xl leading-relaxed text-ink2">
-      {en
-        ? "These shelves are still empty or thin. If you have work in one of them, it is exactly what we need."
-        : "下面这些格子还是空的，或者只有一两条。如果你手里正好有这方面的作品，那就是我们最需要的。"}
-    </p>
-    <div class="mt-4 flex flex-wrap gap-2">
-      {emptyPatterns.map((p) => (
-        <a href={patternHref(lang, p.id)} class="rounded-md border border-line bg-surface px-3 py-2 text-sm hover:border-linestrong transition-colors">
-          {nameOf(lang, p)}
-        </a>
-      ))}
-    </div>
-    <ul class="mt-4 max-w-2xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink2">
-      <li>
-        {en
-          ? <>HarmonyOS components: only {harmonyCount} so far. The HarmonyOS shelf is nearly empty — self-drawn schematics and spec notes welcome.</>
-          : <>鸿蒙组件：目前只有 {harmonyCount} 条。鸿蒙这一格几乎还是空的，自绘示意与规范要点都欢迎。</>}
-      </li>
-      <li>
-        {en
-          ? <>Scene prompts: only {scenes.length} whole-page flows so far — more real pages, more coverage.</>
-          : <>场景提示词：整页级提示词目前只有 {scenes.length} 条，真实页面越多，覆盖越全。</>}
-      </li>
-    </ul>
+    <div id="community-alert" class="mt-6 hidden border border-danger px-4 py-3 text-sm text-danger" role="alert"></div>
 
-    <h2 class="mt-12 text-xl font-bold">{en ? "Contributors" : "贡献者墙"}</h2>
-    <div class="mt-4 rounded-lg border border-dashed border-linestrong bg-surface p-8 text-center">
-      <p class="text-lg font-semibold">{en ? "The first co-creators are yet to arrive." : "第一批共创者，虚位以待。"}</p>
-      <p class="mt-2 text-sm leading-relaxed text-ink2">
-        {en
-          ? "When contributions start coming in, the people behind them will be named here."
-          : "等作品开始进来，背后的人就会出现在这里。"}
-      </p>
-    </div>
+    <section id="community-panel-feed" role="tabpanel" aria-labelledby="community-tab-feed" data-community-panel="feed" class="py-10">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="mono-label text-muted">Conversation / 01</p>
+              <h2 class="display-title mt-2 text-3xl">{en ? "Fresh from the community" : "正在发生的创作与讨论"}</h2>
+            </div>
+            <select id="feed-filter" class="field-select !w-auto !min-w-36 text-sm" aria-label={en ? "Filter posts" : "筛选动态"}>
+              <option value="all">{en ? "All posts" : "全部动态"}</option>
+              <option value="work">{en ? "Works only" : "只看作品"}</option>
+              <option value="discussion">{en ? "Discussions only" : "只看讨论"}</option>
+            </select>
+          </div>
+          <div id="feed-list" class="mt-6" aria-live="polite" aria-busy="true"></div>
+        </div>
+        <aside id="community-guidelines" class="lg:border-l lg:border-line lg:pl-7">
+          <p class="mono-label text-muted">A useful contribution</p>
+          <h2 class="display-title mt-3 text-3xl">{en ? "Bring the recipe, not just the screenshot." : "不只带截图，也把方法带来。"}</h2>
+          <ol class="mt-6 space-y-5 text-sm leading-relaxed text-ink2">
+            <li class="border-t border-line pt-3"><strong class="text-ink">01 / {en ? "Give it context" : "说清场景"}</strong><br />{en ? "What were you making, and for whom?" : "你在为谁、解决什么设计问题？"}</li>
+            <li class="border-t border-line pt-3"><strong class="text-ink">02 / {en ? "Show the method" : "分享方法"}</strong><br />{en ? "Add the prompt, constraints or interaction decisions." : "附上提示词、限制条件或关键交互决策。"}</li>
+            <li class="border-t border-line pt-3"><strong class="text-ink">03 / {en ? "Respect ownership" : "尊重所有权"}</strong><br />{en ? "Publish your own work or material you have permission to share." : "只发布自己的作品，或已获得分享许可的素材。"}</li>
+          </ol>
+          {emptyPatterns.length > 0 && <div class="mt-8 border-t border-ink pt-4"><p class="text-sm font-semibold">{en ? "Library gaps to explore" : "可以补充的档案空白"}</p><div class="mt-3 flex flex-wrap gap-2">{emptyPatterns.map((p) => <a href={patternHref(lang, p.id)} class="border border-line px-2.5 py-1.5 text-xs hover:bg-accent">{nameOf(lang, p)}</a>)}</div></div>}
+        </aside>
+      </div>
+    </section>
 
-    <h2 class="mt-12 text-xl font-bold">{en ? "How to submit" : "投稿通道"}</h2>
-    <div class="mt-4 max-w-2xl space-y-3 leading-relaxed text-ink2">
-      <p>
-        {en
-          ? "The account system is under construction; the upload channel will open with it."
-          : "账号系统正在建设中，上传通道会随账号一起上线。"}
-      </p>
-      <p>
-        {en
-          ? "GitHub pull-request submissions will open after the official launch."
-          : "GitHub PR 投稿将在正式上线后开放。"}
-      </p>
-      <p>
-        <a class="rounded-md bg-primary px-5 py-3 font-semibold text-onprimary hover:opacity-90 transition-opacity inline-block" href={lp(lang, "/account")}>
-          {en ? "See what accounts will do →" : "看看账号能做什么 →"}
-        </a>
-      </p>
-    </div>
+    <section id="community-panel-works" role="tabpanel" aria-labelledby="community-tab-works" data-community-panel="works" class="hidden py-10">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div><p class="mono-label text-muted">Gallery / 02</p><h2 class="display-title mt-2 text-4xl">{en ? "Work with a point of view" : "看见作品，也看见思路"}</h2></div>
+        <button type="button" class="btn-secondary" data-open-composer data-compose-kind="work">{en ? "Upload a case" : "上传作品"}</button>
+      </div>
+      <div id="works-list" class="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite"></div>
+    </section>
+
+    <section id="community-panel-people" role="tabpanel" aria-labelledby="community-tab-people" data-community-panel="people" class="hidden py-10">
+      <div class="grid gap-6 md:grid-cols-[1fr_320px] md:items-end">
+        <div><p class="mono-label text-muted">Collaborators / 03</p><h2 class="display-title mt-2 text-4xl">{en ? "Find someone to make with" : "找到可以一起创作的人"}</h2></div>
+        <div><label for="people-search" class="field-label">{en ? "Search by name or bio" : "按昵称或简介搜索"}</label><input id="people-search" type="search" class="field-input" placeholder={en ? "Motion, visual design…" : "动效、视觉设计……"} /></div>
+      </div>
+      <div id="people-list" class="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3" aria-live="polite"></div>
+    </section>
+
+    <section id="community-panel-messages" role="tabpanel" aria-labelledby="community-tab-messages" data-community-panel="messages" class="hidden py-10">
+      <div><p class="mono-label text-muted">Direct messages / 04</p><h2 class="display-title mt-2 text-4xl">{en ? "Continue the conversation" : "把一次交流继续下去"}</h2></div>
+      <div id="messages-signed-out" class="mt-8 hidden border-y border-line py-12 text-center"><p class="text-lg font-semibold">{en ? "Log in to read and send messages" : "登录后即可读取和发送私信"}</p><a href={`${lp(lang, "/account")}?tab=login`} class="btn-primary mt-5">{en ? "Log in" : "登录"}</a></div>
+      <div id="messages-shell" class="mt-8 grid min-h-[560px] overflow-hidden border border-line md:grid-cols-[300px_minmax(0,1fr)]">
+        <div class="border-b border-line md:border-b-0 md:border-r">
+          <div class="border-b border-line p-4"><p class="font-semibold">{en ? "Conversations" : "全部会话"}</p><p class="mt-1 text-xs text-muted">{en ? "Select a person from the People tab to start a new one." : "在「找人」中选择创作者，即可发起新会话。"}</p></div>
+          <div id="conversation-list" class="max-h-64 overflow-y-auto md:max-h-none"></div>
+        </div>
+        <div class="flex min-w-0 flex-col">
+          <div id="message-empty" class="grid flex-1 place-items-center p-8 text-center text-muted">{en ? "Choose a conversation to begin." : "选择一个会话开始交流。"}</div>
+          <div id="message-thread" class="hidden min-h-0 flex-1 flex-col">
+            <div id="message-peer" class="flex items-center gap-3 border-b border-line px-5 py-4"></div>
+            <div id="message-list" class="flex-1 space-y-4 overflow-y-auto p-5" aria-live="polite"></div>
+            <form id="message-form" class="flex items-end gap-3 border-t border-line p-4">
+              <label for="message-input" class="sr-only">{en ? "Message" : "消息内容"}</label>
+              <textarea id="message-input" class="field-textarea !min-h-12 flex-1" rows="1" maxlength="2000" placeholder={en ? "Write a message…" : "写下消息……"}></textarea>
+              <button id="message-send" type="submit" class="btn-primary shrink-0">{en ? "Send" : "发送"}</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
+
+  <dialog id="composer-dialog" class="composer-dialog" aria-labelledby="composer-title">
+    <form id="composer-form" novalidate>
+      <div class="flex items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-8">
+        <div><p class="mono-label text-muted">New contribution</p><h2 id="composer-title" class="display-title mt-2 text-3xl">{en ? "Share something useful" : "分享一件有用的作品"}</h2></div>
+        <button id="composer-close" type="button" class="icon-button" aria-label={en ? "Close publisher" : "关闭发布窗口"}>×</button>
+      </div>
+      <div class="max-h-[70vh] overflow-y-auto px-5 py-6 sm:px-8">
+        <fieldset>
+          <legend class="field-label">{en ? "What are you sharing?" : "发布类型"}</legend>
+          <div class="grid grid-cols-2 gap-2" role="group">
+            <label class="composer-type"><input type="radio" name="kind" value="work" checked class="sr-only" /><span>{en ? "Design work" : "作品"}<small>{en ? "Image + process" : "图片与创作过程"}</small></span></label>
+            <label class="composer-type"><input type="radio" name="kind" value="discussion" class="sr-only" /><span>{en ? "Discussion" : "话题"}<small>{en ? "Question + context" : "问题与讨论背景"}</small></span></label>
+          </div>
+        </fieldset>
+        <div class="mt-6"><label for="compose-title" class="field-label">{en ? "Title" : "标题"}<span aria-hidden="true"> *</span></label><input id="compose-title" name="title" class="field-input" maxlength="80" placeholder={en ? "Name the case or question clearly" : "清楚说出作品或问题"} /><p class="field-hint">{en ? "2–80 characters" : "2–80 个字"}</p></div>
+        <div class="mt-5"><label for="compose-body" class="field-label">{en ? "Context and recipe" : "背景与创作方法"}<span aria-hidden="true"> *</span></label><textarea id="compose-body" name="body" class="field-textarea" maxlength="4000" rows="6" placeholder={en ? "What did you make? Which prompt, constraints or decisions mattered?" : "你做了什么？哪些提示词、限制条件或设计决策最值得分享？"}></textarea><p class="field-hint"><span id="compose-count">0</span> / 4000</p></div>
+        <div class="mt-5"><label for="compose-tags" class="field-label">{en ? "Tags" : "标签"}</label><input id="compose-tags" name="tags" class="field-input" maxlength="120" placeholder={en ? "UI/UX, motion, mobile" : "UI/UX、动效、移动端"} /><p class="field-hint">{en ? "Up to 5 tags, separated by commas" : "最多 5 个，用逗号分隔"}</p></div>
+        <div id="compose-file-wrap" class="mt-5"><label for="compose-file" class="field-label">{en ? "Work image" : "作品图片"}<span aria-hidden="true"> *</span></label><label for="compose-file" id="compose-dropzone" class="compose-dropzone"><input id="compose-file" name="file" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" /><span id="compose-file-text">{en ? "Choose an image or drop it here" : "选择图片，或拖到这里"}</span><small>JPG / PNG / WebP · 5 MB max</small></label><img id="compose-preview" class="mt-3 hidden max-h-64 w-full object-contain" alt={en ? "Selected work preview" : "待上传作品预览"} /></div>
+        <label class="mt-6 flex items-start gap-3 text-sm leading-relaxed text-ink2"><input id="compose-rights" type="checkbox" class="mt-1 h-4 w-4 accent-[#262626]" /><span>{en ? "I confirm this is my work or I have permission to share it, and the description does not expose private information." : "我确认这是自己的作品或已获得分享许可，且描述中没有不应公开的隐私信息。"}</span></label>
+        <p id="composer-error" class="field-error mt-4 hidden" role="alert"></p>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4 sm:px-8">
+        <p class="text-xs text-muted">{en ? "You can edit your profile later from Account settings." : "之后可以在账号设置中完善个人资料。"}</p>
+        <button id="composer-submit" type="submit" class="btn-primary">{en ? "Publish" : "确认发布"}</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    import "../lib/community-ui";
+  </script>
 </Base>

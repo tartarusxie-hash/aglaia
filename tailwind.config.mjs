@@ -15,10 +15,15 @@ export default {
         linestrong: "var(--color-line-strong)",
         primary: "var(--color-primary)",
         onprimary: "var(--color-on-primary)",
+        accent: "var(--color-accent)",
+        accentsoft: "var(--color-accent-soft)",
+        success: "var(--color-success)",
+        danger: "var(--color-danger)",
       },
       fontFamily: {
         sans: "var(--font-family-sans)",
         mono: "var(--font-family-mono)",
+        display: "var(--font-family-display)",
       },
       borderRadius: {
         sm: "var(--radius-sm)",

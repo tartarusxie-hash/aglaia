@@ -11,57 +11,48 @@ const en = lang === "en";
 const sandboxFx = effects.filter((e) => e.interactive).slice(0, 6);
 const phases = en
   ? [
-      ["Phase 1 · Now", "The resource library: names, prompts, effects, principles — everything the workbench will assemble from."],
-      ["Phase 2", "Preview sandboxes grow up: apply effects to your own components, tweak parameters, compare platforms side by side."],
-      ["Phase 3", "The assembler: pick components, arrange an early App interaction model in-platform, export it into your own source code and hand it to your AI."],
+      ["01 / Available now", "Reference and experiment", "Use named components, proven prompts and live effect previews as the parts of your design process."],
+      ["02 / Next", "A connected sandbox", "Apply effects to your own components, tune parameters and compare platform behavior side by side."],
+      ["03 / Planned", "An honest assembler", "Arrange an early app interaction model and export source code for your AI to continue. This editor is not available yet."],
     ]
   : [
-      ["第一期 · 现在", "资源库先行：名字、提示词、效果、原则——工作台将来要拼装的零件先备齐。"],
-      ["第二期", "预览沙盒长大：把效果套到你自己的组件上、拖参数、多端形态并排对比。"],
-      ["第三期", "拼装器：在站内选组件、拼出一个早期 App 交互模型，导出进你自己的源码，交给你的 AI 继续做。"],
+      ["01 / 现在可用", "查找与实验", "把有名字的组件、整理过的提示词和实时效果预览，变成你设计流程中的零件。"],
+      ["02 / 下一阶段", "连通的沙盒", "把效果套用到自己的组件上、调整参数，并并排比较多端表现。"],
+      ["03 / 规划中", "诚实的拼装器", "排出一个早期 App 交互模型并导出源码，交给 AI 继续。这个编辑器目前还没有上线。"],
     ];
 ---
 
-<Base lang={lang} title={en ? "Workbench" : "工作台"} current="workbench">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-10">
-    <p><span class="rounded-full border border-linestrong px-3 py-1 text-sm font-medium">{d.workbench.badge}</span></p>
-    <h1 class="mt-4 text-3xl font-bold tracking-tight">{en ? "The Workbench" : "工作台"}</h1>
-    <p class="mt-3 max-w-2xl leading-relaxed text-ink2">
-      {en
-        ? "The workbench will let you assemble an early App interaction model right here — pick components, apply effects, arrange screens — then export it into your own source code and hand it to your AI. It is deliberately phased: the resource library comes first, because an assembler without good parts assembles nothing worth keeping. There is no editor here yet, and we won't pretend otherwise."
-        : "工作台的目标是让你在站内拼出一个早期 App 交互模型：选组件、套效果、排屏幕，然后导出进你自己的源码，交给你的 AI 继续做。它被有意排在资源库之后——没有好零件的拼装器，拼不出值得留下的东西。这里暂时没有编辑器，我们不会假装它已经存在。"}
-    </p>
-
-    <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-5 rounded-lg border border-line bg-surface p-5">
-      <img src="/brand/mascot-standing.jpg" alt={en ? "Aglaia, the site mascot" : "吉祥物阿格莱亚"} class="h-36 w-auto self-start rounded-md border border-line sm:self-center" width="750" height="880" />
-      <div>
-        <div class="font-semibold">{en ? "Aglaia · your guide" : "阿格莱亚 · 向导"}</div>
-        <p class="mt-1.5 max-w-xl leading-relaxed text-ink2">
-          {en
-            ? "Start with the sandboxes below — they are live now, and they are the workbench's first parts. The assembler itself is still on its way; when it lands, the effects and components you meet here are the ones you will build with."
-            : "先从下面的沙盒开始——它们现在就能玩，也是工作台的第一批零件。拼装器本体还在路上；等它到了，你在这里遇见的效果和组件，就是你动手拼的时候用的那一批。"}
-        </p>
+<Base lang={lang} title={en ? "Workbench" : "工作台"} current="workbench" description={en ? "Experiment with live design effects and follow the path toward a connected AI design workbench." : "实验真实的设计效果，了解 AI 设计工作台如何从资源库走向拼装器。"}>
+  <div class="archive-container py-10 sm:py-16">
+    <header class="grid overflow-hidden border-y border-ink lg:grid-cols-[1.35fr_1fr]" data-reveal>
+      <div class="flex flex-col justify-center py-10 sm:py-16 lg:pr-14">
+        <p class="mono-label text-muted">Aglaia / Workbench</p>
+        <div class="mt-5 flex flex-wrap items-center gap-3"><h1 class="display-title text-5xl sm:text-7xl">{en ? "Try before you assemble." : "先动手试验，再开始拼装。"}</h1></div>
+        <p class="mt-6 max-w-2xl text-[17px] leading-relaxed text-ink2">{en ? "The first workbench tools are already here: live effect stages, adjustable parameters and inspectable code. The full screen assembler remains on the roadmap, clearly labelled rather than simulated." : "工作台的第一批工具已经可用：实时效果舞台、可调参数和可检查的代码。完整的屏幕拼装器仍在路线图中，我们会明确标注，而不是放一个假的编辑器。"}</p>
+        <div class="mt-7 flex flex-wrap gap-3"><a href="#live-sandboxes" class="btn-primary">{en ? "Open the live sandboxes" : "打开实时沙盒"}<span>↓</span></a><a href={lp(lang, "/components")} class="btn-secondary">{en ? "Browse components" : "查看组件"}</a></div>
       </div>
-    </div>
+      <div class="relative grid min-h-80 place-items-center border-t border-line bg-surface lg:border-l lg:border-t-0">
+        <img src="/brand/mascot-standing.jpg" alt={en ? "Aglaia, the site guide" : "站内向导阿格莱亚"} class="h-full max-h-[440px] w-full object-contain p-6" width="750" height="880" loading="eager" />
+        <p class="absolute bottom-4 left-4 border border-line bg-bg px-3 py-2 text-xs">{d.workbench.badge} · {en ? "Live previews, not a mock editor" : "真实预览，不是假编辑器"}</p>
+      </div>
+    </header>
 
-    <h2 class="mt-12 text-2xl font-bold">{en ? "Preview sandboxes (live now)" : "预览沙盒（现在就能玩）"}</h2>
-    <p class="mt-1.5 max-w-2xl text-ink2">{en ? "These interactive effect previews are the seed of the workbench sandbox: same stage, same parameter model, growing toward full components." : "这些可交互的效果预览就是工作台沙盒的种子：同一个舞台、同一套参数模型，将来长到完整组件。"}</p>
-    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{sandboxFx.map((e) => <EffectCard lang={lang} item={e} />)}</div>
-    <p class="mt-4"><a class="text-sm font-medium hover:underline underline-offset-4" href={lp(lang, "/effects")}>{en ? "All effects →" : "全部效果 →"}</a></p>
+    <section id="live-sandboxes" class="py-16 sm:py-20" data-reveal>
+      <div class="grid gap-5 md:grid-cols-[1fr_1.3fr] md:items-end">
+        <div><p class="mono-label text-muted">Live instruments / 01</p><h2 class="display-title mt-3 text-4xl sm:text-5xl">{en ? "Interaction you can inspect" : "能运行，也能看懂的交互"}</h2></div>
+        <p class="max-w-2xl text-[16px] leading-relaxed text-ink2">{en ? "Run an effect, adjust its behavior and open its detail page for implementation notes. These are the same components the future assembler will build on." : "运行效果、调整行为，再进入详情页查看实现说明。未来的拼装器也会沿用这些真实零件。"}</p>
+      </div>
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{sandboxFx.map((e) => <EffectCard lang={lang} item={e} />)}</div>
+      <a class="btn-quiet mt-6 !px-0" href={lp(lang, "/effects")}>{en ? "Explore all 30 effects" : "查看全部 30 个效果"} →</a>
+    </section>
 
-    <h2 class="mt-12 text-2xl font-bold">{en ? "Roadmap" : "路线图"}</h2>
-    <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-      {phases.map(([t, body]) => (
-        <div class="rounded-lg border border-line bg-surface p-5">
-          <div class="font-semibold">{t}</div>
-          <p class="mt-1.5 text-sm leading-relaxed text-ink2">{body}</p>
-        </div>
-      ))}
-    </div>
-    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-muted">
-      {en
-        ? "Community submissions (GitHub PR) open only after the official launch — foundation first. The workbench is part of the free core library."
-        : "社区投稿（GitHub PR）等正式上线后再开放——先打地基。工作台属于永久免费的核心资源库。"}
-    </p>
+    <section class="border-t border-ink py-16" data-reveal>
+      <p class="mono-label text-muted">A deliberate roadmap / 02</p>
+      <h2 class="display-title mt-3 text-4xl sm:text-5xl">{en ? "Build the parts before the machine" : "先备好零件，再造机器"}</h2>
+      <ol class="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
+        {phases.map(([step, title, body]) => <li class="bg-bg p-6 sm:p-8"><p class="font-mono text-xs text-muted">{step}</p><h3 class="display-title mt-4 text-3xl">{title}</h3><p class="mt-4 text-[15px] leading-relaxed text-ink2">{body}</p></li>)}
+      </ol>
+      <p class="mt-6 max-w-3xl text-sm leading-relaxed text-muted">{en ? "The community already accepts work and discussions in the community workspace. Library submissions still require license review; a later GitHub PR channel will complement, not replace, that review." : "社区工作区已经支持发布作品与话题。资源库收录仍需许可审核；后续 GitHub PR 通道会补充这一流程，而不会取代审核。"}</p>
+    </section>
   </div>
 </Base>

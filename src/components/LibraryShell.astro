@@ -55,9 +55,9 @@ const en = lang === "en";
 ---
 
 <Base lang={lang} title={title} current={section}>
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-16">
+  <div class="archive-container py-8 sm:py-12">
     {hero ? (
-      <header class="relative overflow-hidden rounded-xl border border-line sm:aspect-video">
+      <header class="relative overflow-hidden border-y border-line sm:aspect-video" data-reveal>
         <img
           src={hero.src}
           alt=""
@@ -68,15 +68,17 @@ const en = lang === "en";
           decoding="async"
           class="relative block aspect-video w-full object-contain sm:absolute sm:inset-0 sm:h-full sm:w-full sm:object-cover"
         />
-        <div class={`absolute inset-0 hidden ${hero.side === "left" ? "bg-gradient-to-r" : "bg-gradient-to-l"} from-white/75 via-white/25 to-transparent sm:block`} aria-hidden="true"></div>
+        <div class={`absolute inset-0 hidden ${hero.side === "left" ? "bg-gradient-to-r" : "bg-gradient-to-l"} library-hero-scrim sm:block`} aria-hidden="true"></div>
         <div class={`relative p-5 sm:absolute sm:top-1/2 sm:-translate-y-1/2 ${hero.side === "left" ? "sm:left-0" : "sm:right-0"} ${hero.maxWidthClass} sm:p-6 lg:p-8`}>
-          <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
-          {intro && <p class="mt-4 max-w-2xl text-lg leading-loose text-ink2">{intro}</p>}
+          <p class="mono-label mb-3 text-ink2">Aglaia / {section}</p>
+          <h1 class="display-title text-4xl sm:text-6xl">{title}</h1>
+          {intro && <p class="mt-4 max-w-2xl text-[16px] leading-relaxed text-ink2">{intro}</p>}
         </div>
       </header>
     ) : (
       <header class="library-hero" data-bg-slot="aglaia-in-library">
-        <h1 class="text-3xl font-bold tracking-tight">{title}</h1>
+        <p class="mono-label mb-3 text-muted">Aglaia / {section}</p>
+        <h1 class="display-title text-4xl sm:text-6xl">{title}</h1>
         {intro && <p class="mt-3 max-w-2xl leading-relaxed text-ink2">{intro}</p>}
         {note && <p class="mt-4 max-w-2xl rounded-lg border border-line bg-subtle p-4 text-sm leading-relaxed text-ink2">{note}</p>}
       </header>
@@ -224,7 +226,7 @@ const en = lang === "en";
       filterBtns.forEach((b) => {
         const on = (b.dataset.libFilter || "") === cat;
         b.setAttribute("aria-pressed", on ? "true" : "false");
-        b.classList.toggle("bg-subtle", on);
+        b.classList.toggle("bg-accent", on);
         b.classList.toggle("font-medium", on);
       });
       const url = new URL(location.href);

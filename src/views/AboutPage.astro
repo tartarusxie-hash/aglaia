@@ -10,8 +10,8 @@ const total = patterns.length + entries.length + prompts.length + scenes.length 
 ---
 
 <Base lang={lang} title={en ? "About" : "关于"} current="about">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-10">
-    <h1 class="text-3xl font-bold tracking-tight">{en ? "About Aglaia" : "关于 Aglaia 阿格莱亚"}</h1>
+  <div class="archive-container py-10 sm:py-16">
+    <header class="border-b border-ink pb-10" data-reveal><p class="mono-label text-muted">About the project</p><h1 class="display-title mt-4 max-w-[14ch] text-5xl sm:text-7xl">{en ? "A design archive made to be used" : "一部真正能拿来使用的设计档案"}</h1><p class="mt-6 max-w-2xl text-[17px] leading-relaxed text-ink2">{en ? "Aglaia connects design vocabulary, practical guidance and AI-readable resources — with an explicit position on licensing and honest labels." : "Aglaia 阿格莱亚把设计词汇、实用指南与 AI 可读资源连在一起，同时把许可边界和内容状态讲清楚。"}</p></header>
     <div class="prose-aglaia mt-6 max-w-3xl">
       {en ? (
         <>
@@ -26,7 +26,7 @@ const total = patterns.length + entries.length + prompts.length + scenes.length 
             <li><strong>Machine-readable.</strong> The whole library is one registry: <a href="/registry.json">registry.json</a> (shadcn-compatible) + <a href="/registry-ext.json">registry-ext.json</a> + <a href="/llms.txt">llms.txt</a>, so your AI can read it directly or over MCP.</li>
           </ul>
           <h2>Roadmap</h2>
-          <p>The resource library is phase one. Next come richer preview sandboxes, then the <a href={lp(lang, "/workbench")}>workbench</a>: assemble an early App interaction model in-platform and export it into your own source code. Community submissions via GitHub PR open after the official launch — foundation first.</p>
+          <p>The resource library and community workspace are available now. Next come richer preview sandboxes, then the <a href={lp(lang, "/workbench")}>workbench</a>: assemble an early App interaction model in-platform and export it into your own source code. A future GitHub PR channel will add another reviewed path for library submissions.</p>
           <h2>Sources</h2>
           <p>The seed library draws on a 2026-10-28 open-resource survey (350+ candidates, license-checked). Effect implementations and all prompt flows are original to this site: batch 1's prompt flows were rebuilt in 2026-11 from open, license-clean effect references (Magic UI, Uiverse, Animista, Paper Shaders, tsParticles, CSS Loaders — see Resources) after the decision not to export the original teaching materials they were once planned from.</p>
         </>
@@ -43,17 +43,17 @@ const total = patterns.length + entries.length + prompts.length + scenes.length 
             <li><strong>机器可读。</strong>全库就是一份注册表：<a href="/registry.json">registry.json</a>（shadcn 兼容）+ <a href="/registry-ext.json">registry-ext.json</a> + <a href="/llms.txt">llms.txt</a>，你的 AI 可以直接读取或经 MCP 调用。</li>
           </ul>
           <h2>路线图</h2>
-          <p>资源库是第一期。接下来是更丰富的预览沙盒，然后是<a href={lp(lang, "/workbench")}>工作台</a>：在站内拼出早期 App 交互模型，导出进你自己的源码。社区投稿（GitHub PR）在正式上线后开放——先打地基。</p>
+          <p>资源库与社区工作区现已可用。接下来是更丰富的预览沙盒，然后是<a href={lp(lang, "/workbench")}>工作台</a>：在站内拼出早期 App 交互模型，导出进你自己的源码。未来还会增加 GitHub PR 通道，为资源库投稿提供另一条经过审核的路径。</p>
           <h2>来源说明</h2>
           <p>种子库来自 2026-10-28 的开源资源调研（350+ 候选，逐项查许可）。效果实现与全部提示词均为本站原创：其中「批次 1」提示词原计划取材自一套教学素材，2026-11-10 决定不导出该素材，改为从许可干净的开源效果参考（Magic UI、Uiverse、Animista、Paper Shaders、tsParticles、CSS Loaders 等，见「资源」板块）重新自研撰写。</p>
         </>
       )}
     </div>
 
-    <section class="mt-14 grid items-start gap-6 md:grid-cols-2">
-      <img src="/brand/mascot-concept.jpg" alt={en ? "Aglaia mascot concept art" : "阿格莱亚吉祥物设定图"} class="w-full rounded-lg border border-line" width="1320" height="880" loading="lazy" />
+    <section class="mt-14 grid items-start gap-8 border-t border-ink pt-10 md:grid-cols-2" data-reveal>
+      <img src="/brand/mascot-concept.jpg" alt={en ? "Aglaia mascot concept art" : "阿格莱亚吉祥物设定图"} class="w-full border border-line" width="1320" height="880" loading="lazy" />
       <div>
-        <h2 class="text-2xl font-bold tracking-tight">{en ? "The mascot" : "吉祥物"}</h2>
+        <p class="mono-label text-muted">The guide behind the archive</p><h2 class="display-title mt-3 text-4xl">{en ? "Meet Aglaia" : "认识阿格莱亚"}</h2>
         <div class="prose-aglaia mt-4">
           {en ? (
             <>

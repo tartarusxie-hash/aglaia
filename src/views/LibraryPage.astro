@@ -242,15 +242,16 @@ const boxes: Box[] = [
 ---
 
 <Base lang={lang} title={en ? "Library" : "资源库"} description={en ? "Everything Aglaia collects: art styles, component index, effects, prompt library, open-source resources, design principles — and agent access." : "阿格莱亚收录的全部资源：艺术风格、组件索引、效果库、prompt 库、开源资源、设计原理，以及给 AI 的接入方式。"} current="library">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-10 pb-16">
+  <div class="archive-container py-10 sm:py-14">
     {/*
       图书馆横幅位（背景图预留）：
       用户会让 GPT 做一张"阿格莱亚在图书馆里"的背景图，尚未交付。
       图到后作此区的背景（background-image + 浅色遮罩保文字可读），
       现在只放干净的标题文字——不放假图、不放占位图、不硬塞吉祥物立图。
     */}
-    <header class="library-hero" data-bg-slot="aglaia-in-library">
-      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{en ? "Library" : "资源库"}</h1>
+    <header class="grid gap-6 border-b border-ink pb-10 md:grid-cols-[1fr_1.2fr] md:items-end" data-bg-slot="aglaia-in-library" data-reveal>
+      <div><p class="mono-label text-muted">08 collections / 280 registry items</p><h1 class="display-title mt-4 text-5xl sm:text-7xl">{en ? "The design library" : "设计资源库"}</h1></div>
+      <p class="max-w-2xl text-[17px] leading-relaxed text-ink2">{en ? "Move from a visual language to the exact component, interaction and prompt you need. Every collection is connected, so research never becomes a dead end." : "从视觉语言出发，找到准确的组件、交互与提示词。八个分区彼此连接，让每一次查找都能继续走向实现。"}</p>
     </header>
 
     <LibraryTrack lang={lang} active="all" />
@@ -266,8 +267,8 @@ const boxes: Box[] = [
          其余七个框（2026-11-15 晚补）：同一做法，图在 /brand/sections/，
          她在左的框标题放右（右强薄纱、轮播左→右），她在右的框标题放左
          （左强薄纱、轮播右→左）。 -->
-    <div class="mt-12 space-y-6">
-      <div class="overflow-hidden rounded-xl border border-line">
+    <div class="mt-12 space-y-12">
+      <div class="overflow-hidden border-y border-line">
         <section class="relative overflow-hidden sm:aspect-video">
           <img
             src="/brand/styles/art-styles-bg-right.webp"
@@ -279,15 +280,15 @@ const boxes: Box[] = [
             decoding="async"
             class="relative block aspect-video w-full object-contain sm:absolute sm:inset-0 sm:h-full sm:w-full sm:object-cover"
           />
-          <div class="absolute inset-0 hidden bg-gradient-to-r from-white/75 via-white/25 to-transparent sm:block" aria-hidden="true"></div>
+          <div class="absolute inset-0 hidden bg-gradient-to-r library-hero-scrim sm:block" aria-hidden="true"></div>
           <div class="relative p-5 sm:absolute sm:left-0 sm:top-0 sm:max-w-[46%] sm:p-6 lg:p-8">
             <div class="flex flex-wrap items-baseline gap-3">
-              <h2 class="text-xl font-bold tracking-tight">
+              <h2 class="display-title text-3xl">
                 <a href="/styles/" class="hover:underline underline-offset-4">{d.nav.styles}</a>
               </h2>
               <a
                 href="/styles/"
-                class="ml-auto rounded-md bg-primary px-4 py-2 text-sm font-semibold text-onprimary transition-opacity hover:opacity-90"
+                class="btn-primary ml-auto !min-h-10 !px-4 !py-2"
               >
                 {en ? "Enter the styles library →" : "进入风格库 →"}
               </a>
@@ -305,7 +306,7 @@ const boxes: Box[] = [
       </div>
 
       {boxes.map((b) => (
-        <div class="overflow-hidden rounded-xl border border-line">
+        <div class="overflow-hidden border-y border-line">
           {/* 字体框的预览字体：Base 没有 head 插槽，放 body 里（仅本页需要）；
               一个请求拉齐 27 个拉丁字体，中文字体不在此列。 */}
           {b.key === "fonts" && (
@@ -327,17 +328,17 @@ const boxes: Box[] = [
               class="relative block aspect-video w-full object-contain sm:absolute sm:inset-0 sm:h-full sm:w-full sm:object-cover"
             />
             <div
-              class={`absolute inset-0 hidden sm:block ${b.side === "left" ? "bg-gradient-to-r" : "bg-gradient-to-l"} from-white/75 via-white/25 to-transparent`}
+              class={`absolute inset-0 hidden sm:block ${b.side === "left" ? "bg-gradient-to-r" : "bg-gradient-to-l"} library-hero-scrim`}
               aria-hidden="true"
             ></div>
             <div class={`relative p-5 sm:absolute sm:top-0 ${b.side === "left" ? "sm:left-0" : "sm:right-0"} ${b.titleCls} sm:p-6 lg:p-8`}>
               <div class="flex flex-wrap items-baseline gap-3">
-                <h2 class="text-xl font-bold tracking-tight">
+                <h2 class="display-title text-3xl">
                   <a href={b.href} class="hover:underline underline-offset-4">{b.title}</a>
                 </h2>
                 <a
                   href={b.href}
-                  class="ml-auto rounded-md bg-primary px-4 py-2 text-sm font-semibold text-onprimary transition-opacity hover:opacity-90"
+                  class="btn-primary ml-auto !min-h-10 !px-4 !py-2"
                 >
                   {b.button}
                 </a>

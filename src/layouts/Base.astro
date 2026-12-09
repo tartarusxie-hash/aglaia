@@ -1,5 +1,4 @@
 ---
-import "@fontsource-variable/inter";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/700.css";
 import "../styles/global.css";
@@ -10,11 +9,11 @@ interface Props {
   title: string;
   description?: string;
   current?: string;
-  /** /admin 等不应被收录的页面 */
   noindex?: boolean;
 }
 const { lang, title, description, current = "", noindex = false } = Astro.props;
 const d = dict(lang);
+const en = lang === "en";
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const switchHref = otherLangPath(lang, path);
 const navItems = [
@@ -23,22 +22,20 @@ const navItems = [
   { key: "workbench", href: lp(lang, "/workbench") },
   { key: "community", href: lp(lang, "/community") },
 ] as const;
-// 导航高亮映射：资源库六分支（组件/提示词/效果/资源/设计原理/skills）+ 艺术风格归 library，工作台与社区各归其一。
-const activeKey =
-  current === "" || current === "home" ? "home"
+const activeKey = current === "" || current === "home" ? "home"
   : ["components", "prompts", "effects", "resources", "learn", "skills", "styles", "fonts"].includes(current) ? "library"
   : current === "workbench" ? "workbench"
   : current === "community" ? "community"
-  : current === "account" ? "account"
-  : "";
-// 页脚方向 A（用户 2026-11-15 定：极简一行）：只留 4 个链接 + 一句免费承诺 + ©。
-// 原先 13 个链接的"板块"栏、两段许可/红线文字、"给 AI 用"栏全部拿掉——
-// 许可与红线全文在 /about 已有（AboutPage），AI 注册表入口在资源库左栏底部。
-const footerItems = [
-  { key: "library", href: lp(lang, "/library") },
-  { key: "workbench", href: lp(lang, "/workbench") },
-  { key: "community", href: lp(lang, "/community") },
-  { key: "about", href: lp(lang, "/about") },
+  : current === "account" ? "account" : "";
+const libraryItems = [
+  { key: "styles", href: lp(lang, "/styles") },
+  { key: "components", href: lp(lang, "/components") },
+  { key: "effects", href: lp(lang, "/effects") },
+  { key: "prompts", href: lp(lang, "/prompts") },
+  { key: "resources", href: lp(lang, "/resources") },
+  { key: "learn", href: lp(lang, "/learn") },
+  { key: "skills", href: lp(lang, "/skills") },
+  { key: "fonts", href: lp(lang, "/fonts") },
 ] as const;
 ---
 
@@ -47,6 +44,7 @@ const footerItems = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fdfaf6" />
     <title>{title} · Aglaia 阿格莱亚</title>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
@@ -55,167 +53,255 @@ const footerItems = [
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   </head>
-  <body class="min-h-screen flex flex-col">
-    <header class="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex h-14 items-center gap-3">
-          <a href={lp(lang, "/")} class="flex items-center gap-2 shrink-0" aria-label="Aglaia">
-            <img src="/brand/logo-128.jpg" alt="" class="h-8 w-8 rounded-md object-cover" width="32" height="32" />
-            <span class="font-bold tracking-tight">Aglaia</span>
-            <span class="hidden sm:inline text-ink2 text-sm">阿格莱亚</span>
-          </a>
-          <nav class="ml-4 hidden lg:flex items-center gap-6 text-[15px]" aria-label="main">
-            {
-              navItems.map((n) => (
-                <a
-                  href={n.href}
-                  class={`underline-offset-4 hover:underline ${activeKey === n.key ? "font-semibold text-ink" : "text-ink2"}`}
-                >
-                  {d.nav[n.key as keyof typeof d.nav]}
-                </a>
-              ))
-            }
-          </nav>
-          <div class="ml-auto flex items-center gap-4">
-            <!-- 未登录态（默认渲染；登录状态全走客户端 JS，静态站不做服务端渲染） -->
-            <span id="auth-links" class="flex items-center gap-4">
-              <a href={`${lp(lang, "/account")}?tab=login`} class="hidden sm:inline-block text-sm font-medium text-ink2 underline-offset-4 hover:underline">{d.nav.login}</a>
-              <a href={`${lp(lang, "/account")}?tab=register`} class="rounded-md bg-primary px-3.5 py-1.5 text-sm font-semibold text-onprimary hover:opacity-90 transition-opacity">{d.nav.signup}</a>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main-content" class="fixed left-4 top-3 z-[100] -translate-y-20 bg-primary px-4 py-2 text-onprimary transition-transform focus:translate-y-0">{en ? "Skip to content" : "跳到主要内容"}</a>
+    <header class="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur-md">
+      <div class="archive-container">
+        <div class="flex h-16 items-center gap-3 sm:h-[72px]">
+          <a href={lp(lang, "/")} class="group flex shrink-0 items-center gap-3" aria-label="Aglaia home">
+            <img src="/brand/logo-128.jpg" alt="" class="h-9 w-9 rounded-sm object-cover" width="36" height="36" />
+            <span class="leading-none">
+              <span class="block text-[17px] font-bold tracking-[-0.03em]">Aglaia</span>
+              <span class="mt-1 hidden text-[11px] tracking-[0.16em] text-muted sm:block">阿格莱亚</span>
             </span>
-            <!-- 已登录态：头像 + 下拉菜单 -->
+          </a>
+          <nav class="ml-8 hidden items-center gap-7 text-[14px] lg:flex" aria-label="main">
+            {navItems.map((n) => (
+              <a href={n.href} class={`relative py-2 transition-colors hover:text-ink ${activeKey === n.key ? "font-semibold text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-ink" : "text-ink2"}`}>
+                {d.nav[n.key as keyof typeof d.nav]}
+              </a>
+            ))}
+          </nav>
+          <div class="ml-auto flex items-center gap-1 sm:gap-2">
+            <a href={lp(lang, "/search")} class="icon-button hidden sm:inline-flex" aria-label={d.nav.search}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            </a>
+            <button id="library-open" type="button" class="btn-quiet hidden md:inline-flex" aria-haspopup="dialog" aria-controls="library-drawer" aria-expanded="false">
+              {en ? "Index" : "全站索引"}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h14"/></svg>
+            </button>
+            <span id="auth-links" class="flex items-center gap-1 sm:gap-2">
+              <a href={`${lp(lang, "/account")}?tab=login`} class="btn-quiet hidden sm:inline-flex">{d.nav.login}</a>
+              <a href={`${lp(lang, "/account")}?tab=register`} class="btn-primary !min-h-9 !px-3 !py-2 !text-[13px] max-[419px]:hidden">{d.nav.signup}</a>
+            </span>
             <div id="auth-user" class="relative hidden">
-              <button id="auth-menu-btn" type="button" class="flex items-center rounded-full" aria-haspopup="true" aria-expanded="false" aria-label={d.account.myPage}>
-                <img id="auth-avatar" src="" alt="" width="32" height="32" class="h-8 w-8 rounded-full object-cover" />
+              <button id="auth-menu-btn" type="button" class="flex min-h-11 min-w-11 items-center justify-center rounded-full" aria-haspopup="true" aria-expanded="false" aria-label={d.account.myPage}>
+                <img id="auth-avatar" src="/brand/avatars/original.webp" alt="" width="34" height="34" class="h-[34px] w-[34px] rounded-full border border-line object-cover" />
               </button>
-              <div id="auth-menu" class="absolute right-0 top-full z-50 mt-2 hidden w-44 rounded-lg border border-line bg-surface py-1.5 shadow-lg">
-                <a href={lp(lang, "/account")} class="block px-4 py-2 text-sm hover:bg-subtle">{d.account.myPage}</a>
-                <a href={lp(lang, "/account/settings")} class="block px-4 py-2 text-sm hover:bg-subtle">{d.account.settings}</a>
+              <div id="auth-menu" class="absolute right-0 top-full z-50 mt-2 hidden w-48 rounded-md border border-line bg-surface py-2 shadow-xl">
+                <a href={lp(lang, "/account")} class="block px-4 py-2.5 text-sm hover:bg-subtle">{d.account.myPage}</a>
+                <a href={`${lp(lang, "/community")}?tab=messages`} class="block px-4 py-2.5 text-sm hover:bg-subtle">{en ? "Messages" : "我的消息"}</a>
+                <a href={lp(lang, "/account/settings")} class="block px-4 py-2.5 text-sm hover:bg-subtle">{d.account.settings}</a>
                 <span class="my-1 block border-t border-line"></span>
-                <button id="auth-logout" type="button" class="block w-full px-4 py-2 text-left text-sm hover:bg-subtle">{d.account.logout}</button>
+                <button id="auth-logout" type="button" class="block w-full px-4 py-2.5 text-left text-sm hover:bg-subtle">{d.account.logout}</button>
               </div>
             </div>
-            <a href={switchHref} class="text-sm font-medium text-ink2 underline-offset-4 hover:underline">
-              {lang === "en" ? "中文" : "EN"}
-            </a>
-            <button id="menu-btn" class="lg:hidden rounded-md px-2 py-1.5 text-ink2" aria-label="menu" aria-expanded="false">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            <a href={switchHref} class="btn-quiet !px-2 !text-[13px]">{lang === "en" ? "中文" : "EN"}</a>
+            <button id="menu-btn" type="button" class="icon-button lg:hidden" aria-label={en ? "Open menu" : "打开菜单"} aria-expanded="false" aria-controls="mobile-nav">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
           </div>
         </div>
-        <nav id="mobile-nav" class="hidden lg:hidden pb-4 flex flex-col gap-1 text-[15px]" aria-label="mobile">
-          {
-            navItems.map((n) => (
-              <a href={n.href} class={`py-2 underline-offset-4 hover:underline ${activeKey === n.key ? "font-semibold text-ink" : "text-ink2"}`}>
-                {d.nav[n.key as keyof typeof d.nav]}
-              </a>
-            ))
-          }
-          <div id="mobile-auth-links" class="flex flex-col gap-1">
-            <a href={`${lp(lang, "/account")}?tab=login`} class="py-2 text-ink2 underline-offset-4 hover:underline">{d.nav.login}</a>
-            <a href={`${lp(lang, "/account")}?tab=register`} class="mt-1 w-fit rounded-md bg-primary px-3.5 py-1.5 text-sm font-semibold text-onprimary">{d.nav.signup}</a>
+        <nav id="mobile-nav" class="hidden border-t border-line py-4 lg:hidden" aria-label="mobile">
+          <div class="grid grid-cols-2 gap-2">
+            {navItems.map((n) => <a href={n.href} class={`rounded-sm px-3 py-3 text-[15px] ${activeKey === n.key ? "bg-accent font-semibold" : "hover:bg-subtle"}`}>{d.nav[n.key as keyof typeof d.nav]}</a>)}
           </div>
-          <div id="mobile-auth-user" class="hidden flex-col gap-1">
-            <a href={lp(lang, "/account")} class="py-2 text-ink2 underline-offset-4 hover:underline">{d.account.myPage}</a>
-            <a href={lp(lang, "/account/settings")} class="py-2 text-ink2 underline-offset-4 hover:underline">{d.account.settings}</a>
-            <button id="mobile-auth-logout" type="button" class="w-fit py-2 text-left text-ink2 underline-offset-4 hover:underline">{d.account.logout}</button>
+          <div class="mt-3 flex gap-2 border-t border-line pt-3">
+            <a href={lp(lang, "/search")} class="btn-secondary flex-1">{d.nav.search}</a>
+            <button id="mobile-library-open" type="button" class="btn-secondary flex-1">{en ? "Site index" : "全站索引"}</button>
+          </div>
+          <div id="mobile-auth-links" class="flex gap-2 border-t border-line pt-3 lg:hidden">
+            <a href={`${lp(lang, "/account")}?tab=login`} class="btn-secondary flex-1">{d.nav.login}</a>
+            <a href={`${lp(lang, "/account")}?tab=register`} class="btn-primary flex-1">{d.nav.signup}</a>
+          </div>
+          <div id="mobile-auth-user" class="hidden gap-2 border-t border-line pt-3">
+            <a href={lp(lang, "/account")} class="btn-secondary flex-1">{d.account.myPage}</a>
+            <button id="mobile-auth-logout" type="button" class="btn-secondary flex-1">{d.account.logout}</button>
           </div>
         </nav>
       </div>
     </header>
 
-    <main class="flex-1 w-full" data-pagefind-body>
+    <main id="main-content" class="w-full flex-1" data-pagefind-body>
       <slot />
     </main>
 
-    <footer class="border-t border-line mt-16">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-6 text-sm sm:px-6">
-        <a href={lp(lang, "/")} class="flex items-center gap-2 font-bold" aria-label="Aglaia">
-          <img src="/brand/logo-128.jpg" alt="" class="h-7 w-7 rounded object-cover" width="28" height="28" /> Aglaia 阿格莱亚
-        </a>
-        <nav class="flex flex-wrap gap-x-5 gap-y-2 text-ink2" aria-label="footer">
-          {footerItems.map((n) => <a class="hover:underline underline-offset-4" href={n.href}>{d.nav[n.key as keyof typeof d.nav]}</a>)}
-        </nav>
-        <p class="text-muted">{d.footer.free}</p>
-        <p class="ml-auto text-muted">{d.footer.copy}</p>
+    <footer class="mt-24 border-t border-line">
+      <div class="archive-container py-10 sm:py-14">
+        <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <a href={lp(lang, "/")} class="flex items-center gap-3 font-bold" aria-label="Aglaia">
+              <img src="/brand/logo-128.jpg" alt="" class="h-9 w-9 rounded-sm object-cover" width="36" height="36" /> Aglaia 阿格莱亚
+            </a>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-ink2">{en ? "An AI-native encyclopedia of visual design. Find the right name, understand the recipe, and make it your own." : "一部 AI 原生的视觉设计百科全书。查到名字，理解配方，再把它变成自己的作品。"}</p>
+            <p class="mono-label mt-5 text-ink2">{d.footer.free}</p>
+          </div>
+          <div>
+            <p class="mono-label mb-3 text-muted">{en ? "Explore" : "继续探索"}</p>
+            <nav class="grid gap-2 text-sm" aria-label="footer explore">
+              <a class="w-fit hover:underline hover:underline-offset-4" href={lp(lang, "/library")}>{d.nav.library}</a>
+              <a class="w-fit hover:underline hover:underline-offset-4" href={lp(lang, "/workbench")}>{d.nav.workbench}</a>
+              <a class="w-fit hover:underline hover:underline-offset-4" href={lp(lang, "/community")}>{d.nav.community}</a>
+              <a class="w-fit hover:underline hover:underline-offset-4" href={lp(lang, "/about")}>{d.nav.about}</a>
+            </nav>
+          </div>
+          <div>
+            <p class="mono-label mb-3 text-muted">{en ? "Project" : "项目"}</p>
+            <nav class="grid gap-2 text-sm" aria-label="footer project">
+              <a class="w-fit hover:underline hover:underline-offset-4" href={lp(lang, "/contact")}>{d.nav.contact}</a>
+              <a class="w-fit hover:underline hover:underline-offset-4" href="https://github.com/tartarusxie-hash/aglaia" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a class="w-fit hover:underline hover:underline-offset-4" href="/llms.txt">llms.txt</a>
+              <a class="w-fit hover:underline hover:underline-offset-4" href="/registry.json">Registry JSON</a>
+            </nav>
+          </div>
+        </div>
+        <div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-xs text-muted">
+          <p>{d.footer.copy}</p>
+          <p>{en ? "Design knowledge, shared with care." : "让设计知识被准确地分享。"}</p>
+        </div>
       </div>
     </footer>
 
+    <div id="library-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside id="library-drawer" class="archive-drawer" role="dialog" aria-modal="true" aria-labelledby="library-drawer-title" aria-hidden="true">
+      <div class="flex min-h-full flex-col p-6 sm:p-10">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="mono-label">Aglaia / Index</p>
+            <h2 id="library-drawer-title" class="display-title mt-3 text-4xl">{en ? "The design archive" : "设计档案索引"}</h2>
+          </div>
+          <button id="library-close" type="button" class="icon-button !border-black/25" aria-label={en ? "Close index" : "关闭索引"}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <nav class="mt-10" aria-label="library index">
+          {libraryItems.map((item) => <a class="drawer-index-link" href={item.href}>{d.nav[item.key as keyof typeof d.nav]}</a>)}
+        </nav>
+        <div class="mt-auto pt-10 text-sm leading-relaxed">
+          <p>{en ? "Not sure where to begin? Search by what you want to make." : "不知道从哪里开始？直接搜索你想做的东西。"}</p>
+          <a href={lp(lang, "/search")} class="btn-primary mt-4 !bg-[#262626] !text-[#fdfaf6]">{en ? "Search the archive" : "搜索全部档案"}</a>
+        </div>
+      </div>
+    </aside>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
     <script>
       import { getMe, logout, initialAvatar } from "../lib/account-client";
+      document.documentElement.classList.add("motion-ready");
+      const revealItems = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+        revealItems.forEach((item) => item.classList.add("is-revealed"));
+      } else {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
+        revealItems.forEach((item) => revealObserver.observe(item));
+      }
 
-      const btn = document.getElementById("menu-btn");
-      const nav = document.getElementById("mobile-nav");
-      btn?.addEventListener("click", () => {
-        const open = nav?.classList.toggle("hidden");
-        btn.setAttribute("aria-expanded", String(!open));
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileNav = document.getElementById("mobile-nav");
+      menuBtn?.addEventListener("click", () => {
+        const hidden = mobileNav?.classList.toggle("hidden");
+        menuBtn.setAttribute("aria-expanded", String(!hidden));
       });
 
-      // 站点头部登录状态：静态站，状态全走客户端 JS 请求 /api/auth/me。
-      // 未登录 / 服务不可用时都保持默认的登录/注册链接，不报错。
+      const drawer = document.getElementById("library-drawer");
+      const backdrop = document.getElementById("library-backdrop");
+      const openButtons = [document.getElementById("library-open"), document.getElementById("mobile-library-open")].filter(Boolean) as HTMLElement[];
+      const closeButton = document.getElementById("library-close");
+      let lastFocus: HTMLElement | null = null;
+      function setDrawer(open: boolean) {
+        if (!drawer || !backdrop) return;
+        drawer.classList.toggle("is-open", open);
+        backdrop.classList.toggle("is-open", open);
+        drawer.setAttribute("aria-hidden", String(!open));
+        document.body.style.overflow = open ? "hidden" : "";
+        openButtons.forEach((b) => b.setAttribute("aria-expanded", String(open)));
+        if (open) {
+          lastFocus = document.activeElement as HTMLElement;
+          closeButton?.focus();
+        } else {
+          lastFocus?.focus();
+        }
+      }
+      openButtons.forEach((b) => b.addEventListener("click", () => setDrawer(true)));
+      closeButton?.addEventListener("click", () => setDrawer(false));
+      backdrop?.addEventListener("click", () => setDrawer(false));
+      drawer?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && drawer?.classList.contains("is-open")) setDrawer(false);
+        if (event.key === "Tab" && drawer?.classList.contains("is-open")) {
+          const focusable = Array.from(drawer.querySelectorAll<HTMLElement>("a, button:not([disabled])"));
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+        }
+      });
+
+      document.querySelectorAll<HTMLImageElement>("img.media-fade").forEach((img) => {
+        if (img.complete) img.dataset.loading = "false";
+        else {
+          img.dataset.loading = "true";
+          img.addEventListener("load", () => { img.dataset.loading = "false"; }, { once: true });
+          img.addEventListener("error", () => { img.dataset.loading = "false"; }, { once: true });
+        }
+      });
+
       const authLinks = document.getElementById("auth-links");
       const authUser = document.getElementById("auth-user");
       const authAvatar = document.getElementById("auth-avatar") as HTMLImageElement | null;
       const authMenuBtn = document.getElementById("auth-menu-btn");
       const authMenu = document.getElementById("auth-menu");
-      const mobileLinks = document.getElementById("mobile-auth-links");
       const mobileUser = document.getElementById("mobile-auth-user");
-
+      const mobileAuthLinks = document.getElementById("mobile-auth-links");
       function showLoggedOut() {
         authLinks?.classList.remove("hidden");
         authUser?.classList.add("hidden");
-        mobileLinks?.classList.remove("hidden");
+        mobileAuthLinks?.classList.remove("hidden");
         mobileUser?.classList.add("hidden");
         mobileUser?.classList.remove("flex");
       }
       function showLoggedIn(user) {
         authLinks?.classList.add("hidden");
         authUser?.classList.remove("hidden");
-        mobileLinks?.classList.add("hidden");
+        mobileAuthLinks?.classList.add("hidden");
         mobileUser?.classList.remove("hidden");
         mobileUser?.classList.add("flex");
         if (authAvatar) {
           authAvatar.src = user.avatar_url || initialAvatar(user.nickname);
           authAvatar.alt = user.nickname;
-          authAvatar.onerror = () => {
-            authAvatar.onerror = null;
-            authAvatar.src = initialAvatar(user.nickname);
-          };
+          authAvatar.onerror = () => { authAvatar.onerror = null; authAvatar.src = initialAvatar(user.nickname); };
         }
       }
       async function refreshAuth() {
-        try {
-          showLoggedIn(await getMe());
-        } catch {
-          showLoggedOut();
-        }
+        try { showLoggedIn(await getMe()); }
+        catch { showLoggedOut(); }
       }
       refreshAuth();
-      // 登录/注册/改资料后，账号页会派发该事件，头部即时刷新
       window.addEventListener("aglaia:auth-changed", refreshAuth);
-
       function closeMenu() {
         authMenu?.classList.add("hidden");
         authMenuBtn?.setAttribute("aria-expanded", "false");
       }
-      authMenuBtn?.addEventListener("click", (e) => {
-        e.stopPropagation();
+      authMenuBtn?.addEventListener("click", (event) => {
+        event.stopPropagation();
         const hidden = authMenu?.classList.toggle("hidden");
         authMenuBtn.setAttribute("aria-expanded", String(!hidden));
       });
-      document.addEventListener("click", (e) => {
+      document.addEventListener("click", (event) => {
         if (!authMenu || authMenu.classList.contains("hidden")) return;
-        const t = e.target as Node;
-        if (!authMenu.contains(t) && !(authMenuBtn && authMenuBtn.contains(t))) closeMenu();
+        const target = event.target as Node;
+        if (!authMenu.contains(target) && !(authMenuBtn && authMenuBtn.contains(target))) closeMenu();
       });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeMenu();
-      });
-
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
       async function doLogout() {
-        try {
-          await logout();
-        } catch {}
-        // 刷新本页；若在需要登录的页（设置/管理），该页脚本会把用户带回账号页
+        try { await logout(); } catch {}
         location.reload();
       }
       document.getElementById("auth-logout")?.addEventListener("click", doLogout);
