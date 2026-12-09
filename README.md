@@ -62,8 +62,9 @@ dist/
 ## 当前进度
 
 - Phase 0 规格确认：已完成（规格：`aglaia-spec-ia-2026-11-10`，在目标工作区）。
-- Phase 1 数据与种子：进行中 —— schema 已冻结（`docs/schema.md`）；第 0 批（静态「UI/UX 设计资源库」迁移）已入库；TokenSet v1 已建立；registry.json 已可构建。
-- Phase 2 站点开发：未开始（本仓库暂不含网站代码）。
+- Phase 1 数据与种子：schema 已冻结（`docs/schema.md`）；静态「UI/UX 设计资源库」已入库；TokenSet v1 已建立；registry.json 可构建。
+- Phase 2 站点开发：本仓库已包含 Astro 公开站、内容注册表，以及基于 Cloudflare Pages Functions + D1 的账号功能。
+- 免费技能库：已收录 22 条第三方开源设计 Skills；各条目的许可、来源与核实日期见站点 Skills 页面及对应源码。
 
 ## 投稿
 
