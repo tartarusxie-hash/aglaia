@@ -85,7 +85,7 @@ const footerItems = [
             <!-- 已登录态：头像 + 下拉菜单 -->
             <div id="auth-user" class="relative hidden">
               <button id="auth-menu-btn" type="button" class="flex items-center rounded-full" aria-haspopup="true" aria-expanded="false" aria-label={d.account.myPage}>
-                <img id="auth-avatar" src="" alt="" width="32" height="32" class="h-8 w-8 rounded-full object-cover" />
+                <img id="auth-avatar" src="/brand/avatars/original.webp" alt="" width="32" height="32" class="h-8 w-8 rounded-full object-cover" />
               </button>
               <div id="auth-menu" class="absolute right-0 top-full z-50 mt-2 hidden w-44 rounded-lg border border-line bg-surface py-1.5 shadow-lg">
                 <a href={lp(lang, "/account")} class="block px-4 py-2 text-sm hover:bg-subtle">{d.account.myPage}</a>
@@ -97,7 +97,7 @@ const footerItems = [
             <a href={switchHref} class="text-sm font-medium text-ink2 underline-offset-4 hover:underline">
               {lang === "en" ? "中文" : "EN"}
             </a>
-            <button id="menu-btn" class="lg:hidden rounded-md px-2 py-1.5 text-ink2" aria-label="menu" aria-expanded="false">
+            <button id="menu-btn" type="button" class="lg:hidden rounded-md px-2 py-1.5 text-ink2" aria-label="menu" aria-expanded="false" aria-controls="mobile-nav">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
             </button>
           </div>
@@ -193,9 +193,11 @@ const footerItems = [
       // 登录/注册/改资料后，账号页会派发该事件，头部即时刷新
       window.addEventListener("aglaia:auth-changed", refreshAuth);
 
-      function closeMenu() {
+      function closeMenu(restoreFocus = false) {
+        const wasOpen = authMenu && !authMenu.classList.contains("hidden");
         authMenu?.classList.add("hidden");
         authMenuBtn?.setAttribute("aria-expanded", "false");
+        if (restoreFocus && wasOpen) authMenuBtn?.focus();
       }
       authMenuBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -208,7 +210,7 @@ const footerItems = [
         if (!authMenu.contains(t) && !(authMenuBtn && authMenuBtn.contains(t))) closeMenu();
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeMenu();
+        if (e.key === "Escape") closeMenu(true);
       });
 
       async function doLogout() {

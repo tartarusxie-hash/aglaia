@@ -20,6 +20,7 @@ import {
   newUserId,
 } from "./crypto.js";
 import { ensureDb, publicUser } from "./db.js";
+import { handleCommunity } from "./community.js";
 
 const SESSION_COOKIE = "aglaia_session";
 const SESSION_TTL_SECONDS = 30 * 24 * 3600; // 30 天
@@ -501,6 +502,13 @@ export default {
         const session = await getSessionUser(request, env);
         if (!session) return err("unauthorized", "未登录", 401);
         return json({ user: session.user });
+      }
+
+      // 社区动态与找人可匿名读取；其余社区写操作、私信与个人动态
+      // 在 handleCommunity 内统一校验会话和资源归属。
+      if (path.startsWith("/api/community/") || path === "/api/account/activity") {
+        const session = await getSessionUser(request, env);
+        return handleCommunity(request, env, session);
       }
 
       // 以下接口都需要登录。

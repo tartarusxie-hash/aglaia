@@ -23,8 +23,12 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(path, { credentials: "include", ...init });
+export const isLocalPreview = import.meta.env.DEV && ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
+export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const res = isLocalPreview
+    ? await (await import("./local-api")).localFetch(path, init)
+    : await fetch(path, { credentials: "include", ...init });
   let data: any = null;
   try {
     data = await res.json();
@@ -32,10 +36,12 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     // 非 JSON 响应（如静态服务器的 404 页面）：按状态码处理
   }
   if (!res.ok) {
-    throw new ApiError(res.status, (data && data.error) || res.statusText || "request failed", data && data.field);
+    throw new ApiError(res.status, (data && (data.message || data.error)) || res.statusText || "request failed", data && data.field);
   }
   return data as T;
 }
+
+const request = apiRequest;
 
 const json = (body: unknown): RequestInit => ({
   method: "POST",
