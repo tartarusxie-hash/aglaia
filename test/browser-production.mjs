@@ -132,6 +132,49 @@ await page.goto(`${base}/community/`, { waitUntil: "networkidle" });
 writeFileSync(new URL("community-desktop.png", output), await page.screenshot({ fullPage: true }));
 await page.close();
 
+const contentPages = [
+  ["home", "/"],
+  ["library", "/library/"],
+  ["styles", "/styles/"],
+  ["components", "/components/"],
+  ["effects", "/effects/"],
+  ["style-bauhaus", "/styles/bauhaus/"],
+  ["about", "/about/"],
+  ["community", "/community/"],
+];
+for (const width of [320, 375, 768, 1440]) {
+  const responsive = await browser.newPage({ viewport: { width, height: 900 } });
+  responsive.on("pageerror", (error) => report.errors.push(String(error)));
+  responsive.on("response", (response) => { if (response.status() >= 400) report.badResponses.push(`${response.status()} ${response.url()}`); });
+  for (const [name, path] of contentPages) {
+    await responsive.goto(`${base}${path}`, { waitUntil: "networkidle" });
+    assert.equal(await responsive.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, `${width}px ${path} 存在横向溢出`);
+    writeFileSync(new URL(`content-foundation-${name}-${width}.png`, output), await responsive.screenshot({ fullPage: true }));
+  }
+  await responsive.close();
+}
+
+const noJs = await browser.newPage({ viewport: { width: 375, height: 812 }, javaScriptEnabled: false });
+await noJs.goto(`${base}/`, { waitUntil: "networkidle" });
+assert.equal(await noJs.locator("#home-tasks form[method='get']").isVisible(), true);
+assert.equal(await noJs.locator("[data-home-panel='components']").isVisible(), true, "无 JavaScript 时组件精选仍应可读");
+await noJs.goto(`${base}/library/`, { waitUntil: "networkidle" });
+assert.equal(await noJs.locator("#library-directory [data-library-directory-link]").count(), 8);
+await noJs.goto(`${base}/styles/`, { waitUntil: "networkidle" });
+assert.equal(await noJs.locator("[data-style-row]:visible").count(), 39, "无 JavaScript 时全部风格链接仍应可读");
+await noJs.goto(`${base}/styles/bauhaus/`, { waitUntil: "networkidle" });
+assert.equal(await noJs.locator("#first-prompt figure").count(), 2);
+assert.equal(await noJs.locator("#introduction p").count() > 1, true);
+await noJs.close();
+
+const english = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+await english.goto(`${base}/en/components/`, { waitUntil: "networkidle" });
+assert.equal(await english.locator("[data-compact-hero] h1").textContent(), "Components");
+await english.goto(`${base}/en/styles/bauhaus/`, { waitUntil: "networkidle" });
+assert.equal(await english.locator("#first-prompt").count(), 1);
+assert.equal(await english.locator("[data-style-hero-image]").evaluate((img) => getComputedStyle(img).objectFit), "contain");
+await english.close();
+
 const reduced = await browser.newPage({ viewport: { width: 375, height: 812 }, reducedMotion: "reduce" });
 await reduced.goto(`${base}/`, { waitUntil: "networkidle" });
 assert.equal(await reduced.locator("[data-sc], [data-marquee-toggle]").count(), 0, "减少动态模式不应加载首页自动轮播");
@@ -141,4 +184,4 @@ await reduced.close();
 await browser.close();
 
 console.log(JSON.stringify(report, null, 2));
-if (report.errors.length) process.exitCode = 1;
+if (report.errors.length || report.violations.length || report.badResponses.length) process.exitCode = 1;
