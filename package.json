@@ -9,6 +9,8 @@
     "build:worker": "node worker/scripts/build-worker.mjs",
     "test:worker": "node --test worker/test/api.test.mjs",
     "test:production": "node --test test/production.test.mjs",
+    "test:workbench": "node --test test/workbench-model.test.mjs",
+    "test:workbench:browser": "node test/browser-workbench.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
