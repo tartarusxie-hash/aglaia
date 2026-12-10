@@ -1,0 +1,35 @@
+---
+import { dict, lp, type Lang } from "../../lib/i18n";
+import { entries, effects } from "../../lib/content";
+import { STYLES } from "../../lib/styles-data";
+
+const { lang } = Astro.props as { lang: Lang };
+const en = lang === "en";
+const d = dict(lang);
+const cards = [
+  { href: "/styles", count: STYLES.length, zh: "艺术风格", en: "Art styles", descZh: "定义整体视觉", descEn: "Define the visual language" },
+  { href: "/components", count: entries.length, zh: "组件", en: "Components", descZh: "找到界面零件", descEn: "Find interface parts" },
+  { href: "/effects", count: effects.length, zh: "效果", en: "Effects", descZh: "理解交互动效", descEn: "Explore motion and interaction" },
+];
+---
+<section id="home-tasks" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20" aria-labelledby="home-tasks-title">
+  <p class="text-sm font-medium text-muted">{en ? "Start with a task" : "从你要做的事开始"}</p>
+  <h2 id="home-tasks-title" class="mt-3 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">{en ? "Find the name. Take the prompt. Let AI design." : "查名字，拿提示词，让 AI 做设计。"}</h2>
+  <form action={lp(lang, "/search")} method="get" role="search" class="mt-7 flex max-w-2xl gap-2">
+    <label class="sr-only" for="home-search">{en ? "Search the archive" : "搜索设计档案"}</label>
+    <input id="home-search" name="q" type="search" placeholder={en ? "Glassmorphism / login form" : "玻璃拟态／登录表单"} class="min-h-11 min-w-0 flex-1 rounded-md border border-linestrong bg-surface px-4 py-3" />
+    <button type="submit" class="min-h-11 rounded-md bg-primary px-5 py-3 font-semibold text-onprimary transition-opacity hover:opacity-90">{en ? "Search" : "搜索"}</button>
+  </form>
+  <div class="mt-8 grid gap-4 sm:grid-cols-3">
+    {cards.map((card) => (
+      <a href={lp(lang, card.href)} class="rounded-xl border border-line p-5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ink">
+        <span class="text-sm text-muted">{card.count} {en ? "entries" : "项"}</span>
+        <h3 class="mt-2 text-xl font-semibold">{en ? card.en : card.zh}</h3>
+        <p class="mt-2 text-sm text-ink2">{en ? card.descEn : card.descZh}</p>
+      </a>
+    ))}
+  </div>
+  <nav class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink2" aria-label={en ? "More resources" : "更多资源"}>
+    {(["prompts", "resources", "learn", "skills", "fonts"] as const).map((key) => <a class="underline underline-offset-4" href={lp(lang, `/${key}`)}>{d.nav[key]}</a>)}
+  </nav>
+</section>

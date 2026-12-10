@@ -1,0 +1,66 @@
+---
+import { lp, type Lang } from "../../lib/i18n";
+import { entries, effects } from "../../lib/content";
+import { STYLES } from "../../lib/styles-data";
+import LibraryCard from "../LibraryCard.astro";
+import EffectCard from "../EffectCard.astro";
+
+const { lang } = Astro.props as { lang: Lang };
+const en = lang === "en";
+const tabs = [["styles", en ? "Styles" : "风格"], ["components", en ? "Components" : "组件"], ["effects", en ? "Effects" : "效果"]] as const;
+---
+<section id="featured-archive" class="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="featured-title">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <p class="text-sm font-medium text-muted">{en ? "Browse before choosing" : "先看示例，再做选择"}</p>
+      <h2 id="featured-title" class="mt-2 text-2xl font-bold">{en ? "Selected archive" : "精选档案"}</h2>
+    </div>
+    <a href={lp(lang, "/library")} class="text-sm text-ink2 underline underline-offset-4">{en ? "View the full library" : "查看完整资源库"} →</a>
+  </div>
+  <div role="tablist" class="mt-5 flex flex-wrap gap-2" aria-label={en ? "Featured archive type" : "精选档案类型"}>
+    {tabs.map(([key, label], i) => <button type="button" role="tab" id={`home-tab-${key}`} aria-controls={`home-panel-${key}`} aria-selected={i === 0 ? "true" : "false"} data-home-tab={key} class="min-h-11 rounded-full border border-line px-4 py-2 transition-colors hover:border-ink">{label}</button>)}
+  </div>
+  <div id="home-panel-styles" role="tabpanel" aria-labelledby="home-tab-styles" data-home-panel="styles" class="mt-6 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3">
+    {STYLES.slice(0, 6).map((s) => (
+      <a href={lp(lang, `/styles/${s.id}`)} class="group">
+        <img src={`/brand/styles/${s.id}-card.webp`} alt={en ? `Aglaia in ${s.nameEn} style` : `阿格莱亚变身${s.nameZh}`} width="640" height="360" loading="lazy" decoding="async" class="aspect-video w-full rounded-lg object-cover" />
+        <h3 class="mt-2 font-semibold group-hover:underline group-hover:underline-offset-4">{en ? s.nameEn : s.nameZh}</h3>
+        <p class="text-xs text-muted">{en ? s.nameZh : s.nameEn}</p>
+        <p class="mt-1 text-xs text-muted">{s.years} · {s.origin}</p>
+      </a>
+    ))}
+  </div>
+  <div id="home-panel-components" role="tabpanel" aria-labelledby="home-tab-components" data-home-panel="components" hidden class="mt-6 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3">
+    {entries.slice(0, 6).map((item) => <LibraryCard lang={lang} item={item} />)}
+  </div>
+  <div id="home-panel-effects" role="tabpanel" aria-labelledby="home-tab-effects" data-home-panel="effects" hidden class="mt-6 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3">
+    {effects.slice(0, 6).map((item) => <EffectCard lang={lang} item={item} />)}
+  </div>
+  <script>
+    const tabs = Array.from(document.querySelectorAll("[data-home-tab]"));
+    const activate = (tab: Element) => {
+      const key = tab.getAttribute("data-home-tab");
+      tabs.forEach((item) => {
+        item.setAttribute("aria-selected", String(item === tab));
+        (item as HTMLElement).tabIndex = item === tab ? 0 : -1;
+      });
+      document.querySelectorAll("[data-home-panel]").forEach((panel) => {
+        (panel as HTMLElement).hidden = panel.getAttribute("data-home-panel") !== key;
+      });
+    };
+    tabs.forEach((tab, index) => {
+      (tab as HTMLElement).tabIndex = index === 0 ? 0 : -1;
+      tab.addEventListener("click", () => activate(tab));
+      tab.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes((event as KeyboardEvent).key)) return;
+        event.preventDefault();
+        const key = (event as KeyboardEvent).key;
+        const next = key === "Home" ? 0 : key === "End" ? tabs.length - 1 : (index + (key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        activate(tabs[next]);
+        (tabs[next] as HTMLElement).focus();
+      });
+    });
+  </script>
+  <style>[data-home-panel][hidden] { display: none !important; }</style>
+  <noscript><style>[data-home-tab] { display: none; } [data-home-panel][hidden] { display: grid !important; }</style></noscript>
+</section>

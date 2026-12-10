@@ -30,6 +30,7 @@ const pageTitle = title.startsWith("Aglaia") ? title : `${title} · Aglaia 阿�
 const navItems = [
   { key: "home", href: lp(lang, "/") },
   { key: "library", href: lp(lang, "/library") },
+  { key: "search", href: lp(lang, "/search") },
   { key: "workbench", href: lp(lang, "/workbench") },
   { key: "community", href: lp(lang, "/community") },
 ] as const;
@@ -38,6 +39,7 @@ const activeKey =
   current === "" || current === "home" ? "home"
   : ["components", "prompts", "effects", "resources", "learn", "skills", "styles", "fonts"].includes(current) ? "library"
   : current === "workbench" ? "workbench"
+  : current === "search" ? "search"
   : current === "community" ? "community"
   : current === "account" ? "account"
   : "";

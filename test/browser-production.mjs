@@ -36,7 +36,7 @@ for (const viewport of [
     viewport: innerWidth,
     documentWidth: document.documentElement.scrollWidth,
     headerBackground: getComputedStyle(document.querySelector(".site-header")).backgroundColor,
-    sections: ["slide-styles", "slide-components"].map((id) => {
+    sections: ["slide-film"].map((id) => {
       const section = document.getElementById(id);
       const inner = section?.firstElementChild?.nextElementSibling?.nextElementSibling;
       return { id, height: section?.getBoundingClientRect().height, contentHeight: inner?.getBoundingClientRect().height, scrollHeight: section?.scrollHeight, clientHeight: section?.clientHeight };
@@ -52,18 +52,22 @@ for (const viewport of [
 
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 await page.goto(`${base}/`, { waitUntil: "networkidle" });
-const carousel = page.locator("[data-sc]").first();
-const toggle = carousel.locator("[data-sc-toggle]");
-await toggle.click();
-assert.equal(await toggle.getAttribute("aria-pressed"), "true");
-const activeBefore = await carousel.locator("[data-sc-item].is-active").getAttribute("data-sc-pos");
-await page.waitForTimeout(2800);
-assert.equal(await carousel.locator("[data-sc-item].is-active").getAttribute("data-sc-pos"), activeBefore, "暂停后轮播仍移动");
-await carousel.locator("[data-sc-next]").focus();
-await page.keyboard.press("ArrowRight");
-await page.waitForTimeout(600);
-assert.notEqual(await carousel.locator("[data-sc-item].is-active").getAttribute("data-sc-pos"), activeBefore, "键盘未能切换轮播");
-assert.equal(await carousel.locator("[data-sc-item][inert]").count(), 78, "轮播克隆必须退出可访问性树与 Tab 顺序");
+assert.equal(await page.locator("#home-tasks input[name='q']").count(), 1);
+assert.equal(await page.locator("#featured-archive [data-home-tab]").count(), 3);
+assert.equal(await page.locator("[data-home-panel='styles']").isVisible(), true);
+assert.equal(await page.locator("[data-home-panel='components']").isVisible(), false, "默认不应展开组件面板");
+assert.equal(await page.locator("[data-home-panel='effects']").isVisible(), false, "默认不应展开效果面板");
+await page.locator("[data-home-tab='effects']").click();
+assert.equal(await page.locator("[data-home-panel='effects']").isVisible(), true);
+assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+const effectsTab = page.locator("[data-home-tab='effects']");
+await effectsTab.focus();
+await page.keyboard.press("ArrowLeft");
+assert.equal(await page.locator("[data-home-tab='components']").getAttribute("aria-selected"), "true");
+assert.equal(await page.locator("[data-home-panel='components']").isVisible(), true);
+await page.locator("[data-home-tab='styles']").click();
+assert.equal(await page.locator("[data-home-panel='styles']").isVisible(), true);
+assert.equal(await page.locator("[data-sc], [data-marquee-toggle]").count(), 0, "首页不应再包含自动轮播");
 await audit(page, "home-desktop");
 
 for (const path of ["/community/", "/privacy/", "/en/terms/", "/library/"]) {
@@ -76,7 +80,8 @@ await page.close();
 
 const reduced = await browser.newPage({ viewport: { width: 375, height: 812 }, reducedMotion: "reduce" });
 await reduced.goto(`${base}/`, { waitUntil: "networkidle" });
-assert.equal(await reduced.locator("[data-sc-toggle]").first().getAttribute("aria-pressed"), "true", "减少动态效果时轮播应默认暂停");
+assert.equal(await reduced.locator("[data-sc], [data-marquee-toggle]").count(), 0, "减少动态模式不应加载首页自动轮播");
+assert.equal(await reduced.locator("[data-home-panel='styles']").isVisible(), true, "减少动态模式仍应展示静态精选");
 assert.equal(await reduced.locator("#hero-video").evaluate((video) => video.paused), true, "减少动态效果时品牌片不应自动播放");
 await reduced.close();
 await browser.close();

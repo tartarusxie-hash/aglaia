@@ -50,14 +50,27 @@ test("首页导航背景不依赖未生成的自定义透明度类", () => {
   assert.match(base, /site-header/);
 });
 
-test("首页小屏使用可增长高度并保留品牌片 metadata 加载", () => {
+test("首页保留完整品牌片与移动任务入口", () => {
   const home = read("src/views/Home.astro");
-  assert.match(home, /id="slide-styles" class="[^"]*min-h-\[100svh\]/);
-  assert.match(home, /id="slide-components" class="[^"]*min-h-\[100svh\]/);
-  assert.doesNotMatch(home, /id="slide-styles" class="[^"]*(?<![\w-])h-\[100svh\]/);
-  assert.doesNotMatch(home, /id="slide-components" class="[^"]*(?<![\w-])h-\[100svh\]/);
+  assert.match(home, /id="slide-film" class="[^"]*h-\[100svh\]/);
   assert.match(home, /preload="metadata"/);
   assert.match(home, /hero-mobile-copy/);
+  assert.match(home, /href="#home-tasks"/);
+  assert.doesNotMatch(home, /id="slide-styles"/);
+  assert.doesNotMatch(home, /id="slide-components"/);
+});
+
+test("首页保留品牌片并提供任务搜索与静态精选", () => {
+  const home = read("src/views/Home.astro");
+  assert.ok(exists("src/components/home/HomeTasks.astro"), "HomeTasks 组件必须存在");
+  const tasks = read("src/components/home/HomeTasks.astro");
+  assert.match(home, /hero\.webm/);
+  assert.match(home, /HomeTasks/);
+  assert.match(home, /FeaturedArchive/);
+  assert.match(home, /id="hero-settled"/);
+  assert.match(tasks, /id="home-tasks"/);
+  assert.doesNotMatch(home, /scroll-snap-type:\s*y/);
+  assert.doesNotMatch(home, /MarqueeRow/);
 });
 
 test("轮播提供暂停、位置和减少动态效果支持", () => {
