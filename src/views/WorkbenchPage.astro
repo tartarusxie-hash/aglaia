@@ -1,67 +1,176 @@
 ---
-import Base from "../layouts/Base.astro";
-import { dict, lp, type Lang } from "../lib/i18n";
-import { effects } from "../lib/content";
-import EffectCard from "../components/EffectCard.astro";
-
+import "../styles/global.css";
+import "../styles/workbench.css";
+import type { Lang } from "../lib/i18n";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const d = dict(lang);
 const en = lang === "en";
-const sandboxFx = effects.filter((e) => e.interactive).slice(0, 6);
-const phases = en
-  ? [
-      ["Phase 1 · Now", "The resource library: names, prompts, effects, principles — everything the workbench will assemble from."],
-      ["Phase 2", "Preview sandboxes grow up: apply effects to your own components, tweak parameters, compare platforms side by side."],
-      ["Phase 3", "The assembler: pick components, arrange an early App interaction model in-platform, export it into your own source code and hand it to your AI."],
-    ]
-  : [
-      ["第一期 · 现在", "资源库先行：名字、提示词、效果、原则——工作台将来要拼装的零件先备齐。"],
-      ["第二期", "预览沙盒长大：把效果套到你自己的组件上、拖参数、多端形态并排对比。"],
-      ["第三期", "拼装器：在站内选组件、拼出一个早期 App 交互模型，导出进你自己的源码，交给你的 AI 继续做。"],
-    ];
+const title = en ? "Aglaia Workbench — Design and prototype" : "Aglaia 工作台 — 设计与原型";
+const description = en ? "A local-first visual editor for assembling Aglaia resources, designing screens and testing prototypes." : "使用阿格莱亚资源组装页面、编辑视觉属性、测试原型并导出作品的本地优先视觉编辑器。";
+const canonical = `https://aglaia.design${en ? "/en" : ""}/workbench/`;
 ---
-
-<Base lang={lang} title={en ? "Workbench" : "工作台"} current="workbench">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-10">
-    <p><span class="rounded-full border border-linestrong px-3 py-1 text-sm font-medium">{d.workbench.badge}</span></p>
-    <h1 class="mt-4 text-3xl font-bold tracking-tight">{en ? "The Workbench" : "工作台"}</h1>
-    <p class="mt-3 max-w-2xl leading-relaxed text-ink2">
-      {en
-        ? "The workbench will let you assemble an early App interaction model right here — pick components, apply effects, arrange screens — then export it into your own source code and hand it to your AI. It is deliberately phased: the resource library comes first, because an assembler without good parts assembles nothing worth keeping. There is no editor here yet, and we won't pretend otherwise."
-        : "工作台的目标是让你在站内拼出一个早期 App 交互模型：选组件、套效果、排屏幕，然后导出进你自己的源码，交给你的 AI 继续做。它被有意排在资源库之后——没有好零件的拼装器，拼不出值得留下的东西。这里暂时没有编辑器，我们不会假装它已经存在。"}
-    </p>
-
-    <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-5 rounded-lg border border-line bg-surface p-5">
-      <img src="/brand/mascot-standing.jpg" alt={en ? "Aglaia, the site mascot" : "吉祥物阿格莱亚"} class="h-36 w-auto self-start rounded-md border border-line sm:self-center" width="750" height="880" />
-      <div>
-        <div class="font-semibold">{en ? "Aglaia · your guide" : "阿格莱亚 · 向导"}</div>
-        <p class="mt-1.5 max-w-xl leading-relaxed text-ink2">
-          {en
-            ? "Start with the sandboxes below — they are live now, and they are the workbench's first parts. The assembler itself is still on its way; when it lands, the effects and components you meet here are the ones you will build with."
-            : "先从下面的沙盒开始——它们现在就能玩，也是工作台的第一批零件。拼装器本体还在路上；等它到了，你在这里遇见的效果和组件，就是你动手拼的时候用的那一批。"}
-        </p>
-      </div>
-    </div>
-
-    <h2 class="mt-12 text-2xl font-bold">{en ? "Preview sandboxes (live now)" : "预览沙盒（现在就能玩）"}</h2>
-    <p class="mt-1.5 max-w-2xl text-ink2">{en ? "These interactive effect previews are the seed of the workbench sandbox: same stage, same parameter model, growing toward full components." : "这些可交互的效果预览就是工作台沙盒的种子：同一个舞台、同一套参数模型，将来长到完整组件。"}</p>
-    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{sandboxFx.map((e) => <EffectCard lang={lang} item={e} />)}</div>
-    <p class="mt-4"><a class="text-sm font-medium hover:underline underline-offset-4" href={lp(lang, "/effects")}>{en ? "All effects →" : "全部效果 →"}</a></p>
-
-    <h2 class="mt-12 text-2xl font-bold">{en ? "Roadmap" : "路线图"}</h2>
-    <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-      {phases.map(([t, body]) => (
-        <div class="rounded-lg border border-line bg-surface p-5">
-          <div class="font-semibold">{t}</div>
-          <p class="mt-1.5 text-sm leading-relaxed text-ink2">{body}</p>
+<!doctype html>
+<html lang={en ? "en" : "zh-CN"}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#202123" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="zh-CN" href="https://aglaia.design/workbench/" />
+    <link rel="alternate" hreflang="en" href="https://aglaia.design/en/workbench/" />
+    <link rel="alternate" hreflang="x-default" href="https://aglaia.design/workbench/" />
+    <link rel="icon" type="image/webp" href="/brand/avatars/official.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://aglaia.design/og/aglaia-og.png" />
+    <title>{title}</title>
+  </head>
+  <body class="wb-body">
+    <div id="workbench" class="wb-app" data-lang={lang}>
+      <a class="wb-skip" href="#wb-viewport">{en ? "Skip to canvas" : "跳到画布"}</a>
+      <header class="wb-topbar">
+        <div class="wb-topbar-start">
+          <a class="wb-home" href={en ? "/en/" : "/"} aria-label={en ? "Back to Aglaia home" : "返回阿格莱亚首页"}><span aria-hidden="true">A</span></a>
+          <span class="wb-divider" aria-hidden="true"></span>
+          <label class="sr-only" for="wb-project-name">{en ? "Project name" : "项目名称"}</label>
+          <input id="wb-project-name" class="wb-project-name" value={en ? "Untitled project" : "未命名项目"} maxlength="80" aria-label={en ? "Project name" : "项目名称"} />
+          <span id="wb-save-status" class="wb-save-status" role="status">{en ? "Local project" : "本地项目"}</span>
         </div>
-      ))}
+        <nav class="wb-mode-switch" aria-label={en ? "Editor mode" : "编辑模式"}>
+          <button type="button" class="is-active" data-mode="design" aria-pressed="true">{en ? "Design" : "设计"}</button>
+          <button type="button" data-mode="prototype" aria-pressed="false">{en ? "Prototype" : "原型"}</button>
+          <button type="button" data-mode="inspect" aria-pressed="false">{en ? "Inspect" : "检查"}</button>
+        </nav>
+        <div class="wb-topbar-actions">
+          <button id="wb-undo" class="wb-icon-button" type="button" title={en ? "Undo (⌘Z)" : "撤销（⌘Z）"} aria-label={en ? "Undo" : "撤销"} disabled><span aria-hidden="true">↶</span></button>
+          <button id="wb-redo" class="wb-icon-button" type="button" title={en ? "Redo (⇧⌘Z)" : "重做（⇧⌘Z）"} aria-label={en ? "Redo" : "重做"} disabled><span aria-hidden="true">↷</span></button>
+          <span class="wb-divider" aria-hidden="true"></span>
+          <label class="sr-only" for="wb-device-size">{en ? "Page size" : "页面尺寸"}</label>
+          <select id="wb-device-size" class="wb-device-select" aria-label={en ? "Page size" : "页面尺寸"}>
+            <option value="390x844">Mobile · 390 × 844</option>
+            <option value="768x1024">Tablet · 768 × 1024</option>
+            <option value="1440x900">Desktop · 1440 × 900</option>
+          </select>
+          <button id="wb-preview" class="wb-button wb-button-primary" type="button" aria-label={en ? "Preview prototype" : "预览原型"}><span aria-hidden="true">▶</span><span>{en ? "Preview" : "预览"}</span></button>
+          <button id="wb-share" class="wb-button wb-button-compact" type="button">{en ? "Share" : "分享"}</button>
+          <button id="wb-export" class="wb-button wb-button-compact" type="button">{en ? "Export" : "导出"}</button>
+        </div>
+      </header>
+
+      <div class="wb-app-main">
+        <aside id="wb-left" class="wb-panel wb-left" aria-label={en ? "Project navigation" : "项目导航"}>
+          <div class="wb-panel-tabs" role="tablist" aria-label={en ? "Navigation panels" : "导航面板"}>
+            <button role="tab" type="button" data-left-tab="pages" aria-selected="true">{en ? "Pages" : "页面"}</button>
+            <button role="tab" type="button" data-left-tab="layers" aria-selected="false">{en ? "Layers" : "图层"}</button>
+            <button role="tab" type="button" data-left-tab="assets" aria-selected="false">{en ? "Assets" : "资源"}</button>
+          </div>
+          <section class="wb-left-section" data-left-panel="pages">
+            <div class="wb-section-heading"><h2>{en ? "Pages" : "页面"}</h2><button id="wb-add-page" class="wb-icon-button" type="button" aria-label={en ? "Add page" : "新建页面"}>＋</button></div>
+            <div id="wb-page-list" class="wb-page-list"></div>
+            <div class="wb-panel-note"><span class="wb-local-dot" aria-hidden="true"></span>{en ? "Saved on this device" : "项目仅保存在此设备"}</div>
+          </section>
+          <section class="wb-left-section" data-left-panel="layers" hidden>
+            <div class="wb-section-heading"><h2>{en ? "Layers" : "图层"}</h2><span id="wb-layer-count" class="wb-count">0</span></div>
+            <div id="wb-layer-list" class="wb-layer-list"></div>
+          </section>
+          <section class="wb-left-section" data-left-panel="assets" hidden>
+            <div class="wb-section-heading"><h2>{en ? "Basic elements" : "基础元素"}</h2></div>
+            <div class="wb-asset-grid">
+              <button type="button" data-add-element="text"><span class="wb-asset-symbol" aria-hidden="true">T</span><span>{en ? "Text" : "文本"}</span></button>
+              <button type="button" data-add-element="button"><span class="wb-asset-button" aria-hidden="true">Button</span><span>{en ? "Button" : "按钮"}</span></button>
+              <button type="button" data-add-element="rect"><span class="wb-asset-rect" aria-hidden="true"></span><span>{en ? "Rectangle" : "矩形"}</span></button>
+              <button type="button" data-add-element="image"><span class="wb-asset-image" aria-hidden="true">▧</span><span>{en ? "Image" : "图片"}</span></button>
+            </div>
+            <div class="wb-section-heading wb-assets-heading"><h2>{en ? "Aglaia imagery" : "阿格莱亚素材"}</h2></div>
+            <div class="wb-brand-assets">
+              <button type="button" data-asset-src="/brand/mascot-standing.jpg"><img src="/brand/mascot-standing.jpg" alt="" width="750" height="880" /><span>{en ? "Mascot" : "阿格莱亚"}</span></button>
+              <button type="button" data-asset-src="/brand/sections/components-bg.webp"><img src="/brand/sections/components-bg.webp" alt="" width="1200" height="800" /><span>{en ? "Components" : "组件档案"}</span></button>
+              <button type="button" data-asset-src="/brand/styles/art-styles-bg-right.webp"><img src="/brand/styles/art-styles-bg-right.webp" alt="" width="1200" height="800" /><span>{en ? "Styles" : "艺术风格"}</span></button>
+            </div>
+            <p class="wb-panel-hint">{en ? "Select an asset to place it on the active page." : "点击素材即可放入当前页面。"}</p>
+          </section>
+        </aside>
+
+        <main class="wb-center">
+          <div class="wb-canvas-tools" role="toolbar" aria-label={en ? "Canvas tools" : "画布工具"}>
+            <button id="wb-tool-select" class="is-active" type="button" aria-label={en ? "Select tool (V)" : "选择工具（V）"} aria-pressed="true"><span aria-hidden="true">↖</span></button>
+            <button id="wb-tool-hand" type="button" aria-label={en ? "Hand tool (H)" : "抓手工具（H）"} aria-pressed="false"><span aria-hidden="true">✋</span></button>
+            <span class="wb-divider" aria-hidden="true"></span>
+            <button id="wb-toggle-grid" class="is-active" type="button" aria-label={en ? "Toggle pixel grid" : "显示或隐藏网格"} aria-pressed="true"><span aria-hidden="true">▦</span></button>
+          </div>
+          <div id="wb-viewport" class="wb-viewport has-grid" tabindex="0" aria-label={en ? "Design canvas. Use arrow keys to move selected elements." : "设计画布。使用方向键移动选中元素。"}>
+            <div id="wb-world" class="wb-world">
+              <div id="wb-page" class="wb-page"></div>
+            </div>
+            <div id="wb-marquee" class="wb-marquee" hidden></div>
+            <div id="wb-canvas-empty" class="wb-canvas-empty" hidden><p>{en ? "No element selected" : "未选中元素"}</p><span>{en ? "Choose an asset or select a layer to begin." : "从左侧添加资源，或选择一个图层。"}</span></div>
+          </div>
+          <div class="wb-canvas-status">
+            <span id="wb-selection-status">{en ? "No selection" : "未选择"}</span>
+            <div class="wb-zoom-controls">
+              <button id="wb-zoom-out" type="button" aria-label={en ? "Zoom out" : "缩小"}>−</button>
+              <button id="wb-zoom-value" type="button" title={en ? "Fit to screen" : "适应画布"}>100%</button>
+              <button id="wb-zoom-in" type="button" aria-label={en ? "Zoom in" : "放大"}>＋</button>
+              <button id="wb-zoom-fit" type="button">{en ? "Fit" : "适应"}</button>
+            </div>
+          </div>
+        </main>
+
+        <aside id="wb-right" class="wb-panel wb-right" aria-label={en ? "Properties" : "属性面板"}>
+          <section id="wb-design-panel" class="wb-right-panel">
+            <div class="wb-inspector-heading"><div><span class="wb-eyebrow">{en ? "Design" : "设计"}</span><h2 id="wb-selected-name">{en ? "Page properties" : "页面属性"}</h2></div><button id="wb-more-help" class="wb-icon-button" type="button" aria-label={en ? "Keyboard shortcuts" : "键盘快捷键"}>?</button></div>
+            <div id="wb-page-properties">
+              <div class="wb-property-section"><h3>{en ? "Canvas" : "画布"}</h3><div class="wb-field-grid"><label>W<input id="wb-page-width" type="number" min="240" max="3000" /></label><label>H<input id="wb-page-height" type="number" min="240" max="3000" /></label></div><label class="wb-field-row"><span>{en ? "Background" : "背景"}</span><input id="wb-page-background" type="color" /></label></div>
+            </div>
+            <div id="wb-element-properties" hidden>
+              <div class="wb-property-section"><h3>{en ? "Layout" : "布局"}</h3><div class="wb-field-grid"><label>X<input data-prop="x" type="number" /></label><label>Y<input data-prop="y" type="number" /></label><label>W<input data-prop="width" type="number" min="1" /></label><label>H<input data-prop="height" type="number" min="1" /></label><label>↻<input data-prop="rotation" type="number" step="1" /></label><label>%<input data-prop="opacity" type="number" min="0" max="100" /></label></div><div class="wb-align-grid" aria-label={en ? "Align selection" : "对齐选中元素"}><button type="button" data-align="left" title={en ? "Align left" : "左对齐"}>⇤</button><button type="button" data-align="center" title={en ? "Align horizontal center" : "水平居中"}>↔</button><button type="button" data-align="right" title={en ? "Align right" : "右对齐"}>⇥</button><button type="button" data-align="top" title={en ? "Align top" : "顶部对齐"}>⤒</button><button type="button" data-align="middle" title={en ? "Align vertical center" : "垂直居中"}>↕</button><button type="button" data-align="bottom" title={en ? "Align bottom" : "底部对齐"}>⤓</button></div></div>
+              <div class="wb-property-section" id="wb-content-properties"><h3>{en ? "Content" : "内容"}</h3><label class="wb-field-stack"><span>{en ? "Text" : "文本"}</span><textarea id="wb-element-text" rows="3" maxlength="5000"></textarea></label><label class="wb-field-stack" id="wb-image-src-wrap"><span>URL</span><input id="wb-image-src" type="url" /></label><label class="wb-field-stack" id="wb-image-alt-wrap"><span>Alt</span><input id="wb-image-alt" type="text" maxlength="200" /></label></div>
+              <div class="wb-property-section"><h3>{en ? "Appearance" : "外观"}</h3><div class="wb-color-grid"><label><span>{en ? "Fill" : "填充"}</span><input data-prop="fill" type="text" class="wb-color-text" /></label><label><span>{en ? "Text color" : "文字颜色"}</span><input data-prop="color" type="text" class="wb-color-text" /></label></div><div class="wb-field-grid"><label><span>{en ? "Font" : "字号"}</span><input data-prop="fontSize" type="number" min="8" max="240" /></label><label><span>{en ? "Weight" : "字重"}</span><select data-prop="fontWeight"><option value="400">400</option><option value="500">500</option><option value="600">600</option><option value="700">700</option></select></label><label><span>{en ? "Radius" : "圆角"}</span><input data-prop="radius" type="number" min="0" max="500" /></label><label><span>{en ? "Border" : "描边"}</span><input data-prop="borderWidth" type="number" min="0" max="40" /></label></div><label class="wb-field-row"><span>{en ? "Shadow" : "阴影"}</span><select data-prop="shadow"><option value="none">None</option><option value="sm">Small</option><option value="md">Medium</option><option value="lg">Large</option></select></label></div>
+              <div class="wb-property-actions"><button id="wb-duplicate" type="button">{en ? "Duplicate" : "创建副本"}</button><button id="wb-delete" class="wb-danger" type="button">{en ? "Delete" : "删除"}</button></div>
+            </div>
+          </section>
+          <section id="wb-prototype-panel" class="wb-right-panel" hidden>
+            <div class="wb-inspector-heading"><div><span class="wb-eyebrow">{en ? "Prototype" : "原型"}</span><h2>{en ? "Interactions" : "交互连接"}</h2></div></div>
+            <div class="wb-property-section"><p class="wb-panel-hint">{en ? "Select a button or element, then link it to another page. Test the connection in Preview." : "选择一个按钮或元素，将它连接到另一个页面，再通过预览验证。"}</p><label class="wb-field-stack"><span>{en ? "Selected trigger" : "选中触发元素"}</span><input id="wb-prototype-source" type="text" readonly /></label><label class="wb-field-stack"><span>{en ? "Destination page" : "目标页面"}</span><select id="wb-prototype-target"></select></label><button id="wb-connect-prototype" class="wb-button wb-button-primary wb-full" type="button">{en ? "Connect on click" : "添加点击连接"}</button></div>
+            <div class="wb-property-section"><h3>{en ? "Page connections" : "页面连接"}</h3><div id="wb-prototype-links" class="wb-prototype-links"></div></div>
+          </section>
+          <section id="wb-inspect-panel" class="wb-right-panel" hidden>
+            <div class="wb-inspector-heading"><div><span class="wb-eyebrow">{en ? "Inspect" : "检查"}</span><h2>{en ? "CSS properties" : "CSS 属性"}</h2></div><button id="wb-copy-css" class="wb-icon-button" type="button" aria-label={en ? "Copy CSS" : "复制 CSS"}>⧉</button></div>
+            <div class="wb-property-section"><div id="wb-inspect-empty" class="wb-empty-inspector">{en ? "Select an element to inspect its layout and styles." : "选择一个元素以检查布局与样式。"}</div><pre id="wb-css-output" tabindex="0"><code></code></pre></div>
+          </section>
+        </aside>
+      </div>
+
+      <nav class="wb-mobile-nav" aria-label={en ? "Mobile panels" : "移动端面板"}>
+        <button type="button" data-mobile-panel="left">{en ? "Pages & assets" : "页面与资源"}</button>
+        <button type="button" data-mobile-panel="canvas" class="is-active">{en ? "Canvas" : "画布"}</button>
+        <button type="button" data-mobile-panel="right">{en ? "Properties" : "属性"}</button>
+      </nav>
+      <button id="wb-panel-backdrop" class="wb-panel-backdrop" type="button" aria-label={en ? "Close panel" : "关闭面板"} hidden></button>
     </div>
-    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-muted">
-      {en
-        ? <>Want to share a complete case or method? <a href={lp(lang, "/community")} class="text-ink underline underline-offset-4">Publish it in the community</a>. The workbench is part of the free core library.</>
-        : <>想分享完整案例或创作方法？<a href={lp(lang, "/community")} class="text-ink underline underline-offset-4">到社区发布作品</a>。工作台属于永久免费的核心资源库。</>}
-    </p>
-  </div>
-</Base>
+
+    <dialog id="wb-preview-dialog" class="wb-preview-dialog">
+      <div class="wb-dialog-header"><div><span class="wb-eyebrow">{en ? "Prototype preview" : "原型预览"}</span><strong id="wb-preview-title"></strong></div><div class="wb-dialog-actions"><select id="wb-preview-size" aria-label={en ? "Preview viewport" : "预览尺寸"}><option value="responsive">{en ? "Responsive" : "适应窗口"}</option><option value="390">390 px</option><option value="768">768 px</option></select><button id="wb-preview-close" class="wb-icon-button" type="button" aria-label={en ? "Close preview" : "关闭预览"}>×</button></div></div>
+      <iframe id="wb-preview-frame" title={en ? "Interactive project preview" : "可交互项目预览"} sandbox="allow-scripts"></iframe>
+    </dialog>
+
+    <dialog id="wb-export-dialog" class="wb-export-dialog">
+      <form method="dialog" class="wb-dialog-header"><div><span class="wb-eyebrow">{en ? "Local-first project" : "本地优先项目"}</span><h2>{en ? "Export & share" : "导出与分享"}</h2></div><button class="wb-icon-button" aria-label={en ? "Close" : "关闭"}>×</button></form>
+      <div class="wb-export-content"><p>{en ? "Your project stays on this device. Share the JSON file with a collaborator or export a standalone HTML prototype." : "项目默认保存在当前设备。你可以将 JSON 文件分享给协作者，或导出可独立打开的 HTML 原型。"}</p>
+        <button id="wb-download-html" class="wb-export-option" type="button"><span class="wb-export-icon" aria-hidden="true">&lt;/&gt;</span><span><strong>{en ? "Standalone HTML" : "独立 HTML 原型"}</strong><small>{en ? "Interactive, portable, no server required" : "包含原型交互，无需服务器"}</small></span><span aria-hidden="true">↓</span></button>
+        <button id="wb-download-json" class="wb-export-option" type="button"><span class="wb-export-icon" aria-hidden="true">{ }</span><span><strong>Aglaia JSON</strong><small>{en ? "Editable project document, version 1" : "可编辑的项目文档，版本 1"}</small></span><span aria-hidden="true">↓</span></button>
+        <button id="wb-copy-json" class="wb-button wb-full" type="button">{en ? "Copy project JSON" : "复制项目 JSON"}</button>
+      </div>
+    </dialog>
+
+    <dialog id="wb-help-dialog" class="wb-help-dialog"><form method="dialog"><div class="wb-dialog-header"><h2>{en ? "Keyboard shortcuts" : "键盘快捷键"}</h2><button class="wb-icon-button" aria-label={en ? "Close" : "关闭"}>×</button></div><dl class="wb-shortcuts"><div><dt>V / H</dt><dd>{en ? "Select / hand tool" : "选择／抓手工具"}</dd></div><div><dt>⌘ / Ctrl + Z</dt><dd>{en ? "Undo" : "撤销"}</dd></div><div><dt>⇧ + ⌘ / Ctrl + Z</dt><dd>{en ? "Redo" : "重做"}</dd></div><div><dt>⌘ / Ctrl + D</dt><dd>{en ? "Duplicate" : "创建副本"}</dd></div><div><dt>Delete</dt><dd>{en ? "Delete selection" : "删除选中元素"}</dd></div><div><dt>Arrow keys</dt><dd>{en ? "Move by 1 px; Shift moves 10 px" : "移动 1 px；按住 Shift 移动 10 px"}</dd></div><div><dt>⌘ / Ctrl + 0</dt><dd>{en ? "Fit canvas" : "适应画布"}</dd></div><div><dt>Space + drag</dt><dd>{en ? "Pan canvas" : "平移画布"}</dd></div></dl></form></dialog>
+    <div id="wb-toast" class="wb-toast" role="status" aria-live="polite"></div>
+    <div id="wb-loading" class="wb-loading"><span class="wb-loading-mark">A</span><p>{en ? "Opening your local project…" : "正在打开本地项目……"}</p></div>
+    <script>
+      import { initWorkbench } from "../lib/workbench/editor.ts";
+      initWorkbench();
+    </script>
+  </body>
+</html>
