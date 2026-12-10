@@ -1,0 +1,66 @@
+---
+import { lp, type Lang } from "../../lib/i18n";
+const { lang } = Astro.props as { lang: Lang };
+const en = lang === "en";
+---
+<section id="home-community" class="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20" aria-labelledby="home-community-title">
+  <div class="rounded-xl border border-line p-6 sm:p-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-medium text-muted">{en ? "Built through sharing" : "在分享中生长"}</p>
+        <h2 id="home-community-title" class="mt-3 text-2xl font-bold">{en ? "See what the community is making" : "看看社区正在创作什么"}</h2>
+      </div>
+      <a href={lp(lang, "/community")} class="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-onprimary">{en ? "Visit or contribute" : "进入社区或发布"} →</a>
+    </div>
+    <p class="mt-4 max-w-2xl leading-relaxed text-ink2">{en ? "Published works and discussions come directly from the community. Share a reproducible design recipe so others can learn and build on it." : "这里展示社区真实发布的作品与讨论。你也可以分享可复现的设计配方，让别人学习并继续创作。"}</p>
+    <div id="home-community-list" class="mt-6 grid gap-4 md:grid-cols-3" aria-live="polite" aria-busy="true">
+      <p class="text-sm text-muted md:col-span-3">{en ? "Loading community activity…" : "正在读取社区动态……"}</p>
+    </div>
+    <noscript><p class="mt-5 text-sm text-ink2"><a href={lp(lang, "/community")} class="underline underline-offset-4">{en ? "Visit the community to read the latest posts." : "进入社区查看最新作品与讨论。"}</a></p></noscript>
+  </div>
+  <script>
+    import { getFeedPage } from "../../lib/community-client";
+
+    const list = document.querySelector("#home-community-list");
+    const response = await getFeedPage("all", 1, 3).catch(() => null);
+    const en = document.documentElement.lang === "en";
+    const communityPath = en ? "/en/community/" : "/community/";
+    if (list) {
+      list.replaceChildren();
+      list.setAttribute("aria-busy", "false");
+      if (response) {
+        for (const post of response.posts) {
+          const article = document.createElement("article");
+          article.className = "rounded-lg border border-line p-5";
+          const title = document.createElement("h3");
+          const link = document.createElement("a");
+          const meta = document.createElement("p");
+          const body = document.createElement("p");
+          link.href = `${communityPath}#post-${encodeURIComponent(post.id)}`;
+          link.textContent = post.title;
+          link.className = "font-semibold underline-offset-4 hover:underline";
+          title.append(link);
+          const kind = post.kind === "work" ? (en ? "Work" : "作品") : (en ? "Discussion" : "讨论");
+          const official = post.author?.role === "official" ? (en ? " · Official" : " · 官方") : "";
+          meta.textContent = `${post.author?.nickname || (en ? "Community member" : "社区成员")} · ${kind}${official}`;
+          meta.className = "mt-2 text-xs text-muted";
+          body.textContent = post.body.slice(0, 160);
+          body.className = "mt-3 line-clamp-4 text-sm leading-relaxed text-ink2";
+          article.append(title, meta, body);
+          list.append(article);
+        }
+        if (!response.posts.length) {
+          const empty = document.createElement("p");
+          empty.className = "text-sm text-ink2 md:col-span-3";
+          empty.textContent = en ? "No published posts yet. Start the first contribution." : "还没有已发布内容，来发布第一份作品。";
+          list.append(empty);
+        }
+      } else {
+        const unavailable = document.createElement("p");
+        unavailable.className = "text-sm text-ink2 md:col-span-3";
+        unavailable.textContent = en ? "Community posts are unavailable right now. Visit the community to contribute." : "社区动态暂时无法读取，你仍可以进入社区查看和贡献。";
+        list.append(unavailable);
+      }
+    }
+  </script>
+</section>

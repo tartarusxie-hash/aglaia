@@ -122,7 +122,7 @@ function postCard(post: Post) {
   const role = post.author?.role === "official" ? `<span class="ml-2 border border-line px-1.5 py-0.5 text-[10px] text-muted">${text.official}</span>` : "";
   const tags = post.tags.map((tag) => `<span class="border border-line px-2 py-1 text-[11px] text-ink2"># ${esc(tag)}</span>`).join("");
   const comments = post.comments.slice(-3).map((comment) => `<div class="mt-3 flex gap-2.5">${avatar(comment.author, "h-7 w-7")}<div class="min-w-0 text-sm"><p><strong>${esc(comment.author?.nickname)}</strong><span class="ml-2 text-xs text-muted">${formatDate(comment.created_at)}</span></p><p class="mt-1 whitespace-pre-wrap leading-relaxed text-ink2">${nl2br(comment.body)}</p></div></div>`).join("");
-  return `<article class="community-post" data-post-id="${esc(post.id)}">
+  return `<article id="post-${esc(post.id)}" class="community-post scroll-mt-32" data-post-id="${esc(post.id)}">
     <header class="flex items-center gap-3">${avatar(post.author)}<div class="min-w-0 flex-1"><p class="flex flex-wrap items-center font-semibold">${esc(post.author?.nickname)}${role}</p><p class="mt-0.5 text-xs text-muted">${formatDate(post.created_at)} · ${post.kind === "work" ? (en ? "Work" : "作品") : (en ? "Discussion" : "讨论")}</p></div></header>
     <h3 class="mt-5 text-xl font-semibold leading-snug">${esc(post.title)}</h3>
     <p class="mt-3 whitespace-pre-wrap text-[15px] leading-relaxed text-ink2">${nl2br(post.body)}</p>
@@ -160,6 +160,12 @@ function renderFeed() {
   if (count) count.textContent = String(feedTotal).padStart(2, "0");
   const workCount = document.querySelector("[data-tab-count='works']");
   if (workCount) workCount.textContent = String(workPosts.length).padStart(2, "0");
+  if (location.hash.startsWith("#post-")) {
+    let id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = ""; }
+    const target = id ? document.getElementById(id) : null;
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+  }
 }
 function renderPeople() {
   const query = (($("people-search") as HTMLInputElement | null)?.value || "").trim().toLowerCase();

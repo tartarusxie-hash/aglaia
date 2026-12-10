@@ -50,6 +50,17 @@ const total = patterns.length + entries.length + prompts.length + scenes.length 
       )}
     </div>
 
+    <section id="full-preface" class="mt-14 max-w-3xl scroll-mt-24 border-t border-line pt-10" aria-labelledby="full-preface-title">
+      <p class="text-sm font-medium text-muted">{en ? "The original preface" : "完整序言"}</p>
+      <h2 id="full-preface-title" class="mt-3 text-3xl font-bold tracking-tight">{en ? "Before We Begin" : "写在前面"}</h2>
+      <div class="mt-7 space-y-5 leading-loose text-ink2">
+        <p>{en ? <>Hi, I'm Khan, the designer behind Aglaia.<br />Aglaia is an AI-friendly design resource library built for vibecoders.</> : <>大家好，我是「阿格莱亚」的设计师可汗。<br />阿格莱亚是一个专门为 vibecoder 设计的 AI 友好型设计资源库。</>}</p>
+        <p>{en ? <>Our goal is to help more people like me — not formally trained,<br />but determined to build high-quality web and software work by vibecoding.</> : <>我们的目标，是帮助更多像我一样并非科班出身、<br />想靠 vibecoding 做出高质量网页与软件作品的朋友。</>}</p>
+        <p>{en ? <>Like the academic work we did at university,<br />precise expression depends on solid knowledge.<br />But most vibecoders face the same dilemma —<br />when we try to describe a UI/UX effect, a motion, an interaction,<br />or even just say what a component is and what it does,<br />we often can't say it right, and AI can't understand what we actually mean.</> : <>就像我们在大学里做学术一样，<br />严谨的表达有赖于扎实的知识功底。<br />但是绝大多数 vibecoder 都面临着相同的困境——<br />想描述一种 UI/UX 效果、一段动效、一次交互，<br />甚至只是说清某个组件是什么、要承担什么功能时，<br />我们常常词不达意，AI 也就无法理解我们真正的意思。</>}</p>
+        <p>{en ? <>That is why I set out to design Aglaia:<br />a knowledge base of aesthetics for website and software visual design,<br />an AI-native encyclopedia of aesthetics, ever growing, ever improving.</> : <>正因如此，我才考虑并设计了阿格莱亚：<br />一个「网站与软件视觉设计的美学知识库」，<br />一部不断生长、不断完善的「AI原生的美学百科全书」。</>}</p>
+      </div>
+    </section>
+
     <section class="mt-14 grid items-start gap-6 md:grid-cols-2">
       <img src="/brand/mascot-concept.jpg" alt={en ? "Aglaia mascot concept art" : "阿格莱亚吉祥物设定图"} class="w-full rounded-lg border border-line" width="1320" height="880" loading="lazy" />
       <div>

@@ -107,6 +107,23 @@ const promptPosition = await page.locator("#first-prompt").evaluate((el) => el.g
 const introPosition = await page.locator("#introduction").evaluate((el) => el.getBoundingClientRect().top + scrollY);
 assert.ok(promptPosition < introPosition, "第一个 Prompt 应位于简介之前");
 
+await page.goto(`${base}/`, { waitUntil: "networkidle" });
+assert.equal(await page.locator("#home-community-list").count(), 1);
+const firstPostLink = page.locator("#home-community-list a[href*='#post-']").first();
+if (await firstPostLink.count()) {
+  const href = await firstPostLink.getAttribute("href");
+  await firstPostLink.click();
+  await page.waitForLoadState("networkidle");
+  assert.equal(new URL(page.url()).hash, new URL(href, base).hash);
+  assert.equal(await page.locator(new URL(page.url()).hash).count(), 1, "社区原帖锚点必须唯一");
+}
+await page.goto(`${base}/about/`, { waitUntil: "networkidle" });
+assert.equal(await page.locator("#full-preface").count(), 1);
+assert.equal(await page.locator("#full-preface > div > p").count(), 4, "完整四段序言必须保留");
+await page.goto(`${base}/community/`, { waitUntil: "networkidle" });
+assert.equal(await page.locator("#community-contribution-model").count(), 1);
+assert.equal(await page.locator("#community-contribution-model > div > div").count(), 4, "四项社区贡献说明必须保留");
+
 for (const path of ["/community/", "/privacy/", "/en/terms/", "/library/"]) {
   await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
   await audit(page, path);

@@ -123,6 +123,17 @@ const secondaryCls = "inline-flex min-h-11 items-center justify-center rounded-m
         <button type="button" class={primaryCls} data-open-composer>{en ? "Start a contribution →" : "发布第一份作品 →"}</button>
       </div>
     </div>
+
+    <section id="community-contribution-model" class="mt-14 scroll-mt-24 border-t border-line py-12" aria-labelledby="contribution-model-title">
+      <h2 id="contribution-model-title" class="text-2xl font-bold tracking-tight">{en ? "Why contribute" : "为什么一起共建"}</h2>
+      <p class="mt-4 max-w-3xl leading-relaxed text-ink2">{en ? "Aglaia is not an encyclopedia built by one person. What it becomes depends on everyone who shares." : "阿格莱亚不是一个人做的百科全书。它长成什么样，取决于每一个来分享的人。"}</p>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="border-t-2 border-ink pt-4"><h3 class="font-semibold"><span class="mr-2 text-sm text-muted">01</span>{en ? "Share your work" : "分享你的作品"}</h3><p class="mt-2 text-sm leading-relaxed text-ink2">{en ? "UI/UX, interaction, motion — bring the recipe (style + components + prompt) so others can reproduce it and build on it." : "UI/UX、交互、动效，带上它的配方（风格 + 组件 + 提示词），让别人能复现、能再创作。"}</p></div>
+        <div class="border-t-2 border-ink pt-4"><h3 class="font-semibold"><span class="mr-2 text-sm text-muted">02</span>{en ? "Contributions pay back" : "贡献有回报"}</h3><p class="mt-2 text-sm leading-relaxed text-ink2">{en ? "Get your submission accepted, join a review, fix an error — earn contribution points, and exchange them for credits." : "提交被收录、参与评审、修错补译，都能拿到贡献值；贡献值可以换成信用点。"}</p></div>
+        <div class="border-t-2 border-ink pt-4"><h3 class="font-semibold"><span class="mr-2 text-sm text-muted">03</span>{en ? "Good work can sell" : "好作品能卖"}</h3><p class="mt-2 text-sm leading-relaxed text-ink2">{en ? "In the creator marketplace, you price your own work; the platform only takes a service fee — no buyouts, no exclusivity." : "创作者市场里，你的作品由你定价；平台只收服务费，不买断、不独占。"}</p></div>
+        <div class="border-t-2 border-ink pt-4"><h3 class="font-semibold"><span class="mr-2 text-sm text-muted">04</span>{en ? "Grow it together" : "一起让它长大"}</h3><p class="mt-2 text-sm leading-relaxed text-ink2">{en ? "What's missing is listed openly on the community page; contributions fill the gaps first. Every share makes this encyclopedia more complete." : "社区缺什么，缺口清单公开在社区页；贡献先补缺口。每一次分享，都让这部百科全书更完整。"}</p></div>
+      </div>
+    </section>
   </div>
 
   <dialog id="composer-dialog" class="composer-dialog" aria-labelledby="composer-title">
