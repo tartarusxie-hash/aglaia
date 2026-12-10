@@ -1,0 +1,16 @@
+---
+import type { Lang } from "../../lib/i18n";
+const { lang } = Astro.props as { lang: Lang };
+const en = lang === "en";
+const links = [
+  ["first-prompt", en ? "First prompt" : "第一个 Prompt"],
+  ["style-card", en ? "Style card" : "风格卡"],
+  ["introduction", en ? "Introduction" : "简介"],
+  ["references", en ? "Works and references" : "代表作品与参考来源"],
+  ["history", en ? "History" : "历史流变"],
+  ["related", en ? "Related entries" : "相关条目"],
+] as const;
+---
+<nav aria-label={en ? "On this page" : "本页目录"} class="style-toc flex flex-col gap-1">
+  {links.map(([id, label]) => <a href={`#${id}`} class="rounded-md px-3 py-2 text-sm text-ink2 transition-colors hover:bg-subtle hover:text-ink">{label}</a>)}
+</nav>

@@ -1,0 +1,40 @@
+---
+import type { Lang } from "../../lib/i18n";
+
+interface Props {
+  lang: Lang;
+  style: {
+    promptZh: string;
+    promptEn: string;
+    variants: { label: string; zh: string; en: string }[];
+  };
+}
+const { lang, style: s } = Astro.props;
+const en = lang === "en";
+---
+<section id="first-prompt" class="scroll-mt-24 py-12" aria-labelledby="first-prompt-title">
+  <h2 id="first-prompt-title" class="text-2xl font-bold tracking-tight">{en ? "The first prompt" : "第一个 prompt"}</h2>
+  <p class="mt-3 leading-7 text-ink2">{en ? "Say this style to an AI, in the first sentence. Copy and use it directly." : "要跟 AI 说这个风格，第一句话就这么说。直接复制就能用。"}</p>
+  <div class="mt-6 space-y-4">
+    <figure class="rounded-lg border border-line p-5">
+      <figcaption class="text-sm text-muted">中文</figcaption>
+      <blockquote class="mt-2 leading-8">{s.promptZh}</blockquote>
+      <button type="button" data-copy={s.promptZh} class="copy-btn mt-4 min-h-11 rounded-full border border-line px-4 py-1.5 text-sm hover:border-ink">{en ? "Copy" : "复制"}</button>
+    </figure>
+    <figure class="rounded-lg border border-line p-5">
+      <figcaption class="text-sm text-muted">English</figcaption>
+      <blockquote class="mt-2 leading-8">{s.promptEn}</blockquote>
+      <button type="button" data-copy={s.promptEn} class="copy-btn mt-4 min-h-11 rounded-full border border-line px-4 py-1.5 text-sm hover:border-ink">{en ? "Copy" : "复制"}</button>
+    </figure>
+  </div>
+  <h3 class="mt-10 text-lg font-semibold">{en ? "Variations" : "变体"}</h3>
+  <ul class="mt-4 space-y-5">
+    {s.variants.map((variant) => (
+      <li>
+        <p class="font-medium">{variant.label}</p>
+        <p class="mt-1 leading-7 text-ink2">{variant.zh}</p>
+        <p class="mt-1 text-sm leading-6 text-muted">{variant.en}</p>
+      </li>
+    ))}
+  </ul>
+</section>

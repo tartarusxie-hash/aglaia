@@ -97,6 +97,15 @@ const before = await page.locator("[data-effect-item]:visible").count();
 await page.locator("[data-effects-more]").click();
 assert.ok(await page.locator("[data-effect-item]:visible").count() > before, "加载更多应展开后续效果");
 await page.setViewportSize({ width: 1440, height: 1000 });
+await page.goto(`${base}/styles/bauhaus/`, { waitUntil: "networkidle" });
+const styleHeroImage = page.locator("[data-style-hero-image]");
+assert.equal(await styleHeroImage.evaluate((img) => getComputedStyle(img).objectFit), "contain");
+assert.equal(await page.locator("#first-prompt").count(), 1);
+assert.equal(await page.locator(".copy-btn").count() >= 2, true);
+assert.equal(await page.locator("text=样张草稿，待审").count(), 0);
+const promptPosition = await page.locator("#first-prompt").evaluate((el) => el.getBoundingClientRect().top + scrollY);
+const introPosition = await page.locator("#introduction").evaluate((el) => el.getBoundingClientRect().top + scrollY);
+assert.ok(promptPosition < introPosition, "第一个 Prompt 应位于简介之前");
 
 for (const path of ["/community/", "/privacy/", "/en/terms/", "/library/"]) {
   await page.goto(`${base}${path}`, { waitUntil: "networkidle" });

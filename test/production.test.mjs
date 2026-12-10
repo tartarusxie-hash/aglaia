@@ -101,3 +101,10 @@ test("资源库三个核心分类各保留六张静态精选", () => {
     assert.match(library, new RegExp(`${name}\\.slice\\(0, 6\\)`), `${name} 应只输出六张精选卡`);
   }
 });
+
+test("风格详情 Prompt 前置且不公开内部审稿状态", () => {
+  const page = read("src/views/StylePage.astro");
+  assert.ok(page.indexOf("<StylePrompt") < page.indexOf('id="introduction"'));
+  assert.match(page, /StyleToc/);
+  assert.doesNotMatch(page, /s\.footerNote/);
+});
