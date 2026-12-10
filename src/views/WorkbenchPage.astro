@@ -60,8 +60,8 @@ const phases = en
     </div>
     <p class="mt-6 max-w-2xl text-sm leading-relaxed text-muted">
       {en
-        ? "Community submissions (GitHub PR) open only after the official launch — foundation first. The workbench is part of the free core library."
-        : "社区投稿（GitHub PR）等正式上线后再开放——先打地基。工作台属于永久免费的核心资源库。"}
+        ? <>Want to share a complete case or method? <a href={lp(lang, "/community")} class="text-ink underline underline-offset-4">Publish it in the community</a>. The workbench is part of the free core library.</>
+        : <>想分享完整案例或创作方法？<a href={lp(lang, "/community")} class="text-ink underline underline-offset-4">到社区发布作品</a>。工作台属于永久免费的核心资源库。</>}
     </p>
   </div>
 </Base>

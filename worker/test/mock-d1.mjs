@@ -20,6 +20,14 @@ export class MockD1 {
     this.users = new Map(); // id -> row
     this.usersByEmail = new Map(); // email -> id
     this.sessions = new Map(); // id -> row
+    this.posts = new Map();
+    this.reactions = new Map(); // `${post_id}:${user_id}:${kind}` -> row
+    this.comments = new Map();
+    this.follows = new Map(); // `${follower_id}:${following_id}` -> row
+    this.conversations = new Map();
+    this.conversationMembers = new Map(); // `${conversation_id}:${user_id}` -> row
+    this.messages = new Map();
+    this.messageReads = new Map(); // `${message_id}:${user_id}` -> row
     this.execCalls = [];
     this.ddlCalls = []; // ensureDb 逐条跑的迁移 DDL（CREATE TABLE / CREATE INDEX）
   }
@@ -97,6 +105,56 @@ export class MockD1 {
     if (q.startsWith("select count(*) as total from users")) {
       return { total: this.users.size };
     }
+    if (q.startsWith("select id, author_id, kind, title, body, image_url, tags_json, created_at from posts where id = ?")) {
+      const row = this.posts.get(p[0]);
+      return row ? { ...row } : null;
+    }
+    if (q.startsWith("select id from posts where id = ?")) {
+      const row = this.posts.get(p[0]);
+      return row ? { id: row.id } : null;
+    }
+    if (q.startsWith("select (select count(*) from post_reactions where post_id = ? and kind = 'like')")) {
+      const rows = [...this.reactions.values()].filter((r) => r.post_id === p[0]);
+      return {
+        like_count: rows.filter((r) => r.kind === "like").length,
+        favorite_count: rows.filter((r) => r.kind === "favorite").length,
+      };
+    }
+    if (q.startsWith("select kind from post_reactions where post_id = ? and user_id = ? and kind = ?")) {
+      const row = this.reactions.get(`${p[0]}:${p[1]}:${p[2]}`);
+      return row ? { kind: row.kind } : null;
+    }
+    if (q.startsWith("select (select count(*) from posts where author_id = ?)")) {
+      return {
+        post_count: [...this.posts.values()].filter((post) => post.author_id === p[0]).length,
+        follower_count: [...this.follows.values()].filter((f) => f.following_id === p[1]).length,
+        following_count: [...this.follows.values()].filter((f) => f.follower_id === p[2]).length,
+      };
+    }
+    if (q.startsWith("select follower_id from follows where follower_id = ? and following_id = ?")) {
+      const row = this.follows.get(`${p[0]}:${p[1]}`);
+      return row ? { follower_id: row.follower_id } : null;
+    }
+    if (q.startsWith("select u.id, u.nickname") && q.includes("from conversation_members m join users u")) {
+      const member = [...this.conversationMembers.values()].find((m) => m.conversation_id === p[0] && m.user_id !== p[1]);
+      return member ? this._userById(member.user_id) : null;
+    }
+    if (q.startsWith("select id, sender_id, body, created_at from messages where conversation_id = ? order by created_at desc limit 1")) {
+      const row = [...this.messages.values()].filter((m) => m.conversation_id === p[0]).sort((a, b) => b.created_at - a.created_at)[0];
+      return row ? { id: row.id, sender_id: row.sender_id, body: row.body, created_at: row.created_at } : null;
+    }
+    if (q.startsWith("select count(*) as total from messages m left join message_reads r")) {
+      const total = [...this.messages.values()].filter((m) => m.conversation_id === p[1] && m.sender_id !== p[2] && !this.messageReads.has(`${m.id}:${p[0]}`)).length;
+      return { total };
+    }
+    if (q.startsWith("select a.conversation_id from conversation_members a join conversation_members b")) {
+      const row = [...this.conversationMembers.values()].find((m) => m.user_id === p[0] && this.conversationMembers.has(`${m.conversation_id}:${p[1]}`));
+      return row ? { conversation_id: row.conversation_id } : null;
+    }
+    if (q.startsWith("select conversation_id from conversation_members where conversation_id = ? and user_id = ?")) {
+      const row = this.conversationMembers.get(`${p[0]}:${p[1]}`);
+      return row ? { conversation_id: row.conversation_id } : null;
+    }
     throw new Error(`MockD1: unsupported SELECT: ${q}`);
   }
 
@@ -108,6 +166,39 @@ export class MockD1 {
         .slice(offset, offset + limit)
         .map((u) => ({ ...u }));
       return rows;
+    }
+    if (q.startsWith("select id, author_id, kind, title, body, image_url, tags_json, created_at from posts where author_id = ?")) {
+      return [...this.posts.values()].filter((post) => post.author_id === p[0]).sort((a, b) => b.created_at - a.created_at).map((post) => ({ ...post }));
+    }
+    if (q.startsWith("select id, author_id, kind, title, body, image_url, tags_json, created_at from posts where kind = ?")) {
+      return [...this.posts.values()].filter((post) => post.kind === p[0]).sort((a, b) => b.created_at - a.created_at).map((post) => ({ ...post }));
+    }
+    if (q.startsWith("select id, author_id, kind, title, body, image_url, tags_json, created_at from posts order by created_at desc")) {
+      return [...this.posts.values()].sort((a, b) => b.created_at - a.created_at).map((post) => ({ ...post }));
+    }
+    if (q.startsWith("select p.id, p.author_id") && q.includes("from posts p join post_reactions r")) {
+      const ids = [...this.reactions.values()].filter((r) => r.user_id === p[0] && r.kind === p[1]).sort((a, b) => b.created_at - a.created_at).map((r) => r.post_id);
+      return ids.map((id) => ({ ...this.posts.get(id) })).filter((post) => post.id);
+    }
+    if (q.startsWith("select id, post_id, author_id, body, created_at from comments where post_id = ?")) {
+      return [...this.comments.values()].filter((c) => c.post_id === p[0]).sort((a, b) => a.created_at - b.created_at).map((c) => ({ ...c }));
+    }
+    if (q.startsWith("select kind from post_reactions where post_id = ? and user_id = ?")) {
+      return [...this.reactions.values()].filter((r) => r.post_id === p[0] && r.user_id === p[1]).map((r) => ({ kind: r.kind }));
+    }
+    if (q.startsWith("select id, nickname, email, avatar_type") && q.includes("order by created_at asc")) {
+      return [...this.users.values()].sort((a, b) => a.created_at - b.created_at).map((u) => ({ ...u }));
+    }
+    if (q.startsWith("select u.id, u.nickname") && q.includes("from follows f join users u")) {
+      const following = q.includes("u.id = f.following_id");
+      const rows = [...this.follows.values()].filter((f) => following ? f.follower_id === p[0] : f.following_id === p[0]).sort((a, b) => b.created_at - a.created_at);
+      return rows.map((f) => this._userById(following ? f.following_id : f.follower_id)).filter(Boolean);
+    }
+    if (q.startsWith("select conversation_id from conversation_members where user_id = ?")) {
+      return [...this.conversationMembers.values()].filter((m) => m.user_id === p[0]).map((m) => ({ conversation_id: m.conversation_id }));
+    }
+    if (q.startsWith("select id, sender_id, body, created_at from messages where conversation_id = ? order by created_at asc")) {
+      return [...this.messages.values()].filter((m) => m.conversation_id === p[0]).sort((a, b) => a.created_at - b.created_at).map((m) => ({ id: m.id, sender_id: m.sender_id, body: m.body, created_at: m.created_at }));
     }
     throw new Error(`MockD1: unsupported SELECT (all): ${q}`);
   }
@@ -194,6 +285,61 @@ export class MockD1 {
       const u = this.users.get(p[1]);
       if (u) u.password_hash = p[0];
       return { success: true, meta: { changes: u ? 1 : 0 } };
+    }
+    if (q.startsWith("insert into posts")) {
+      const [id, authorId, kind, title, body, imageUrl, tagsJson, createdAt] = p;
+      this.posts.set(id, { id, author_id: authorId, kind, title, body, image_url: imageUrl, tags_json: tagsJson, created_at: createdAt });
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("insert into post_reactions")) {
+      const [postId, userId, kind, createdAt] = p;
+      this.reactions.set(`${postId}:${userId}:${kind}`, { post_id: postId, user_id: userId, kind, created_at: createdAt });
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("delete from post_reactions")) {
+      const deleted = this.reactions.delete(`${p[0]}:${p[1]}:${p[2]}`);
+      return { success: true, meta: { changes: deleted ? 1 : 0 } };
+    }
+    if (q.startsWith("insert into comments")) {
+      const [id, postId, authorId, body, createdAt] = p;
+      this.comments.set(id, { id, post_id: postId, author_id: authorId, body, created_at: createdAt });
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("insert into follows")) {
+      const [followerId, followingId, createdAt] = p;
+      this.follows.set(`${followerId}:${followingId}`, { follower_id: followerId, following_id: followingId, created_at: createdAt });
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("delete from follows")) {
+      const deleted = this.follows.delete(`${p[0]}:${p[1]}`);
+      return { success: true, meta: { changes: deleted ? 1 : 0 } };
+    }
+    if (q.startsWith("insert into conversations")) {
+      this.conversations.set(p[0], { id: p[0], created_at: p[1] });
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("insert into conversation_members")) {
+      const [conversationA, userA, conversationB, userB] = p;
+      this.conversationMembers.set(`${conversationA}:${userA}`, { conversation_id: conversationA, user_id: userA });
+      this.conversationMembers.set(`${conversationB}:${userB}`, { conversation_id: conversationB, user_id: userB });
+      return { success: true, meta: { changes: 2 } };
+    }
+    if (q.startsWith("insert into messages")) {
+      const [id, conversationId, senderId, body, createdAt] = p;
+      this.messages.set(id, { id, conversation_id: conversationId, sender_id: senderId, body, created_at: createdAt });
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("insert or ignore into message_reads")) {
+      const [userId, readAt, conversationId, senderId] = p;
+      let changes = 0;
+      for (const message of this.messages.values()) {
+        const key = `${message.id}:${userId}`;
+        if (message.conversation_id === conversationId && message.sender_id !== senderId && !this.messageReads.has(key)) {
+          this.messageReads.set(key, { message_id: message.id, user_id: userId, read_at: readAt });
+          changes++;
+        }
+      }
+      return { success: true, meta: { changes } };
     }
     throw new Error(`MockD1: unsupported statement: ${q}`);
   }
