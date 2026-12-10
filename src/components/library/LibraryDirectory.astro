@@ -1,0 +1,36 @@
+---
+import { dict, lp, type Lang } from "../../lib/i18n";
+import { LIBRARY_SECTIONS, type LibrarySection } from "../../lib/library";
+
+const { lang, counts } = Astro.props as { lang: Lang; counts: Record<LibrarySection, number> };
+const en = lang === "en";
+const d = dict(lang);
+const core = new Set<LibrarySection>(["styles", "components", "effects"]);
+const descriptions: Record<"styles" | "components" | "effects", { zh: string; en: string }> = {
+  styles: { zh: "理解视觉语言，查看风格卡与完整提示词。", en: "Understand visual languages, style cards and complete prompts." },
+  components: { zh: "按名称和用途找到界面组件及其用法。", en: "Find interface components by name, purpose and usage." },
+  effects: { zh: "观看真实效果，理解并复用交互动效。", en: "See live effects, then understand and reuse the interaction." },
+};
+const imageFor = (key: LibrarySection) => key === "styles" ? "/brand/styles/art-styles-bg-right.webp" : `/brand/sections/${key}-bg.webp`;
+---
+<div id="library-directory" class="mt-8">
+  <div class="grid gap-4 sm:grid-cols-3">
+    {LIBRARY_SECTIONS.filter((section) => core.has(section.key)).map((section) => (
+      <a data-library-directory-link={section.key} href={section.zhOnly ? section.href : lp(lang, section.href)} class="group rounded-xl border border-line p-4 transition-colors hover:border-ink">
+        <img src={imageFor(section.key)} alt="" width="640" height="360" loading="lazy" decoding="async" class="h-28 w-full rounded-lg bg-subtle object-contain" />
+        <div class="mt-4 flex items-baseline justify-between gap-3">
+          <h2 class="text-xl font-semibold group-hover:underline group-hover:underline-offset-4">{d.nav[section.key]}</h2>
+          <span class="text-sm text-muted">{counts[section.key]} {en ? "entries" : "项"}</span>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-ink2">{descriptions[section.key as "styles" | "components" | "effects"][en ? "en" : "zh"]}</p>
+      </a>
+    ))}
+  </div>
+  <nav class="mt-6 flex flex-wrap gap-3" aria-label={en ? "More library sections" : "更多资源分类"}>
+    {LIBRARY_SECTIONS.filter((section) => !core.has(section.key)).map((section) => (
+      <a data-library-directory-link={section.key} class="rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-ink" href={lp(lang, section.href)}>
+        {d.nav[section.key]}<span class="ml-2 text-muted">{counts[section.key]}</span>
+      </a>
+    ))}
+  </nav>
+</div>

@@ -70,6 +70,17 @@ assert.equal(await page.locator("[data-home-panel='styles']").isVisible(), true)
 assert.equal(await page.locator("[data-sc], [data-marquee-toggle]").count(), 0, "首页不应再包含自动轮播");
 await audit(page, "home-desktop");
 
+await page.goto(`${base}/library/`, { waitUntil: "networkidle" });
+assert.equal(await page.locator("#library-directory [data-library-directory-link]").count(), 8, "资源库必须提供八个真实分类入口");
+for (const key of ["styles", "components", "effects"]) {
+  assert.equal(await page.locator(`[data-library-featured='${key}'] > a, [data-library-featured='${key}'] > .fx-card`).count(), 6, `${key} 应保留六张精选`);
+}
+assert.equal(await page.locator("[data-sc], [data-marquee-toggle]").count(), 0, "资源库不应再包含自动轮播");
+assert.equal(await page.locator("link[href*='fonts.googleapis.com']").count(), 0, "资源库不应额外请求字体预览");
+assert.equal(await page.locator("a[href='/registry.json']").count(), 1);
+assert.equal(await page.locator("a[href='/llms.txt']").count(), 1);
+writeFileSync(new URL("library-desktop.png", output), await page.screenshot({ fullPage: true }));
+
 for (const path of ["/community/", "/privacy/", "/en/terms/", "/library/"]) {
   await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
   await audit(page, path);

@@ -86,9 +86,18 @@ test("轮播提供暂停、位置和减少动态效果支持", () => {
   assert.match(marquee, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
-test("资源库枢纽页每区限制精选卡片数量", () => {
+test("资源库使用紧凑目录而不是八个大横幅轮播", () => {
+  const page = read("src/views/LibraryPage.astro");
+  assert.match(page, /LibraryDirectory/);
+  assert.doesNotMatch(page, /SectionCarousel/);
+  assert.doesNotMatch(page, /StyleCarousel/);
+  assert.match(page, /registry\.json/);
+  assert.match(page, /llms\.txt/);
+});
+
+test("资源库三个核心分类各保留六张静态精选", () => {
   const library = read("src/views/LibraryPage.astro");
-  for (const name of ["componentCards", "effectCards", "promptCards", "resourceCards", "learnCards", "skillCards", "fontCards"]) {
+  for (const name of ["STYLES", "entries", "effects"]) {
     assert.match(library, new RegExp(`${name}\\.slice\\(0, 6\\)`), `${name} 应只输出六张精选卡`);
   }
 });
