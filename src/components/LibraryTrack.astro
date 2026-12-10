@@ -36,7 +36,6 @@ const capsuleClass = "absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/9)] roun
       href={lp(lang, "/library")}
       data-lib-track-link
       data-lib-track-index={0}
-      aria-pressed={active === "all"}
       aria-current={active === "all" ? "page" : undefined}
       class={`relative z-10 flex-1 whitespace-nowrap rounded-full py-2 text-center text-[13px] font-medium transition-colors duration-300 sm:text-sm ${active === "all" ? "text-ink" : "text-ink2 hover:text-ink"}`}
     >
@@ -50,7 +49,6 @@ const capsuleClass = "absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/9)] roun
           href={s.zhOnly ? s.href : lp(lang, s.href)}
           data-lib-track-link
           data-lib-track-index={idx}
-          aria-pressed={isActive}
           aria-current={isActive ? "page" : undefined}
           class={`relative z-10 flex-1 whitespace-nowrap rounded-full py-2 text-center text-[13px] font-medium transition-colors duration-300 sm:text-sm ${isActive ? "text-ink" : "text-ink2 hover:text-ink"}`}
         >
@@ -70,8 +68,8 @@ const capsuleClass = "absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/9)] roun
       const link = (ev.target as HTMLElement).closest("[data-lib-track-link]") as HTMLAnchorElement | null;
       if (!link) return;
       const idx = Number(link.dataset.libTrackIndex || "0");
-      const pressed = link.getAttribute("aria-pressed") === "true";
-      if (pressed || reduceMotion) return; // 已在当前页：不拦截；减动效：直接跳转
+      const current = link.getAttribute("aria-current") === "page";
+      if (current || reduceMotion) return; // 已在当前页：不拦截；减动效：直接跳转
       ev.preventDefault();
       const el = track as HTMLElement;
       let capsule = track.querySelector("[data-lib-capsule]") as HTMLElement | null;
@@ -100,11 +98,9 @@ const capsuleClass = "absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/9)] roun
       track.querySelectorAll("[data-lib-track-link]").forEach((l) => {
         l.classList.remove("text-ink");
         l.classList.add("text-ink2");
-        l.setAttribute("aria-pressed", "false");
       });
       link.classList.remove("text-ink2");
       link.classList.add("text-ink");
-      link.setAttribute("aria-pressed", "true");
       const href = link.getAttribute("href") || "";
       setTimeout(() => { window.location.href = href; }, 280);
     });

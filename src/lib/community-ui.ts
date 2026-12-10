@@ -3,9 +3,11 @@ import {
   addComment,
   createPost,
   getConversations,
-  getFeed,
+  getFeedPage,
   getMessages,
-  getPeople,
+  getPeoplePage,
+  reportContent,
+  toggleBlock,
   sendMessage,
   startConversation,
   toggleFollow,
@@ -45,6 +47,11 @@ const text = {
   selectFile: en ? "Please choose a work image." : "请选择要上传的作品图片。",
   rights: en ? "Please confirm you have the right to share this work." : "请确认你拥有发布该内容的权利。",
   official: en ? "Preview guide" : "预览向导",
+  more: en ? "Load more" : "加载更多",
+  report: en ? "Report" : "举报",
+  reported: en ? "Report received. Thank you for helping keep the community useful." : "举报已提交，感谢你共同维护社区质量。",
+  blocked: en ? "User blocked. Direct messages are now disabled in both directions." : "已拉黑该用户，双方私信已停用。",
+  unblocked: en ? "User unblocked." : "已解除拉黑。",
 };
 // 只影响社区模块；沿用原版边框、圆角和颜色，不引入另一套视觉系统。
 const style = document.createElement("style");
@@ -65,7 +72,13 @@ let activeConversation: string | null = null;
 let activePeer: CommunityProfile | null = null;
 let selectedFile: File | null = null;
 let loadingMessages = false;
+let feedPage = 1;
+let feedTotal = 0;
+let peoplePage = 1;
+let peopleTotal = 0;
+const PAGE_SIZE = 20;
 const openComments = new Set<string>();
+const blockedUsers = new Set<string>();
 
 function toast(message: string) {
   const region = $("toast-region");
@@ -113,13 +126,14 @@ function postCard(post: Post) {
     <header class="flex items-center gap-3">${avatar(post.author)}<div class="min-w-0 flex-1"><p class="flex flex-wrap items-center font-semibold">${esc(post.author?.nickname)}${role}</p><p class="mt-0.5 text-xs text-muted">${formatDate(post.created_at)} · ${post.kind === "work" ? (en ? "Work" : "作品") : (en ? "Discussion" : "讨论")}</p></div></header>
     <h3 class="mt-5 text-xl font-semibold leading-snug">${esc(post.title)}</h3>
     <p class="mt-3 whitespace-pre-wrap text-[15px] leading-relaxed text-ink2">${nl2br(post.body)}</p>
-    ${post.image_url ? `<img src="${esc(post.image_url)}" alt="${esc(post.title)}" class="mt-5 max-h-[620px] w-full rounded-md border border-line object-contain" loading="lazy" />` : ""}
+    ${post.image_url ? `<img src="${esc(post.image_url)}" alt="${esc(post.title)}" width="1200" height="900" class="mt-5 aspect-[4/3] max-h-[620px] w-full rounded-md border border-line bg-subtle object-contain" loading="lazy" decoding="async" />` : ""}
     ${tags ? `<div class="mt-4 flex flex-wrap gap-2">${tags}</div>` : ""}
     <footer class="mt-5 flex flex-wrap items-center gap-1 border-t border-line pt-3">
       <button type="button" data-action="like" class="community-action" aria-pressed="${post.liked}">${icon("heart")}${en ? "Like" : "喜欢"} <span>${post.like_count}</span></button>
       <button type="button" data-action="favorite" class="community-action" aria-pressed="${post.favorited}">${icon("bookmark")}${en ? "Save" : "收藏"} <span>${post.favorite_count}</span></button>
       <button type="button" data-action="comment" class="community-action" aria-expanded="${openComments.has(post.id)}">${icon("comment")}${en ? "Comments" : "评论"} <span>${post.comments.length}</span></button>
       <button type="button" data-message-user="${esc(post.author_id)}" class="community-action ml-auto">${en ? "Message" : "私信"} ↗</button>
+      <button type="button" data-report-type="post" data-report-id="${esc(post.id)}" class="community-action" aria-label="${text.report}">${text.report}</button>
     </footer>
     <div class="comment-area ${openComments.has(post.id) ? "" : "hidden"} border-t border-line pt-4" data-comments>
       <div>${comments || `<p class="text-sm text-muted">${en ? "No comments yet." : "还没有评论。"}</p>`}</div>
@@ -137,13 +151,13 @@ function renderFeed() {
   const list = $("feed-list");
   if (list) {
     list.setAttribute("aria-busy", "false");
-    list.innerHTML = filtered.length ? filtered.map(postCard).join("") : emptyBlock(text.empty, true);
+    list.innerHTML = (filtered.length ? filtered.map(postCard).join("") : emptyBlock(text.empty, true)) + (posts.length < feedTotal ? `<div class="mt-6 text-center"><button type="button" data-load-more="feed" class="community-ui-secondary">${text.more} · ${posts.length}/${feedTotal}</button></div>` : "");
   }
   const works = $("works-list");
   const workPosts = posts.filter((post) => post.kind === "work");
-  if (works) works.innerHTML = workPosts.length ? workPosts.map(workCard).join("") : emptyBlock(text.noWorks, true);
+  if (works) works.innerHTML = (workPosts.length ? workPosts.map(workCard).join("") : emptyBlock(text.noWorks, true)) + (posts.length < feedTotal ? `<div class="mt-6 sm:col-span-2 lg:col-span-3 text-center"><button type="button" data-load-more="feed" class="community-ui-secondary">${text.more}</button></div>` : "");
   const count = document.querySelector("[data-tab-count='feed']");
-  if (count) count.textContent = String(posts.length).padStart(2, "0");
+  if (count) count.textContent = String(feedTotal).padStart(2, "0");
   const workCount = document.querySelector("[data-tab-count='works']");
   if (workCount) workCount.textContent = String(workPosts.length).padStart(2, "0");
 }
@@ -152,9 +166,10 @@ function renderPeople() {
   const filtered = people.filter((person) => `${person.nickname} ${person.bio}`.toLowerCase().includes(query));
   const list = $("people-list");
   if (!list) return;
-  list.innerHTML = filtered.length ? filtered.map((person) => `<article class="flex flex-col rounded-lg border border-line bg-surface p-5"><div class="flex items-center gap-3">${avatar(person, "h-12 w-12")}<div class="min-w-0"><h3 class="truncate font-semibold">${esc(person.nickname)}</h3><p class="mt-1 text-xs text-muted">${person.post_count} ${en ? "posts" : "条内容"} · ${person.follower_count} ${en ? "followers" : "位关注者"}</p></div></div><p class="mt-4 min-h-12 text-sm leading-relaxed text-ink2">${esc(person.bio || (en ? "This creator has not added a bio yet." : "这位创作者还没有填写简介。"))}</p><div class="mt-auto flex gap-2 pt-5">${person.is_self ? `<a href="${en ? "/en/account" : "/account"}" class="community-ui-secondary flex-1">${en ? "Your profile" : "我的主页"}</a>` : `<button type="button" class="community-ui-secondary flex-1" data-follow-user="${esc(person.id)}" aria-pressed="${person.is_following}">${person.is_following ? (en ? "Following" : "已关注") : (en ? "Follow" : "关注")}</button><button type="button" class="community-ui-primary flex-1" data-message-user="${esc(person.id)}">${en ? "Message" : "私信"}</button>`}</div></article>`).join("") : `<div class="rounded-lg border border-line bg-surface p-8 sm:col-span-2 lg:col-span-3">${emptyBlock(text.noPeople)}</div>`;
+  list.innerHTML = filtered.length ? filtered.map((person) => `<article class="flex flex-col rounded-lg border border-line bg-surface p-5"><div class="flex items-center gap-3">${avatar(person, "h-12 w-12")}<div class="min-w-0"><h3 class="truncate font-semibold">${esc(person.nickname)}</h3><p class="mt-1 text-xs text-muted">${person.post_count} ${en ? "posts" : "条内容"} · ${person.follower_count} ${en ? "followers" : "位关注者"}</p></div></div><p class="mt-4 min-h-12 text-sm leading-relaxed text-ink2">${esc(person.bio || (en ? "This creator has not added a bio yet." : "这位创作者还没有填写简介。"))}</p><div class="mt-auto flex gap-2 pt-5">${person.is_self ? `<a href="${en ? "/en/account" : "/account"}" class="community-ui-secondary flex-1">${en ? "Your profile" : "我的主页"}</a>` : `<button type="button" class="community-ui-secondary flex-1" data-follow-user="${esc(person.id)}" aria-pressed="${person.is_following}">${person.is_following ? (en ? "Following" : "已关注") : (en ? "Follow" : "关注")}</button><button type="button" class="community-ui-primary flex-1" data-message-user="${esc(person.id)}">${en ? "Message" : "私信"}</button>`}</div>${person.is_self ? "" : `<div class="mt-2 flex justify-end gap-4"><button type="button" class="min-h-11 text-xs text-ink2 hover:underline" data-report-type="user" data-report-id="${esc(person.id)}">${text.report}</button><button type="button" class="min-h-11 text-xs text-ink2 hover:underline" data-block-user="${esc(person.id)}" aria-pressed="${blockedUsers.has(person.id)}">${blockedUsers.has(person.id) ? (en ? "Unblock" : "解除拉黑") : (en ? "Block" : "拉黑")}</button></div>`}</article>`).join("") : `<div class="rounded-lg border border-line bg-surface p-8 sm:col-span-2 lg:col-span-3">${emptyBlock(text.noPeople)}</div>`;
+  if (people.length < peopleTotal) list.insertAdjacentHTML("beforeend", `<div class="sm:col-span-2 lg:col-span-3 text-center"><button type="button" data-load-more="people" class="community-ui-secondary">${text.more} · ${people.length}/${peopleTotal}</button></div>`);
   const count = document.querySelector("[data-tab-count='people']");
-  if (count) count.textContent = String(people.length).padStart(2, "0");
+  if (count) count.textContent = String(peopleTotal).padStart(2, "0");
 }
 function renderConversations() {
   const list = $("conversation-list");
@@ -184,15 +199,23 @@ function renderMessages(messages: Message[]) {
   thread?.classList.add("flex");
 }
 
-async function loadFeed() {
+async function loadFeed(append = false) {
   const list = $("feed-list");
-  if (list) list.innerHTML = loadingBlock();
-  try { posts = await getFeed(); renderFeed(); }
-  catch (error) { if (list) list.innerHTML = emptyBlock(errorMessage(error)); }
+  if (list && !append) list.innerHTML = loadingBlock();
+  try {
+    const result = await getFeedPage("all", append ? feedPage + 1 : 1, PAGE_SIZE);
+    feedPage = result.page; feedTotal = result.total;
+    posts = append ? [...posts, ...result.posts] : result.posts;
+    renderFeed();
+  } catch (error) { if (list && !append) list.innerHTML = emptyBlock(errorMessage(error)); else toast(errorMessage(error)); }
 }
-async function loadPeople() {
-  try { people = await getPeople(); renderPeople(); }
-  catch (error) { const list = $("people-list"); if (list) list.innerHTML = emptyBlock(errorMessage(error)); }
+async function loadPeople(append = false) {
+  try {
+    const result = await getPeoplePage(append ? peoplePage + 1 : 1, PAGE_SIZE);
+    peoplePage = result.page; peopleTotal = result.total;
+    people = append ? [...people, ...result.people] : result.people;
+    renderPeople();
+  } catch (error) { const list = $("people-list"); if (list && !append) list.innerHTML = emptyBlock(errorMessage(error)); else toast(errorMessage(error)); }
 }
 async function loadConversations() {
   const signedOut = $("messages-signed-out");
@@ -229,7 +252,7 @@ function requireAuth(): boolean {
   return false;
 }
 function switchTab(key: string, updateUrl = true) {
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-community-tab]"));
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[role='tab'][data-community-tab]"));
   tabs.forEach((tab) => {
     const active = tab.dataset.communityTab === key;
     tab.classList.toggle("is-active", active);
@@ -243,6 +266,38 @@ function switchTab(key: string, updateUrl = true) {
     history.replaceState(null, "", url);
   }
   if (key === "messages") loadConversations();
+}
+
+let reportDialog: HTMLDialogElement | null = null;
+function openReport(type: "post" | "user", id: string) {
+  if (!requireAuth()) return;
+  if (!reportDialog) {
+    reportDialog = document.createElement("dialog");
+    reportDialog.className = "w-[min(32rem,calc(100%-2rem))] rounded-xl border border-line bg-surface p-6 text-ink shadow-2xl backdrop:bg-black/40";
+    reportDialog.innerHTML = `<form id="report-form"><h2 class="text-xl font-semibold">${en ? "Report to moderators" : "提交社区举报"}</h2><p class="mt-2 text-sm leading-relaxed text-ink2">${en ? "Reports are private. Describe the issue so moderators can review it." : "举报内容不会公开。请说明具体问题，便于社区管理员审核。"}</p><label for="report-reason" class="mt-5 block text-sm font-medium">${en ? "Reason" : "举报理由"}</label><textarea id="report-reason" rows="4" minlength="2" maxlength="500" required class="community-ui-field mt-2 resize-y" placeholder="${en ? "Spam, harassment, rights issue…" : "垃圾信息、骚扰、侵权或其他问题……"}"></textarea><p id="report-error" class="mt-2 hidden text-sm text-red-700" role="alert"></p><div class="mt-6 flex justify-end gap-3"><button type="button" data-report-close class="community-ui-secondary">${en ? "Cancel" : "取消"}</button><button type="submit" class="community-ui-primary">${en ? "Submit report" : "提交举报"}</button></div></form>`;
+    document.body.appendChild(reportDialog);
+    reportDialog.querySelector("[data-report-close]")?.addEventListener("click", () => reportDialog?.close());
+    reportDialog.querySelector("form")?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget as HTMLFormElement;
+      const reason = (reportDialog!.querySelector("textarea") as HTMLTextAreaElement).value.trim();
+      const error = reportDialog!.querySelector("#report-error") as HTMLElement;
+      if (reason.length < 2) { error.textContent = en ? "Please add a short reason." : "请填写至少 2 个字的举报理由。"; error.classList.remove("hidden"); return; }
+      const button = form.querySelector("button[type='submit']") as HTMLButtonElement;
+      button.disabled = true;
+      try {
+        await reportContent(form.dataset.targetType as "post" | "user", form.dataset.targetId!, reason);
+        reportDialog!.close(); toast(text.reported);
+      } catch (err) { error.textContent = errorMessage(err); error.classList.remove("hidden"); }
+      finally { button.disabled = false; }
+    });
+  }
+  const form = reportDialog.querySelector("form") as HTMLFormElement;
+  form.dataset.targetType = type; form.dataset.targetId = id;
+  (reportDialog.querySelector("textarea") as HTMLTextAreaElement).value = "";
+  reportDialog.querySelector("#report-error")?.classList.add("hidden");
+  reportDialog.showModal();
+  setTimeout(() => reportDialog?.querySelector("textarea")?.focus(), 0);
 }
 
 const composer = $("composer-dialog") as HTMLDialogElement | null;
@@ -329,6 +384,19 @@ document.addEventListener("click", async (event) => {
   if (target.hasAttribute("data-open-composer")) { openComposer(target.dataset.composeKind); return; }
   if (target.dataset.communityTab) { switchTab(target.dataset.communityTab); return; }
   if (target.closest("[data-post-id]")) await handlePostAction(target);
+  if (target.dataset.loadMore === "feed") { target.setAttribute("disabled", ""); await loadFeed(true); return; }
+  if (target.dataset.loadMore === "people") { target.setAttribute("disabled", ""); await loadPeople(true); return; }
+  if (target.dataset.reportType && target.dataset.reportId) { openReport(target.dataset.reportType as "post" | "user", target.dataset.reportId); return; }
+  if (target.dataset.blockUser && requireAuth()) {
+    const userId = target.dataset.blockUser;
+    target.setAttribute("disabled", "");
+    try {
+      const result = await toggleBlock(userId);
+      if (result.blocked) blockedUsers.add(userId); else blockedUsers.delete(userId);
+      renderPeople(); toast(result.blocked ? text.blocked : text.unblocked);
+    } catch (error) { toast(errorMessage(error)); target.removeAttribute("disabled"); }
+    return;
+  }
   const followId = target.dataset.followUser;
   if (followId && requireAuth()) {
     target.setAttribute("disabled", "");
@@ -446,7 +514,7 @@ $("message-input")?.addEventListener("keydown", (event) => {
 const tabList = document.querySelector("[role='tablist']");
 tabList?.addEventListener("keydown", (event) => {
   if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-community-tab]"));
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[role='tab'][data-community-tab]"));
   const current = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
   const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
   event.preventDefault();

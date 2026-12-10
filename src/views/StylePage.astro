@@ -4,7 +4,7 @@
 // heroTone 跟变身图的底色走：深底图用 dark（白字 + 深色渐变），浅底图用 light（墨字 + 白色渐变）。
 import Base from "../layouts/Base.astro";
 import LibraryTrack from "../components/LibraryTrack.astro";
-import type { Lang } from "../lib/i18n";
+import { lp, type Lang } from "../lib/i18n";
 
 interface PaletteColor { hex: string; name: string; role: string }
 interface GalleryWork { title: string; artist: string; year: string; status: string; note: string; link?: string; linkLabel?: string }
@@ -53,7 +53,7 @@ const tMuted = light ? "text-ink2" : "text-white/70";
 const tFaint = light ? "text-muted" : "text-white/60";
 ---
 
-<Base lang={lang} title={`${s.nameZh} ${s.nameEn}`} description={s.definition} current="styles">
+<Base lang={lang} title={`${s.nameZh} ${s.nameEn}`} description={en ? s.definitionEn : s.definition} current="styles">
   <!-- 首屏：全幅变身图，标题压在左侧留白区 -->
   <section class:list={["relative min-h-[calc(100vh-3.5rem)] flex flex-col overflow-hidden", light ? "bg-[#FAF9F6]" : "bg-[#141c33]"]}>
     <img
@@ -100,6 +100,7 @@ const tFaint = light ? "text-muted" : "text-white/60";
   <div class="mx-auto w-full max-w-3xl px-4 sm:px-6">
     <section class="py-12">
       <h2 class="text-2xl font-bold tracking-tight">{en ? "Introduction" : "简介"}</h2>
+      {en && <p class="mt-4 rounded-md bg-subtle p-4 text-sm text-ink2">The full English translation is in progress. The original Chinese essay is shown below; the definition and prompt are already available in English.</p>}
       {s.intro.map((p) => (
         <p class="mt-5 leading-8 text-ink2">{p}</p>
       ))}
@@ -218,7 +219,7 @@ const tFaint = light ? "text-muted" : "text-white/60";
         {s.relatedStyles.map((r) => (
           <li class="rounded-full border border-line px-4 py-1.5 text-sm text-ink2" title={r.note}>
             {r.href ? (
-              <a href={r.href} class="underline underline-offset-4 hover:text-ink">{r.name}</a>
+              <a href={lp(lang, r.href)} class="underline underline-offset-4 hover:text-ink">{r.name}</a>
             ) : (
               r.name
             )}
@@ -230,7 +231,7 @@ const tFaint = light ? "text-muted" : "text-white/60";
       <ul class="mt-4 space-y-2">
         {s.relatedComponents.map((c) => (
           <li class="leading-7 text-ink2">
-            <a href={c.href} class="font-medium text-ink underline underline-offset-4 hover:text-ink">{c.name}</a>
+            <a href={lp(lang, c.href)} class="font-medium text-ink underline underline-offset-4 hover:text-ink">{c.name}</a>
             <span>——{c.note}</span>
           </li>
         ))}

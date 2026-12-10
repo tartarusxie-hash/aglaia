@@ -444,7 +444,7 @@ document.querySelectorAll('.enter-item').forEach((el, i) => {
     cardHtml: `<div class="fxc-count"><div class="num" data-count>12,800</div><div class="cap">数字自己滚到位</div></div>`,
     cardCss: `.fxc-count{height:100%;background:#fff;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
       .fxc-count .num{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
-      .fxc-count .cap{font-size:11.5px;color:#8A8781}`,
+      .fxc-count .cap{font-size:11.5px;color:#6F6B63}`,
     codes(p) {
       return {
         "html-css": `<div id="counter">0</div>
@@ -654,11 +654,11 @@ export const STATIC_EFFECTS = [
       <script>document.getElementById('ring').animate([{strokeDashoffset:195},{strokeDashoffset:195*(1-.72)}],{duration:1100,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});</script>`,
   },
   {
-    id: "steps-indicator", cardCss: `.fxc-steps{height:100%;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 20px}.fxc-steps .s{display:flex;align-items:center;gap:0}.fxc-steps .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#E3E0D8;color:#8A8781}.fxc-steps .n.done{background:#141414;color:#fff}.fxc-steps .bar{width:30px;height:2.5px;background:#E3E0D8;margin:0 5px}.fxc-steps .bar.done{background:#141414}`,
+    id: "steps-indicator", cardCss: `.fxc-steps{height:100%;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 20px}.fxc-steps .s{display:flex;align-items:center;gap:0}.fxc-steps .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#E3E0D8;color:#6F6B63}.fxc-steps .n.done{background:#141414;color:#fff}.fxc-steps .bar{width:30px;height:2.5px;background:#E3E0D8;margin:0 5px}.fxc-steps .bar.done{background:#141414}`,
     cardHtml: `<div class="fxc-steps"><div class="s"><div class="n done">✓</div><div class="bar done"></div><div class="n done">✓</div><div class="bar"></div><div class="n">3</div></div></div>`,
     docCss: `.steps{display:flex;align-items:flex-start}
       .step{text-align:center;width:86px}
-      .n{width:34px;height:34px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#E3E0D8;color:#8A8781;font-size:14px}
+      .n{width:34px;height:34px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#E3E0D8;color:#6F6B63;font-size:14px}
       .done{background:#141414;color:#fff}
       .now{background:#fff;color:#141414;border:2.5px solid #141414}
       .bar{flex:1;height:2.5px;background:#E3E0D8;margin-top:16px}.bar.done{background:#141414}
@@ -679,7 +679,7 @@ export const STATIC_EFFECTS = [
   },
   {
     id: "custom-range", cardCss: `.fxc-rng{height:100%;background:#fff;border-radius:10px;display:flex;align-items:center;padding:0 22px}.fxc-rng input{width:100%;accent-color:#141414}`,
-    cardHtml: `<div class="fxc-rng"><input type="range" value="62"></div>`,
+    cardHtml: `<div class="fxc-rng"><input type="range" value="62" aria-label="自定义滑杆演示" tabindex="-1"></div>`,
     docCss: `.wrap{width:320px}
       input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer}
       input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(90deg,#141414 var(--v,62%),#E3E0D8 var(--v,62%))}
@@ -732,7 +732,7 @@ export const STATIC_EFFECTS = [
       details{border-bottom:1px solid #d8d5cd}
       summary{list-style:none;cursor:pointer;padding:13px 2px;font-weight:600;font-size:14.5px;display:flex;justify-content:space-between;align-items:center}
       summary::-webkit-details-marker{display:none}
-      summary::after{content:"+";font-size:17px;color:#8A8781;transition:transform .25s}
+      summary::after{content:"+";font-size:17px;color:#6F6B63;transition:transform .25s}
       details[open ] summary::after{transform:rotate(45deg)}
       .a{padding:0 2px 14px;font-size:13.5px;color:#55534e;line-height:1.7}`,
     docHtml: `<div class="acc">
@@ -741,10 +741,10 @@ export const STATIC_EFFECTS = [
       <details><summary>不懂设计能用吗？</summary><div class="a">能。这个站就是给不懂设计的人做的，先查名字，再拿提示词。</div></details></div>`,
   },
   {
-    id: "sliding-tabs", cardCss: `.fxc-tabs{height:100%;background:#fff;border-radius:10px;display:grid;place-items:center}.fxc-tabs .bar{position:relative;display:flex;gap:20px;font-size:13.5px}.fxc-tabs .t{padding:6px 2px;color:#8A8781}.fxc-tabs .t.on{color:#141414;font-weight:700}.fxc-tabs .ink{position:absolute;bottom:0;height:2.5px;background:#141414;border-radius:99px;transition:all .4s cubic-bezier(.22,1,.36,1)}`,
+    id: "sliding-tabs", cardCss: `.fxc-tabs{height:100%;background:#fff;border-radius:10px;display:grid;place-items:center}.fxc-tabs .bar{position:relative;display:flex;gap:20px;font-size:13.5px}.fxc-tabs .t{padding:6px 2px;color:#6F6B63}.fxc-tabs .t.on{color:#141414;font-weight:700}.fxc-tabs .ink{position:absolute;bottom:0;height:2.5px;background:#141414;border-radius:99px;transition:all .4s cubic-bezier(.22,1,.36,1)}`,
     cardHtml: `<div class="fxc-tabs"><div class="bar"><span class="t on">概览</span><span class="t">数据</span><span class="t">设置</span><span class="ink fx-anim" style="left:2px;width:28px;animation:fxink 3.4s cubic-bezier(.22,1,.36,1) infinite"></span></div></div>`,
     docCss: `.bar{position:relative;display:flex;gap:26px;font-size:15px}
-      .t{padding:8px 2px;color:#8A8781;cursor:pointer;background:none;border:none;font-size:15px}
+      .t{padding:8px 2px;color:#6F6B63;cursor:pointer;background:none;border:none;font-size:15px}
       .t.on{color:#141414;font-weight:700}
       .ink{position:absolute;bottom:0;height:2.5px;background:#141414;border-radius:99px;transition:all .4s cubic-bezier(.22,1,.36,1)}`,
     docHtml: `<div class="bar" id="bar"><button class="t on">概览</button><button class="t">数据</button><button class="t">评论</button><button class="t">设置</button><span class="ink" id="ink"></span></div>
@@ -778,7 +778,7 @@ export const STATIC_EFFECTS = [
       .b1:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
       .b2{background:#fff;color:#141414;border:1.5px solid #141414;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .12s;cursor:pointer}
       .b2:active{transform:scale(.96)}
-      .cap{font-size:12.5px;color:#8A8781}`,
+      .cap{font-size:12.5px;color:#6F6B63}`,
     docHtml: `<div class="row"><button class="b1">按我试试</button><button class="b2">我会缩一下</button><span class="cap">按压反馈要在 100ms 内发生</span></div>`,
   },
   {
@@ -799,7 +799,7 @@ export const STATIC_EFFECTS = [
       .b2{background:#fff;color:#141414;border:1.5px solid #141414}
       :focus{outline:none}
       :focus-visible{outline:2.5px solid #141414;outline-offset:3px}
-      .cap{width:100%;text-align:center;font-size:12.5px;color:#8A8781;margin-top:6px}`,
+      .cap{width:100%;text-align:center;font-size:12.5px;color:#6F6B63;margin-top:6px}`,
     docHtml: `<div class="row"><button class="b1">主要按钮</button><button class="b2">次要按钮</button><span class="cap">按键盘 Tab 逐个走一遍：焦点环只在键盘操作时出现（:focus-visible）</span></div>`,
   },
   {
@@ -844,9 +844,9 @@ export const STATIC_EFFECT_CODES = {
     react: `export function ProgressRing({ value = 0.72, size = 120 }) {\n  const r = 31, c = 2 * Math.PI * r;\n  const ref = React.useRef(null);\n  React.useEffect(() => { ref.current?.animate(\n    [{ strokeDashoffset: c }, { strokeDashoffset: c * (1 - value) }],\n    { duration: 1100, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }); }, [value]);\n  return (<svg width={size} height={size} viewBox="0 0 76 76" style={{ transform: "rotate(-90deg)" }}>\n    <circle cx="38" cy="38" r={r} fill="none" stroke="#E3E0D8" strokeWidth="7" />\n    <circle ref={ref} cx="38" cy="38" r={r} fill="none" stroke="#141414" strokeWidth="7"\n      strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c} />\n  </svg>);\n}`,
   },
   "steps-indicator": {
-    "html-css": `<div class="steps">\n  <div class="step"><div class="n done">✓</div><div class="cap">填写信息</div></div><div class="bar done"></div>\n  <div class="step"><div class="n now">2</div><div class="cap">确认订单</div></div><div class="bar"></div>\n  <div class="step"><div class="n">3</div><div class="cap">支付</div></div>\n</div>\n<style>\n.steps { display: flex; align-items: flex-start; }\n.step { text-align: center; width: 86px; }\n.n { width: 34px; height: 34px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;\n     font-weight: 700; background: #E3E0D8; color: #8A8781; }\n.n.done { background: #141414; color: #fff; }\n.n.now { background: #fff; color: #141414; border: 2.5px solid #141414; }\n.bar { flex: 1; height: 2.5px; background: #E3E0D8; margin-top: 16px; }\n.bar.done { background: #141414; }\n.cap { margin-top: 7px; font-size: 12.5px; color: #55534e; }\n</style>`,
+    "html-css": `<div class="steps">\n  <div class="step"><div class="n done">✓</div><div class="cap">填写信息</div></div><div class="bar done"></div>\n  <div class="step"><div class="n now">2</div><div class="cap">确认订单</div></div><div class="bar"></div>\n  <div class="step"><div class="n">3</div><div class="cap">支付</div></div>\n</div>\n<style>\n.steps { display: flex; align-items: flex-start; }\n.step { text-align: center; width: 86px; }\n.n { width: 34px; height: 34px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;\n     font-weight: 700; background: #E3E0D8; color: #6F6B63; }\n.n.done { background: #141414; color: #fff; }\n.n.now { background: #fff; color: #141414; border: 2.5px solid #141414; }\n.bar { flex: 1; height: 2.5px; background: #E3E0D8; margin-top: 16px; }\n.bar.done { background: #141414; }\n.cap { margin-top: 7px; font-size: 12.5px; color: #55534e; }\n</style>`,
     tailwind: `<div class="flex items-start"><div class="w-[86px] text-center"><div class="mx-auto grid h-[34px] w-[34px] place-items-center rounded-full bg-neutral-900 font-bold text-white">✓</div><div class="mt-[7px] text-xs text-neutral-500">填写信息</div></div><div class="mt-4 h-[2.5px] flex-1 bg-neutral-900"></div>…</div>`,
-    react: `export function Steps({ steps, current }) {\n  return (<div style={{ display: "flex", alignItems: "flex-start" }}>\n    {steps.map((s, i) => (<React.Fragment key={i}>\n      {i > 0 && <div style={{ flex: 1, height: 2.5, marginTop: 16, background: i <= current ? "#141414" : "#E3E0D8" }} />}\n      <div style={{ textAlign: "center", width: 86 }}>\n        <div style={{ width: 34, height: 34, margin: "0 auto", borderRadius: "50%", display: "grid", placeItems: "center", fontWeight: 700,\n          background: i < current ? "#141414" : "#E3E0D8", color: i < current ? "#fff" : "#8A8781",\n          ...(i === current ? { background: "#fff", color: "#141414", border: "2.5px solid #141414" } : {}) }}>{i < current ? "✓" : i + 1}</div>\n        <div style={{ marginTop: 7, fontSize: 12.5, color: "#55534e" }}>{s}</div>\n      </div></React.Fragment>))}\n  </div>);\n}`,
+    react: `export function Steps({ steps, current }) {\n  return (<div style={{ display: "flex", alignItems: "flex-start" }}>\n    {steps.map((s, i) => (<React.Fragment key={i}>\n      {i > 0 && <div style={{ flex: 1, height: 2.5, marginTop: 16, background: i <= current ? "#141414" : "#E3E0D8" }} />}\n      <div style={{ textAlign: "center", width: 86 }}>\n        <div style={{ width: 34, height: 34, margin: "0 auto", borderRadius: "50%", display: "grid", placeItems: "center", fontWeight: 700,\n          background: i < current ? "#141414" : "#E3E0D8", color: i < current ? "#fff" : "#6F6B63",\n          ...(i === current ? { background: "#fff", color: "#141414", border: "2.5px solid #141414" } : {}) }}>{i < current ? "✓" : i + 1}</div>\n        <div style={{ marginTop: 7, fontSize: 12.5, color: "#55534e" }}>{s}</div>\n      </div></React.Fragment>))}\n  </div>);\n}`,
   },
   "custom-toggle": {
     "html-css": `<button class="switch" role="switch" aria-checked="false"\n  onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') !== 'true')"></button>\n<style>\n.switch { width: 56px; height: 32px; border-radius: 999px; background: #d8d5cd; border: none;\n  position: relative; transition: background .25s; cursor: pointer; }\n.switch::after { content: ""; position: absolute; top: 3.5px; left: 3.5px; width: 25px; height: 25px;\n  border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25);\n  transition: left .25s cubic-bezier(.22,1,.36,1); }\n.switch[aria-checked="true"] { background: #141414; }\n.switch[aria-checked="true"]::after { left: 27px; }\n</style>`,
@@ -874,14 +874,14 @@ export const STATIC_EFFECT_CODES = {
     react: `export function Menu({ items }) {\n  const [open, setOpen] = React.useState(false);\n  return (<div style={{ position: "relative", display: "inline-block" }}>\n    <button onClick={() => setOpen(!open)}>文件操作 ▾</button>\n    {open && (<div style={{ position: "absolute", left: "50%", top: "calc(100% + 8px)", transform: "translateX(-50%)",\n      background: "#fff", border: "1px solid #E3E0D8", borderRadius: 12, boxShadow: "0 14px 32px rgba(20,20,20,.12)", padding: 5, width: 180 }}>\n      {items.map((t, i) => <div key={i} style={{ padding: "8px 11px", borderRadius: 8, cursor: "pointer" }}>{t}</div>)}\n    </div>)}</div>);\n}\n/* 生产环境建议用 Radix DropdownMenu 等无样式原语处理键盘与焦点 */`,
   },
   "accordion": {
-    "html-css": `<details open><summary>这个站收费吗？</summary><div class="a">核心资源库永久免费。</div></details>\n<style>\ndetails { border-bottom: 1px solid #d8d5cd; }\nsummary { list-style: none; cursor: pointer; padding: 13px 2px; font-weight: 600;\n  display: flex; justify-content: space-between; align-items: center; }\nsummary::-webkit-details-marker { display: none; }\nsummary::after { content: "+"; font-size: 17px; color: #8A8781; transition: transform .25s; }\ndetails[open ] summary::after { transform: rotate(45deg); }\n.a { padding: 0 2px 14px; color: #55534e; line-height: 1.7; }\n</style>\n<!-- 原生 details/summary：零 JS、自带键盘可达 -->`,
+    "html-css": `<details open><summary>这个站收费吗？</summary><div class="a">核心资源库永久免费。</div></details>\n<style>\ndetails { border-bottom: 1px solid #d8d5cd; }\nsummary { list-style: none; cursor: pointer; padding: 13px 2px; font-weight: 600;\n  display: flex; justify-content: space-between; align-items: center; }\nsummary::-webkit-details-marker { display: none; }\nsummary::after { content: "+"; font-size: 17px; color: #6F6B63; transition: transform .25s; }\ndetails[open ] summary::after { transform: rotate(45deg); }\n.a { padding: 0 2px 14px; color: #55534e; line-height: 1.7; }\n</style>\n<!-- 原生 details/summary：零 JS、自带键盘可达 -->`,
     tailwind: `<details class="border-b border-[#d8d5cd]" open><summary class="flex cursor-pointer list-none items-center justify-between py-[13px] font-semibold [&::-webkit-details-marker]:hidden">问题<span class="text-neutral-400">+</span></summary><div class="pb-[14px] leading-relaxed text-neutral-500">答案</div></details>`,
     react: `export function Faq({ q, a, defaultOpen }) {\n  return (<details open={defaultOpen} style={{ borderBottom: "1px solid #d8d5cd" }}>\n    <summary style={{ listStyle: "none", cursor: "pointer", padding: "13px 2px", fontWeight: 600 }}>{q}</summary>\n    <div style={{ padding: "0 2px 14px", color: "#55534e", lineHeight: 1.7 }}>{a}</div>\n  </details>);\n}`,
   },
   "sliding-tabs": {
-    "html-css": `<div class="bar" id="bar"><button class="t on">概览</button><button class="t">数据</button><span class="ink" id="ink"></span></div>\n<script>\nconst bar = document.getElementById('bar'), ink = document.getElementById('ink');\nfunction move(el) { ink.style.left = el.offsetLeft + 'px'; ink.style.width = el.offsetWidth + 'px'; }\nbar.querySelectorAll('.t').forEach(b => b.onclick = () => {\n  bar.querySelector('.on').classList.remove('on'); b.classList.add('on'); move(b); });\nmove(bar.querySelector('.on'));\n</script>\n<style>\n.bar { position: relative; display: flex; gap: 26px; }\n.t { padding: 8px 2px; color: #8A8781; background: none; border: none; cursor: pointer; font-size: 15px; }\n.t.on { color: #141414; font-weight: 700; }\n.ink { position: absolute; bottom: 0; height: 2.5px; background: #141414; border-radius: 99px;\n  transition: all .4s cubic-bezier(.22,1,.36,1); }\n</style>`,
+    "html-css": `<div class="bar" id="bar"><button class="t on">概览</button><button class="t">数据</button><span class="ink" id="ink"></span></div>\n<script>\nconst bar = document.getElementById('bar'), ink = document.getElementById('ink');\nfunction move(el) { ink.style.left = el.offsetLeft + 'px'; ink.style.width = el.offsetWidth + 'px'; }\nbar.querySelectorAll('.t').forEach(b => b.onclick = () => {\n  bar.querySelector('.on').classList.remove('on'); b.classList.add('on'); move(b); });\nmove(bar.querySelector('.on'));\n</script>\n<style>\n.bar { position: relative; display: flex; gap: 26px; }\n.t { padding: 8px 2px; color: #6F6B63; background: none; border: none; cursor: pointer; font-size: 15px; }\n.t.on { color: #141414; font-weight: 700; }\n.ink { position: absolute; bottom: 0; height: 2.5px; background: #141414; border-radius: 99px;\n  transition: all .4s cubic-bezier(.22,1,.36,1); }\n</style>`,
     tailwind: `<!-- 墨条的位置由 JS 测量 offsetLeft/offsetWidth 后写 style（同 html-css 档脚本）；类名： -->\n<div class="relative flex gap-[26px]"><button class="px-0.5 py-2 font-bold text-neutral-900">概览</button><span class="absolute bottom-0 h-[2.5px] rounded-full bg-neutral-900 transition-all duration-300"></span></div>`,
-    react: `export function SlidingTabs({ tabs }) {\n  const [cur, setCur] = React.useState(0);\n  const barRef = React.useRef(null), inkRef = React.useRef(null);\n  const move = (el) => { if (el && inkRef.current) { inkRef.current.style.left = el.offsetLeft + "px"; inkRef.current.style.width = el.offsetWidth + "px"; } };\n  React.useEffect(() => { move(barRef.current?.querySelectorAll("button")[cur]); }, [cur]);\n  return (<div ref={barRef} style={{ position: "relative", display: "flex", gap: 26 }}>\n    {tabs.map((t, i) => (<button key={i} onClick={() => setCur(i)} style={{ padding: "8px 2px", background: "none", border: "none", cursor: "pointer", fontSize: 15, color: i === cur ? "#141414" : "#8A8781", fontWeight: i === cur ? 700 : 400 }}>{t}</button>))}\n    <span ref={inkRef} style={{ position: "absolute", bottom: 0, height: 2.5, background: "#141414", borderRadius: 99, transition: "all .4s cubic-bezier(.22,1,.36,1)" }} />\n  </div>);\n}`,
+    react: `export function SlidingTabs({ tabs }) {\n  const [cur, setCur] = React.useState(0);\n  const barRef = React.useRef(null), inkRef = React.useRef(null);\n  const move = (el) => { if (el && inkRef.current) { inkRef.current.style.left = el.offsetLeft + "px"; inkRef.current.style.width = el.offsetWidth + "px"; } };\n  React.useEffect(() => { move(barRef.current?.querySelectorAll("button")[cur]); }, [cur]);\n  return (<div ref={barRef} style={{ position: "relative", display: "flex", gap: 26 }}>\n    {tabs.map((t, i) => (<button key={i} onClick={() => setCur(i)} style={{ padding: "8px 2px", background: "none", border: "none", cursor: "pointer", fontSize: 15, color: i === cur ? "#141414" : "#6F6B63", fontWeight: i === cur ? 700 : 400 }}>{t}</button>))}\n    <span ref={inkRef} style={{ position: "absolute", bottom: 0, height: 2.5, background: "#141414", borderRadius: 99, transition: "all .4s cubic-bezier(.22,1,.36,1)" }} />\n  </div>);\n}`,
   },
   "image-zoom": {
     "html-css": `<div class="frame"><div class="img"></div></div>\n<style>\n.frame { width: 340px; height: 230px; border-radius: 14px; overflow: hidden; position: relative; }\n.img { position: absolute; inset: 0; background: url(你的图片) center/cover;\n  transition: transform .6s cubic-bezier(.22,1,.36,1); }\n.frame:hover .img { transform: scale(1.14); }\n</style>`,

@@ -65,8 +65,11 @@ const visual = variant === "visual";
             {...(c.external ? { target: "_blank", rel: "noopener" } : {})}
             data-sec-item
             data-sec-pos={i % N}
+            aria-hidden={c.copy !== 1 ? "true" : undefined}
+            inert={c.copy !== 1}
+            tabindex={c.copy !== 1 ? -1 : undefined}
             aria-label={c.title}
-            class="fx-card group block w-[240px] shrink-0 scale-[0.8] rounded-xl border border-line bg-bg p-3 opacity-50 shadow-sm transition-all duration-500 sm:w-[264px]"
+            class="fx-card group block w-[240px] shrink-0 scale-[0.8] rounded-xl border border-line bg-bg p-3 shadow-sm transition-all duration-500 sm:w-[264px]"
             data-fx-card
           >
             <span class="fx-stage relative block aspect-[16/10] overflow-hidden rounded-lg bg-subtle" data-fx-stage>
@@ -99,8 +102,11 @@ const visual = variant === "visual";
             {...(c.external ? { target: "_blank", rel: "noopener" } : {})}
             data-sec-item
             data-sec-pos={i % N}
+            aria-hidden={c.copy !== 1 ? "true" : undefined}
+            inert={c.copy !== 1}
+            tabindex={c.copy !== 1 ? -1 : undefined}
             aria-label={c.title}
-            class="flex h-[156px] w-[240px] shrink-0 scale-[0.8] flex-col overflow-hidden rounded-xl border border-line bg-bg p-4 opacity-50 shadow-sm transition-all duration-500 sm:h-[172px] sm:w-[280px]"
+            class="flex h-[156px] w-[240px] shrink-0 scale-[0.8] flex-col overflow-hidden rounded-xl border border-line bg-bg p-4 shadow-sm transition-all duration-500 sm:h-[172px] sm:w-[280px]"
           >
             <span class="line-clamp-2 font-semibold leading-snug">{c.title}{c.external ? " ↗" : ""}</span>
             {c.preview && (
@@ -118,7 +124,7 @@ const visual = variant === "visual";
     type="button"
     data-sec-prev
     aria-label={en ? "Previous" : "上一个"}
-    class="absolute -left-1 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-bg/90 text-lg shadow-sm backdrop-blur hover:bg-bg sm:flex"
+    class="absolute -left-1 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-bg/90 text-lg shadow-sm backdrop-blur hover:bg-bg sm:flex"
   >
     ‹
   </button>
@@ -126,10 +132,22 @@ const visual = variant === "visual";
     type="button"
     data-sec-next
     aria-label={en ? "Next" : "下一个"}
-    class="absolute -right-1 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-bg/90 text-lg shadow-sm backdrop-blur hover:bg-bg sm:flex"
+    class="absolute -right-1 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-bg/90 text-lg shadow-sm backdrop-blur hover:bg-bg sm:flex"
   >
     ›
   </button>
+
+  <div class="mt-2 flex min-h-11 items-center justify-center">
+    <button
+      type="button"
+      data-sec-toggle
+      class="inline-flex min-h-11 items-center rounded-full border border-line bg-bg px-4 text-xs font-medium text-ink2 transition-colors hover:text-ink"
+      aria-pressed="false"
+      data-pause-label={en ? "Pause carousel" : "暂停轮播"}
+      data-play-label={en ? "Play carousel" : "播放轮播"}
+    >{en ? "Pause carousel" : "暂停轮播"}</button>
+    <p data-sec-status class="sr-only" aria-live="polite" aria-atomic="true" data-template={en ? "Item {current} of {total}" : "第 {current} 项，共 {total} 项"}></p>
+  </div>
 
   <style>
     .sec-carousel [data-sec-item].is-active {
@@ -169,12 +187,16 @@ const visual = variant === "visual";
       const items = Array.from(root.querySelectorAll("[data-sec-item]"));
       const prevBtn = root.querySelector("[data-sec-prev]");
       const nextBtn = root.querySelector("[data-sec-next]");
+      const toggleBtn = root.querySelector("[data-sec-toggle]");
+      const status = root.querySelector("[data-sec-status]");
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       const N = Number((root as HTMLElement).dataset.secN || items.length / 3);
       // dir：自动推进的方向。rtl 与 StyleCarousel 一致（索引 +1，卡片向左走）；
       // ltr 反向（索引 -1，卡片向右走）。三份拷贝 + 归一化对两个方向对称成立。
       const dir = (root as HTMLElement).dataset.secDir === "ltr" ? -1 : 1;
 
       let index = N; // 从中间份的第一张开始
+      let userPaused = motionQuery.matches;
       let paused = false;
       let resumeTimer = 0;
       let autoTimer = 0;
@@ -200,6 +222,16 @@ const visual = variant === "visual";
       };
       const markActive = () => {
         items.forEach((el, i) => el.classList.toggle("is-active", i === index));
+        if (status) {
+          const template = status.getAttribute("data-template") || "{current} / {total}";
+          status.textContent = template.replace("{current}", String((index % N) + 1)).replace("{total}", String(N));
+        }
+      };
+      const syncToggle = () => {
+        if (!toggleBtn) return;
+        const label = toggleBtn.getAttribute(userPaused ? "data-play-label" : "data-pause-label") || "";
+        toggleBtn.textContent = label;
+        toggleBtn.setAttribute("aria-pressed", String(userPaused));
       };
       // 滑出中间份时跳回等价位置（内容相同，视觉无缝）。
       const normalize = () => {
@@ -216,7 +248,7 @@ const visual = variant === "visual";
 
       const startAuto = () => {
         stopAuto();
-        if (paused) return;
+        if (paused || userPaused) return;
         autoTimer = window.setInterval(() => {
           step(dir);
           window.setTimeout(normalize, 550);
@@ -232,6 +264,25 @@ const visual = variant === "visual";
       // 上/下一页按钮跟随自动方向（rtl 时 › = +1，与 StyleCarousel 一致；ltr 时 › = -1）。
       prevBtn?.addEventListener("click", () => { pause(); step(-dir); window.setTimeout(normalize, 550); resumeSoon(); });
       nextBtn?.addEventListener("click", () => { pause(); step(dir); window.setTimeout(normalize, 550); resumeSoon(); });
+      toggleBtn?.addEventListener("click", () => {
+        userPaused = !userPaused;
+        paused = userPaused;
+        if (userPaused) stopAuto();
+        else startAuto();
+        syncToggle();
+      });
+      root.addEventListener("keydown", (e) => {
+        const event = e as KeyboardEvent;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        pause();
+        step(event.key === "ArrowLeft" ? -dir : dir);
+        window.setTimeout(normalize, 550);
+        resumeSoon();
+      });
+      motionQuery.addEventListener("change", (e) => {
+        if (e.matches) { userPaused = true; pause(); syncToggle(); }
+      });
 
       root.addEventListener("mouseenter", pause);
       root.addEventListener("mouseleave", resumeSoon);
@@ -296,6 +347,7 @@ const visual = variant === "visual";
       window.addEventListener("resize", () => setTransform(translateFor(index), false));
 
       goTo(N, false);
+      syncToggle();
       startAuto();
     });
   </script>

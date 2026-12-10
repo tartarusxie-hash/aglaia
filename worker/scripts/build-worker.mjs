@@ -3,7 +3,7 @@
 //      （懒迁移的 DDL 来源，单源头；单元测试钉住两者一致）。
 //   2. 用 esbuild 把 worker/src/index.js 打包成 dist/_worker.js（单文件
 //      ESM，Cloudflare Pages Advanced Mode 入口）。
-//   3. 写 dist/_routes.json：只让 /api/* 走 worker，静态页不经过 worker。
+//   3. 写 dist/_routes.json：只让 /api/* 与 R2 图片 /media/* 走 worker，静态页不经过 worker。
 //
 // 用法：node worker/scripts/build-worker.mjs（仓库根目录执行；
 // npm run build:worker）。注意 astro build 会清空 dist/，所以这一步
@@ -54,6 +54,6 @@ console.log(`dist/_worker.js: built`);
 
 writeFileSync(
   join(DIST, "_routes.json"),
-  JSON.stringify({ version: 1, include: ["/api/*"], exclude: [] }, null, 2) + "\n",
+  JSON.stringify({ version: 1, include: ["/api/*", "/media/*"], exclude: [] }, null, 2) + "\n",
 );
-console.log("dist/_routes.json: written (include /api/* only)");
+console.log("dist/_routes.json: written (include /api/* and /media/*)");

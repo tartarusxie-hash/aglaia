@@ -39,7 +39,7 @@ const secondaryCls = "inline-flex min-h-11 items-center justify-center rounded-m
     <div class="sticky top-14 z-20 -mx-4 mt-8 overflow-x-auto border-y border-line bg-bg/95 px-4 backdrop-blur sm:-mx-6 sm:px-6">
       <div class="flex min-w-max" role="tablist" aria-label={en ? "Community views" : "社区功能"}>
         {tabs.map(([key, label], index) => (
-          <button type="button" role="tab" id={`community-tab-${key}`} aria-controls={`community-panel-${key}`} aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? "0" : "-1"} data-community-tab={key} class={`community-tab ${index === 0 ? "is-active" : ""}`}>{label}<span data-tab-count={key} class="ml-2 text-xs text-muted"></span></button>
+          <button type="button" role="tab" id={`community-tab-${key}`} aria-controls={`community-panel-${key}`} aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? "0" : "-1"} data-community-tab={key} class={`community-tab ${index === 0 ? "is-active" : ""}`}>{label}<span data-tab-count={key} class="ml-2 inline-block min-w-[2ch] text-xs tabular-nums text-muted"></span></button>
         ))}
       </div>
     </div>

@@ -21,6 +21,9 @@ import {
 } from "./crypto.js";
 import { ensureDb, publicUser } from "./db.js";
 import { handleCommunity } from "./community.js";
+import { handleAccountDelete, handleAccountExport } from "./account.js";
+import { rateLimited, rejectUnsafeRequest } from "./security.js";
+import { serveImage, storeImage } from "./media.js";
 
 const SESSION_COOKIE = "aglaia_session";
 const SESSION_TTL_SECONDS = 30 * 24 * 3600; // 30 天
@@ -33,24 +36,6 @@ const MAX_PASSWORD_LEN = 128;
 // official 账号，用户注册/换头像时传 official 会被拒绝（防冒充）。
 const PRESET_IDS = new Set(["original","impressionism","post-impressionism","arts-and-crafts","art-nouveau","fauvism","expressionism","cubism","futurism","dadaism","surrealism","suprematism","constructivism","de-stijl","bauhaus","wiener-werkstatte","art-deco","abstract-expressionism","pop-art","minimalism","op-art","photorealism","swiss-style","brutalism","postmodernism","memphis","punk-diy","grunge","skeuomorphism","flat-design","neumorphism","material-design","glassmorphism","claymorphism","y2k","frutiger-aero","ukiyo-e","wabi-sabi","mingei","chinese-landscape"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// ---- 速率限制 v1：内存滑动窗口（每个 isolate 独立）----
-// 局限写在运维笔记里：多 isolate 下限额按 isolate 分摊、isolate 回收
-// 后计数清零，只能挡随手刷的脚本，挡不住分布式攻击。v2 应改 D1 表
-// 或 Cloudflare Rate Limiting 规则。
-const rateBuckets = new Map(); // key: `${kind}:${ip}` -> number[]（毫秒时间戳）
-function rateLimited(kind, ip, limit, windowMs) {
-  const key = `${kind}:${ip}`;
-  const now = Date.now();
-  const stamps = (rateBuckets.get(key) || []).filter((t) => now - t < windowMs);
-  if (stamps.length >= limit) {
-    rateBuckets.set(key, stamps);
-    return true;
-  }
-  stamps.push(now);
-  rateBuckets.set(key, stamps);
-  return false;
-}
 
 function clientIp(request) {
   return (
@@ -187,7 +172,7 @@ async function readJsonBody(request) {
 // ---- 端点 ----
 
 async function handleRegister(request, env) {
-  if (rateLimited("register", clientIp(request), 5, 3600_000)) {
+  if (await rateLimited(env, "register", clientIp(request), 5, 3600_000)) {
     return err("too_many_requests", "注册请求过于频繁，请一小时后再试", 429);
   }
   const body = await readJsonBody(request);
@@ -250,7 +235,7 @@ async function handleRegister(request, env) {
 }
 
 async function handleLogin(request, env) {
-  if (rateLimited("login", clientIp(request), 10, 600_000)) {
+  if (await rateLimited(env, "login", clientIp(request), 10, 600_000)) {
     return err("too_many_requests", "登录尝试过于频繁，请 10 分钟后再试", 429);
   }
   const body = await readJsonBody(request);
@@ -341,15 +326,6 @@ function detectImageType(bytes) {
   return null;
 }
 
-function bytesToBase64(bytes) {
-  let s = "";
-  const CHUNK = 0x8000;
-  for (let i = 0; i < bytes.length; i += CHUNK) {
-    s += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
-  }
-  return btoa(s);
-}
-
 async function handleAvatar(request, env, session) {
   const contentType = request.headers.get("Content-Type") || "";
   let avatarType;
@@ -383,10 +359,9 @@ async function handleAvatar(request, env, session) {
     if (!mime) {
       return err("invalid_image", "仅支持 JPG / PNG / WebP 图片", 400, "file");
     }
-    // v1 折中：Workers 里没有服务端图片处理库，直接存原图 data URL，
-    // 前端用 CSS 圆形裁剪显示。R2 迁移 + 服务端裁剪见运维笔记。
+    // 有 R2 绑定时写对象存储；本地或未绑定环境保留 data URL 兼容路径。
     avatarType = "custom";
-    avatarUrl = `data:${mime};base64,${bytesToBase64(bytes)}`;
+    avatarUrl = await storeImage(env, "avatars", bytes, mime);
   } else {
     return err("bad_request", "请用 JSON（选预设）或 multipart（上传文件）提交", 400);
   }
@@ -461,6 +436,10 @@ export default {
     try {
       const url = new URL(request.url);
       const path = url.pathname;
+      const unsafe = rejectUnsafeRequest(request);
+      if (unsafe) return err(unsafe.code, unsafe.message, unsafe.status);
+
+      if (path.startsWith("/media/")) return serveImage(request, env);
 
       // 非 /api/* 请求本应由 _routes.json 直接走静态资源；这里是兜底：
       // 万一 _routes.json 失效，worker 仍把静态资源原样交回去。
@@ -516,6 +495,8 @@ export default {
         (path === "/api/account/profile" && request.method === "PATCH") ||
         (path === "/api/account/avatar" && request.method === "POST") ||
         (path === "/api/account/password" && request.method === "POST") ||
+        (path === "/api/account/export" && request.method === "GET") ||
+        (path === "/api/account/delete" && request.method === "POST") ||
         (path === "/api/admin/users" && request.method === "GET");
       if (needsAuth) {
         const session = await getSessionUser(request, env);
@@ -523,6 +504,12 @@ export default {
         if (path === "/api/account/profile") return handleProfile(request, env, session);
         if (path === "/api/account/avatar") return handleAvatar(request, env, session);
         if (path === "/api/account/password") return handlePassword(request, env, session);
+        if (path === "/api/account/export") return handleAccountExport(env, session);
+        if (path === "/api/account/delete") {
+          const response = await handleAccountDelete(request, env, session);
+          if (response.status === 200) response.headers.set("Set-Cookie", sessionClearCookie());
+          return response;
+        }
         if (path === "/api/admin/users") return handleAdminUsers(request, env, session);
       }
 

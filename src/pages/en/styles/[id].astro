@@ -1,0 +1,20 @@
+---
+import StylePage from "../../../views/StylePage.astro";
+
+export async function getStaticPaths() {
+  const modules = import.meta.glob("../../styles/*.astro");
+  const paths = [];
+  for (const [path, load] of Object.entries(modules)) {
+    if (path.endsWith("index.astro")) continue;
+    const module = await load() as { style?: Record<string, unknown> };
+    const style = module.style;
+    if (style && typeof style.id === "string") {
+      paths.push({ params: { id: style.id }, props: { style } });
+    }
+  }
+  return paths;
+}
+
+const { style } = Astro.props;
+---
+<StylePage lang="en" style={style} />

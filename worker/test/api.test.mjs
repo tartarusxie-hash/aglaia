@@ -70,19 +70,19 @@ test("迁移 SQL 文件与 worker 内联的 SQL 一致", () => {
   assert.equal(MIGRATION_SQL, fileSql);
 });
 
-test("迁移拆分：账号与社区共 23 条完整 DDL，逐条跑进 mock", async () => {
+test("迁移拆分：账号、限流与社区共 30 条完整 DDL，逐条跑进 mock", async () => {
   const stmts = splitMigrationStatements(MIGRATION_SQL);
-  assert.equal(stmts.length, 23);
+  assert.equal(stmts.length, 30);
   assert.ok(stmts.every((s) => !s.includes("--")), "拆出的语句里不得残留注释");
-  assert.ok(stmts.filter((s) => s.toLowerCase().startsWith("create table")).length === 10);
-  assert.ok(stmts.filter((s) => s.toLowerCase().startsWith("create index")).length === 13);
+  assert.ok(stmts.filter((s) => s.toLowerCase().startsWith("create table")).length === 13);
+  assert.ok(stmts.filter((s) => s.toLowerCase().startsWith("create index")).length === 17);
   // 关键回归：多行 CREATE TABLE 必须保持完整（真实 D1 的 exec() 按行
   // 切分会把它切碎，2026-11-19 曾因此 500；逐条 prepare().run() 才安全）
   assert.ok(stmts[0].includes("avatar_type") && stmts[0].includes("created_at"));
   const env = freshEnv();
   const res = await register(env);
   assert.equal(res.status, 201);
-  assert.equal(env.DB.ddlCalls.length, 23);
+  assert.equal(env.DB.ddlCalls.length, 30);
   assert.equal(env.DB.execCalls.length, 0);
 });
 
@@ -432,7 +432,7 @@ test("社区：两名用户可发布作品、讨论、互动、关注并通过�
   const work = await call(env, "POST", "/api/community/posts", { cookie: cookieA, form: workForm });
   assert.equal(work.status, 201, JSON.stringify(work.data));
   assert.equal(work.data.post.kind, "work");
-  assert.equal(work.data.post.author.id, userA);
+  assert.equal(work.data.post.author?.id, userA, JSON.stringify(work.data));
   assert.equal(work.data.post.author.email, undefined, "社区公开作者资料不得泄露注册邮箱");
   assert.ok(work.data.post.image_url.startsWith("data:image/png;base64,"));
   assert.deepEqual(work.data.post.tags, ["动效", "UI/UX"]);
@@ -514,6 +514,76 @@ test("社区：两名用户可发布作品、讨论、互动、关注并通过�
   assert.equal(anonymousMessages.status, 401);
 });
 
+test("跨源写请求被拒绝，同源与无 Origin 的服务端请求不受误伤", async () => {
+  const env = freshEnv();
+  const cross = await call(env, "POST", "/api/auth/login", {
+    headers: { Origin: "https://evil.example" },
+    json: { email: "ghost@example.com", password: "wrongpassword" },
+  });
+  assert.equal(cross.status, 403);
+  assert.equal(cross.data.error, "forbidden_origin");
+
+  const same = await call(env, "POST", "/api/auth/login", {
+    headers: { Origin: "https://aglaia.design" },
+    json: { email: "ghost@example.com", password: "wrongpassword" },
+  });
+  assert.equal(same.status, 401);
+  const server = await call(env, "POST", "/api/auth/login", {
+    json: { email: "ghost@example.com", password: "wrongpassword" },
+  });
+  assert.equal(server.status, 401);
+});
+
+test("声明超大的请求体在读取业务数据前返回 413", async () => {
+  const env = freshEnv();
+  const res = await call(env, "POST", "/api/auth/register", {
+    headers: { "Content-Length": String(7 * 1024 * 1024) },
+    json: {},
+  });
+  assert.equal(res.status, 413);
+  assert.equal(res.data.error, "payload_too_large");
+});
+
+test("登录限流在新 Worker isolate 中仍然生效", async () => {
+  const env = freshEnv();
+  const ip = "10.88.77.66";
+  for (let i = 0; i < 10; i++) {
+    await call(env, "POST", "/api/auth/login", {
+      ip,
+      json: { email: "ghost@example.com", password: "wrongpassword" },
+    });
+  }
+  const nextIsolate = (await import(`../src/index.js?isolate=${Date.now()}`)).default;
+  const req = new Request("https://aglaia.design/api/auth/login", {
+    method: "POST",
+    headers: { "CF-Connecting-IP": ip, "Content-Type": "application/json" },
+    body: JSON.stringify({ email: "ghost@example.com", password: "wrongpassword" }),
+  });
+  const res = await nextIsolate.fetch(req, env);
+  assert.equal(res.status, 429);
+});
+
+test("绑定 R2 后头像写对象存储而不是 D1 base64", async () => {
+  const env = freshEnv();
+  const writes = [];
+  env.IMAGES = {
+    async put(key, bytes, options) {
+      writes.push({ key, bytes, options });
+      return { key };
+    },
+  };
+  const reg = await register(env);
+  const pngBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+  const form = new FormData();
+  form.append("file", new Blob([pngBytes], { type: "image/png" }), "avatar.png");
+  const res = await call(env, "POST", "/api/account/avatar", { cookie: cookieOf(reg), form });
+  assert.equal(res.status, 200);
+  assert.equal(writes.length, 1);
+  assert.match(writes[0].key, /^avatars\//);
+  assert.match(res.data.user.avatar_url, /^\/media\/avatars\//);
+  assert.ok(!res.data.user.avatar_url.startsWith("data:"));
+});
+
 test("社区输入校验：缺图作品、伪造图片、空评论与空消息均被拒绝", async () => {
   const env = freshEnv();
   const reg = await register(env);
@@ -546,4 +616,118 @@ test("社区输入校验：缺图作品、伪造图片、空评论与空消息�
   const conversation = await call(env, "POST", "/api/community/conversations", { cookie, json: { user_id: official.id } });
   const emptyMessage = await call(env, "POST", `/api/community/conversations/${conversation.data.conversation.id}/messages`, { cookie, json: { body: "" } });
   assert.equal(emptyMessage.status, 400);
+});
+
+
+test("社区分页：总数稳定，页大小有界，第二页可继续读取", async () => {
+  const env = freshEnv();
+  const reg = await register(env);
+  const cookie = cookieOf(reg);
+  for (let i = 1; i <= 3; i++) {
+    const form = new FormData();
+    form.append("kind", "discussion");
+    form.append("title", `分页讨论 ${i}`);
+    form.append("body", `第 ${i} 条用于验证分页。`);
+    assert.equal((await call(env, "POST", "/api/community/posts", { cookie, form })).status, 201);
+  }
+  const first = await call(env, "GET", "/api/community/feed?page=1&limit=2");
+  assert.equal(first.status, 200, first.text);
+  assert.equal(first.data.total, 3);
+  assert.equal(first.data.page, 1);
+  assert.equal(first.data.limit, 2);
+  assert.equal(first.data.posts.length, 2);
+  const second = await call(env, "GET", "/api/community/feed?page=2&limit=2");
+  assert.equal(second.data.posts.length, 1);
+  assert.notEqual(first.data.posts[0].id, second.data.posts[0].id);
+  const bounded = await call(env, "GET", "/api/community/feed?limit=999");
+  assert.equal(bounded.data.limit, 50);
+  const people = await call(env, "GET", "/api/community/people?page=1&limit=1");
+  assert.equal(people.data.people.length, 1);
+  assert.equal(people.data.limit, 1);
+  assert.ok(people.data.total >= 2);
+});
+
+test("账号导出与注销：导出本人数据，密码确认后删除内容并吊销会话", async () => {
+  const env = freshEnv();
+  const reg = await register(env, { email: "delete-me@example.com" });
+  const cookie = cookieOf(reg);
+  const form = new FormData();
+  form.append("kind", "discussion");
+  form.append("title", "账号数据测试");
+  form.append("body", "这条内容应出现在导出中，并在注销后删除。");
+  const post = await call(env, "POST", "/api/community/posts", { cookie, form });
+  const exported = await call(env, "GET", "/api/account/export", { cookie });
+  assert.equal(exported.status, 200, exported.text);
+  assert.equal(exported.data.user.id, reg.data.user.id);
+  assert.equal(exported.data.posts.length, 1);
+  assert.equal(exported.data.posts[0].id, post.data.post.id);
+  assert.ok(!exported.text.includes("password_hash"));
+  assert.ok(!exported.text.includes("password123"));
+  const wrong = await call(env, "POST", "/api/account/delete", { cookie, json: { current_password: "wrong-password" } });
+  assert.equal(wrong.status, 401);
+  assert.equal(env.DB.users.has(reg.data.user.id), true);
+  const deleted = await call(env, "POST", "/api/account/delete", { cookie, json: { current_password: "password123" } });
+  assert.equal(deleted.status, 200, deleted.text);
+  assert.match(deleted.headers.get("Set-Cookie") || "", /Max-Age=0/);
+  assert.equal(env.DB.users.has(reg.data.user.id), false);
+  assert.equal(env.DB.posts.has(post.data.post.id), false);
+  assert.equal((await call(env, "GET", "/api/auth/me", { cookie })).status, 401);
+});
+
+test("社区举报：登录用户可举报帖子，目标与理由均校验", async () => {
+  const env = freshEnv();
+  const reg = await register(env);
+  const cookie = cookieOf(reg);
+  const form = new FormData();
+  form.append("kind", "discussion");
+  form.append("title", "待举报内容");
+  form.append("body", "用于验证社区治理入口。");
+  const post = await call(env, "POST", "/api/community/posts", { cookie, form });
+  const invalid = await call(env, "POST", "/api/community/reports", { cookie, json: { target_type: "post", target_id: post.data.post.id, reason: "x" } });
+  assert.equal(invalid.status, 400);
+  const anonymous = await call(env, "POST", "/api/community/reports", { json: { target_type: "post", target_id: post.data.post.id, reason: "垃圾信息与恶意提交" } });
+  assert.equal(anonymous.status, 401);
+  const reported = await call(env, "POST", "/api/community/reports", { cookie, json: { target_type: "post", target_id: post.data.post.id, reason: "垃圾信息与恶意提交" } });
+  assert.equal(reported.status, 201, reported.text);
+  assert.equal(reported.data.ok, true);
+  assert.equal(env.DB.reports.size, 1);
+});
+
+test("双向拉黑：任一方拉黑后都不能新开会话或发送消息，解除后恢复", async () => {
+  const env = freshEnv();
+  const regA = await register(env, { email: "block-a@example.com" });
+  const regB = await register(env, { email: "block-b@example.com" });
+  const cookieA = cookieOf(regA);
+  const cookieB = cookieOf(regB);
+  const opened = await call(env, "POST", "/api/community/conversations", { cookie: cookieA, json: { user_id: regB.data.user.id } });
+  const conversationId = opened.data.conversation.id;
+  const blocked = await call(env, "POST", `/api/community/users/${regB.data.user.id}/block`, { cookie: cookieA });
+  assert.equal(blocked.status, 200, blocked.text);
+  assert.equal(blocked.data.blocked, true);
+  const sendA = await call(env, "POST", `/api/community/conversations/${conversationId}/messages`, { cookie: cookieA, json: { body: "不应送达" } });
+  const sendB = await call(env, "POST", `/api/community/conversations/${conversationId}/messages`, { cookie: cookieB, json: { body: "也不应送达" } });
+  assert.equal(sendA.status, 403);
+  assert.equal(sendB.status, 403);
+  const reopened = await call(env, "POST", "/api/community/conversations", { cookie: cookieB, json: { user_id: regA.data.user.id } });
+  assert.equal(reopened.status, 403);
+  const unblocked = await call(env, "POST", `/api/community/users/${regB.data.user.id}/block`, { cookie: cookieA });
+  assert.equal(unblocked.data.blocked, false);
+  assert.equal((await call(env, "POST", `/api/community/conversations/${conversationId}/messages`, { cookie: cookieB, json: { body: "解除后可以交流" } })).status, 201);
+});
+
+test("私信分页：消息总数与页信息完整，单页数量受限", async () => {
+  const env = freshEnv();
+  const reg = await register(env);
+  const official = [...env.DB.users.values()].find((u) => u.role === "official");
+  const opened = await call(env, "POST", "/api/community/conversations", { cookie: cookieOf(reg), json: { user_id: official.id } });
+  const id = opened.data.conversation.id;
+  for (const body of ["第一条消息", "第二条消息"]) {
+    assert.equal((await call(env, "POST", `/api/community/conversations/${id}/messages`, { cookie: cookieOf(reg), json: { body } })).status, 201);
+  }
+  const page = await call(env, "GET", `/api/community/conversations/${id}/messages?page=1&limit=1`, { cookie: cookieOf(reg) });
+  assert.equal(page.status, 200, page.text);
+  assert.equal(page.data.total, 2);
+  assert.equal(page.data.page, 1);
+  assert.equal(page.data.limit, 1);
+  assert.equal(page.data.messages.length, 1);
 });

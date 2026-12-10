@@ -25,7 +25,7 @@ const en = lang === "en";
        配乐（用户 2026-11-15 选定）：Poolside — Chill Your Music（Pixabay Content License，
        免费商用、无需署名），截 12 秒配进影片；浏览器禁带声自动播放，影片仍默认静音，
        左下角「开声音」按钮点一下才有声（播完后再点开声会从头重播）。 -->
-  <section id="slide-film" class="relative flex h-[100svh] snap-start items-center overflow-hidden bg-bg sm:block sm:bg-ink">
+  <section id="slide-film" class="relative flex h-[100svh] snap-start flex-col items-center justify-center overflow-hidden bg-bg sm:block sm:bg-ink">
     <h1 class="sr-only">{en ? "Aglaia — a design resource library built for AI" : "Aglaia 阿格莱亚 — 为 AI 而建的设计资源库"}</h1>
     <div class="relative aspect-video w-full sm:absolute sm:inset-0 sm:aspect-auto">
       <video
@@ -34,7 +34,7 @@ const en = lang === "en";
         autoplay
         muted
         playsinline
-        preload="auto"
+        preload="metadata"
         poster="/brand/hero-poster.jpg"
         aria-label={en ? "Aglaia brand film" : "阿格莱亚品牌动画"}
       >
@@ -60,6 +60,12 @@ const en = lang === "en";
           ↻ {en ? "Watch again" : "再看一次"}
         </button>
       </div>
+    </div>
+    <div class="hero-mobile-copy w-full px-6 pb-10 pt-7 text-center sm:hidden">
+      <p class="text-base font-semibold leading-relaxed">{en ? "An AI-native design archive, made to be understood and used." : "AI 原生的设计档案馆，让每种设计都能被准确表达。"}</p>
+      <a href={lp(lang, "/library")} class="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-onprimary transition-opacity hover:opacity-90">
+        {en ? "Explore the library →" : "进入资源库 →"}
+      </a>
     </div>
   </section>
 
@@ -144,7 +150,7 @@ const en = lang === "en";
        字号（用户同日 15:13：文案字号加大）：text-base → text-lg（16px → 18px）。
        进入风格库链接（用户同日 15:37：放标题旁）：去掉 justify-between，链接紧跟
        标题（gap-3），不再贴右缘。 -->
-  <section id="slide-styles" class="relative h-[100svh] snap-start overflow-hidden">
+  <section id="slide-styles" class="relative min-h-[100svh] snap-start overflow-hidden">
     <img
       src="/brand/styles/art-styles-bg-right.webp"
       alt=""
@@ -158,11 +164,11 @@ const en = lang === "en";
     {/* 薄纱（仅桌面）：左强右透——文案在左需白底，她在右要清楚可见；
          手机与平板无薄纱，文案在白底上、条带里的她不加遮挡。 */}
     <div class="absolute inset-0 hidden bg-gradient-to-r from-white/95 via-white/55 to-transparent lg:block" aria-hidden="true"></div>
-    <div class="relative mx-auto flex h-full max-w-6xl flex-col px-4 sm:px-6">
+    <div class="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col px-4 sm:px-6">
       <div class="pt-24 sm:pt-28">
         <div class="flex flex-wrap items-baseline gap-3">
           <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{en ? "Art styles" : "艺术风格"}</h2>
-          <a class="text-sm underline underline-offset-4 hover:text-ink2" href="/styles/">{en ? "Enter the styles library →" : "进入风格库 →"}</a>
+          <a class="text-sm underline underline-offset-4 hover:text-ink2" href={lp(lang, "/styles")}>{en ? "Enter the styles library →" : "进入风格库 →"}</a>
         </div>
         <p class="mt-12 max-w-2xl text-lg leading-loose text-ink2">
           {en ? (
@@ -195,7 +201,7 @@ const en = lang === "en";
        手机与平板同第三页，图放文案与卡片之间的中段条带。
        简介与第三页同款断句（5 行）；标题与简介间距手机端收紧为 mt-6（本页内容多，
        给条带留高度），桌面仍 mt-12。 -->
-  <section id="slide-components" class="relative h-[100svh] snap-start overflow-hidden">
+  <section id="slide-components" class="relative min-h-[100svh] snap-start overflow-hidden">
     <img
       src="/brand/styles/components-slide4-bg.webp"
       alt=""
@@ -207,7 +213,7 @@ const en = lang === "en";
       class="absolute inset-0 hidden h-full w-full object-cover object-center lg:block"
     />
     <div class="absolute inset-0 hidden bg-gradient-to-l from-white/95 via-white/55 to-transparent lg:block" aria-hidden="true"></div>
-    <div class="relative mx-auto flex h-full max-w-6xl flex-col px-4 sm:px-6">
+    <div class="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col px-4 sm:px-6">
       <div class="pt-24 sm:pt-28 lg:ml-auto lg:max-w-2xl">
         <div class="flex flex-wrap items-baseline gap-3">
           <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{en ? "Components & effects" : "组件与特效"}</h2>

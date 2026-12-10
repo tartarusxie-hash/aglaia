@@ -9,17 +9,20 @@
 // 手机 2 列、平板 3 列、桌面 lg 4 列、xl 5 列（与组件页一致）。
 import Base from "../layouts/Base.astro";
 import LibraryTrack from "../components/LibraryTrack.astro";
-import { dict } from "../lib/i18n";
+import { dict, lp, type Lang } from "../lib/i18n";
 import { STYLES, STYLE_CATEGORIES } from "../lib/styles-data";
 
-const d = dict("zh");
+interface Props { lang?: Lang }
+const { lang = "zh" } = Astro.props;
+const en = lang === "en";
+const d = dict(lang);
 
 const counts = new Map<string, number>();
 for (const s of STYLES) counts.set(s.category, (counts.get(s.category) || 0) + 1);
 const countOf = (key: string) => (key === "all" ? STYLES.length : counts.get(key) || 0);
 ---
 
-<Base lang="zh" title="艺术风格" description="39 个艺术流派，从印象派到 Frutiger Aero。每篇都有阿格莱亚的变身形象、给 AI 的第一个 prompt，和一张机器可用的风格卡。" current="styles">
+<Base lang={lang} title={en ? "Art Styles" : "艺术风格"} description={en ? "Explore 39 art movements from Impressionism to Frutiger Aero, with Aglaia's visual interpretations, AI prompts and machine-readable style cards." : "39 个艺术流派，从印象派到 Frutiger Aero。每篇都有阿格莱亚的变身形象、给 AI 的第一个 prompt，和一张机器可用的风格卡。"} current="styles">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-16">
     {/*
       分区头图（用户 2026-11-15 晚）：背景图换成阿格莱亚在右侧的那张（与首页第三页、
@@ -42,14 +45,16 @@ const countOf = (key: string) => (key === "all" ? STYLES.length : counts.get(key
       />
       <div class="absolute inset-0 hidden bg-gradient-to-r from-white/75 via-white/25 to-transparent sm:block" aria-hidden="true"></div>
       <div class="relative p-5 sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2 sm:max-w-[46%] sm:p-6 lg:p-8">
-        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">艺术风格</h1>
+        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{en ? "Art Styles" : "艺术风格"}</h1>
         <p class="mt-4 max-w-2xl text-lg leading-loose text-ink2">
-          美学百科全书的第一层。许多 vibecoder 做视觉设计时忽略整体风格定义，这是『AI 感』的罪魁祸首之一——风格得先立起来，再谈组件与效果。这里收录 39 个流派，分属五个时期：19 世纪末到 20 世纪初 6 个、20 世纪上半叶 10 个、20 世纪中后期 11 个、数字时代 8 个、非西方美学 4 个。每篇都有阿格莱亚的变身形象、跟 AI 说这个风格的第一句话，和一张机器可用的风格卡。点任意一张卡片进去看整篇。
+          {en
+            ? "The first layer of Aglaia's aesthetics encyclopedia. Define a coherent visual language before choosing components and effects. Explore 39 movements across five periods, each with Aglaia's visual interpretation, an AI-ready opening prompt and a machine-readable style card."
+            : "美学百科全书的第一层。许多 vibecoder 做视觉设计时忽略整体风格定义，这是『AI 感』的罪魁祸首之一——风格得先立起来，再谈组件与效果。这里收录 39 个流派，分属五个时期：19 世纪末到 20 世纪初 6 个、20 世纪上半叶 10 个、20 世纪中后期 11 个、数字时代 8 个、非西方美学 4 个。每篇都有阿格莱亚的变身形象、跟 AI 说这个风格的第一句话，和一张机器可用的风格卡。点任意一张卡片进去看整篇。"}
         </p>
       </div>
     </header>
 
-    <LibraryTrack lang="zh" active="styles" />
+    <LibraryTrack lang={lang} active="styles" />
 
     <div class="mt-8 flex flex-col gap-8 lg:flex-row">
       <!-- 左侧索引栏：与 LibraryShell 同一做法（桌面粘性边栏，移动端横向滚动条）。 -->
@@ -63,26 +68,26 @@ const countOf = (key: string) => (key === "all" ? STYLES.length : counts.get(key
                 aria-pressed={c.key === "all" ? "true" : "false"}
                 class="style-filter-btn flex shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-subtle"
               >
-                <span>{c.zh}</span>
+                <span>{en ? c.en : c.zh}</span>
                 <span class="text-muted">{countOf(c.key)}</span>
               </button>
             ))}
           </div>
           <p class="mt-5 hidden border-t border-line pt-4 text-sm lg:block">
-            <a href="/skills" class="text-ink2 hover:text-ink hover:underline underline-offset-4">{d.library.forAi} →</a>
+            <a href={lp(lang, "/skills")} class="text-ink2 hover:text-ink hover:underline underline-offset-4">{d.library.forAi} →</a>
           </p>
         </div>
       </aside>
 
       <div class="min-w-0 flex-1">
-        <p data-style-count class="text-sm text-muted" aria-live="polite">共 {STYLES.length} 篇</p>
+        <p data-style-count class="text-sm text-muted" aria-live="polite">{en ? `${STYLES.length} entries` : `共 ${STYLES.length} 篇`}</p>
         <div class="mt-5 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {STYLES.map((s, i) => (
-            <a href={`/styles/${s.id}/`} data-style-row data-cat={s.category} class="group block">
+            <a href={lp(lang, `/styles/${s.id}`)} data-style-row data-cat={s.category} class="group block">
               <div class="overflow-hidden rounded-xl">
                 <img
                   src={`/brand/styles/${s.id}-bg.webp`}
-                  alt={`阿格莱亚变身${s.nameZh}`}
+                  alt={en ? `Aglaia in ${s.nameEn} style` : `阿格莱亚变身${s.nameZh}`}
                   width="1920"
                   height="1080"
                   loading={i < 5 ? "eager" : "lazy"}
@@ -91,15 +96,15 @@ const countOf = (key: string) => (key === "all" ? STYLES.length : counts.get(key
                 />
               </div>
               <div class="mt-2.5">
-                <h3 class="font-bold tracking-tight group-hover:underline underline-offset-4">{s.nameZh}</h3>
-                <p class="mt-0.5 text-xs text-muted">{s.nameEn}</p>
+                <h3 class="font-bold tracking-tight group-hover:underline underline-offset-4">{en ? s.nameEn : s.nameZh}</h3>
+                <p class="mt-0.5 text-xs text-muted">{en ? s.nameZh : s.nameEn}</p>
                 <p class="mt-0.5 text-xs text-muted">{s.years} · {s.origin}</p>
               </div>
             </a>
           ))}
         </div>
 
-        <p data-style-empty class="mt-8 hidden rounded-lg border border-line bg-subtle p-5 text-ink2">这一类还没有条目。</p>
+        <p data-style-empty class="mt-8 hidden rounded-lg border border-line bg-subtle p-5 text-ink2">{en ? "No entries in this category yet." : "这一类还没有条目。"}</p>
       </div>
     </div>
   </div>
@@ -122,7 +127,7 @@ const countOf = (key: string) => (key === "all" ? STYLES.length : counts.get(key
         if (show) n++;
       });
       emptyEl?.classList.toggle("hidden", n !== 0);
-      if (countEl) countEl.textContent = `共 ${n} 篇`;
+      if (countEl) countEl.textContent = document.documentElement.lang === "en" ? `${n} entries` : `共 ${n} 篇`;
       btns.forEach((b) => {
         const on = (b.getAttribute("data-style-filter") || "") === cat;
         b.setAttribute("aria-pressed", on ? "true" : "false");

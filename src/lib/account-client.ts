@@ -1,7 +1,7 @@
 // 账号后端 API 客户端（浏览器侧）。后端是 Cloudflare Pages Functions，
 // 按契约提供 /api/auth/* 与 /api/account/*、/api/admin/*；Cookie 会话，全部请求带 credentials。
-// 注意：本地构建验证时没有后端，fetch 会失败或返回 404 —— 调用方必须把
-// ApiError(status !== 401) 与网络错误都当成「服务暂不可用」，不要当成未登录。
+// 注意：接口暂不可用时，调用方必须把 ApiError(status !== 401) 与网络错误
+// 都当成「服务暂不可用」，不要当成未登录。
 
 export interface User {
   id: string;
@@ -23,7 +23,9 @@ export class ApiError extends Error {
   }
 }
 
-export const isLocalPreview = import.meta.env.DEV && ["localhost", "127.0.0.1"].includes(window.location.hostname);
+// 本机开发服务器与 `astro preview` 都使用浏览器内持久化预览服务；
+// 仅在本地主机名启用，正式域名始终请求真实 Cloudflare API。
+export const isLocalPreview = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = isLocalPreview
@@ -86,6 +88,10 @@ export const changePassword = (data: {
   new_password: string;
   new_password_confirm: string;
 }) => request("/api/account/password", json(data));
+
+export const exportAccount = () => request<Record<string, unknown>>("/api/account/export");
+export const deleteAccount = (current_password: string) =>
+  request<{ ok: boolean }>("/api/account/delete", json({ current_password }));
 
 export interface AdminUser {
   id: string;

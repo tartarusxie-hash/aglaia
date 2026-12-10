@@ -85,13 +85,32 @@ const btnCls = "rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-onp
       </form>
     </section>
 
+    <section class="mt-6 rounded-xl border border-line bg-surface p-6" aria-labelledby="data-title">
+      <h2 id="data-title" class="text-lg font-semibold">{en ? "Your data" : "账号数据"}</h2>
+      <p class="mt-2 text-sm leading-relaxed text-ink2">{en ? "Download a JSON copy of your profile and community activity. Export never includes your password or active sessions." : "下载个人资料与社区活动的 JSON 副本。导出内容不会包含密码或有效会话。"}</p>
+      <button id="account-export" type="button" class="mt-5 min-h-11 rounded-md border border-linestrong px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-subtle disabled:opacity-50">{en ? "Download my data" : "导出我的数据"}</button>
+      <p id="export-status" class="mt-3 hidden text-sm text-ink2" role="status"></p>
+    </section>
+
+    <section class="mt-6 rounded-xl border border-red-300 bg-surface p-6" aria-labelledby="delete-title">
+      <h2 id="delete-title" class="text-lg font-semibold text-red-800">{en ? "Delete account" : "注销账号"}</h2>
+      <p class="mt-2 text-sm leading-relaxed text-ink2">{en ? "This permanently deletes your profile, posts, comments, reactions and direct messages. This action cannot be undone." : "这将永久删除你的资料、帖子、评论、互动与私信，且无法撤销。其他用户发布的内容不受影响。"}</p>
+      <form id="form-delete" class="mt-5" novalidate>
+        <label for="delete-password" class={labelCls}>{en ? "Confirm with your current password" : "输入当前密码确认"}</label>
+        <input id="delete-password" name="current_password" type="password" autocomplete="current-password" class={inputCls} required />
+        <label class="mt-4 flex min-h-11 cursor-pointer items-start gap-3 text-sm leading-relaxed text-ink2"><input id="delete-confirm" type="checkbox" class="mt-1 h-4 w-4 shrink-0" /> <span>{en ? "I understand that this account and its content will be permanently deleted." : "我了解该账号及其内容将被永久删除。"}</span></label>
+        <button id="delete-submit" type="submit" class="mt-4 min-h-11 rounded-md border border-red-700 px-5 py-2.5 text-sm font-semibold text-red-800 transition-colors hover:bg-red-50 disabled:opacity-50">{en ? "Permanently delete account" : "永久注销账号"}</button>
+        <p id="delete-err" class={errCls} role="alert"></p>
+      </form>
+    </section>
+
     <div class="mt-8 text-center">
       <button id="settings-logout" type="button" class="text-sm text-ink2 underline underline-offset-4 hover:text-ink">{a.logout}</button>
     </div>
   </div>
 
   <script>
-    import { ApiError, getMe, logout, updateProfile, setAvatarPreset, uploadAvatar, changePassword, notifyAuthChanged } from "../lib/account-client";
+    import { ApiError, getMe, logout, updateProfile, setAvatarPreset, uploadAvatar, changePassword, exportAccount, deleteAccount, notifyAuthChanged } from "../lib/account-client";
     import { initAvatarPicker } from "../lib/avatar-picker";
     import { presetIdFromUrl } from "../lib/avatars.mjs";
     import { dict, lp } from "../lib/i18n";
@@ -225,6 +244,46 @@ const btnCls = "rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-onp
         btn.disabled = false;
         btn.textContent = STR.changePasswordBtn;
       }
+    });
+
+    $("account-export")?.addEventListener("click", async () => {
+      const button = $("account-export");
+      const status = $("export-status");
+      button.disabled = true;
+      try {
+        const data = await exportAccount();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const href = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = href;
+        link.download = `aglaia-account-${new Date().toISOString().slice(0, 10)}.json`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(href), 1000);
+        status.textContent = LANG === "en" ? "Your export has been downloaded." : "数据导出已下载。";
+        status.classList.remove("hidden");
+      } catch (error) {
+        status.textContent = error instanceof ApiError ? error.message : STR.errServiceUnavailable;
+        status.classList.remove("hidden");
+      } finally { button.disabled = false; }
+    });
+
+    $("form-delete")?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setErr("delete-err", "");
+      const password = $("delete-password").value;
+      if (!password || !$("delete-confirm").checked) {
+        setErr("delete-err", LANG === "en" ? "Enter your password and confirm permanent deletion." : "请输入密码并勾选永久删除确认。");
+        return;
+      }
+      const button = $("delete-submit");
+      button.disabled = true;
+      try {
+        await deleteAccount(password);
+        notifyAuthChanged();
+        location.replace(lp(LANG, "/") + "?account=deleted");
+      } catch (error) {
+        setErr("delete-err", error instanceof ApiError ? error.message : STR.errServiceUnavailable);
+      } finally { button.disabled = false; }
     });
 
     // 退出登录

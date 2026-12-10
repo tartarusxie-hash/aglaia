@@ -96,8 +96,19 @@ const fontCards: SectionCard[] = FONTS.map((f) => ({
     ? { preview: { text: "Aglaia Design", fontFamily: f.googleFonts } }
     : {}),
 }));
+// 枢纽页只展示每区六张精选卡，完整内容仍保留在各分区页面。
+const featuredCards = {
+  componentCards: componentCards.slice(0, 6),
+  effectCards: effectCards.slice(0, 6),
+  promptCards: promptCards.slice(0, 6),
+  resourceCards: resourceCards.slice(0, 6),
+  learnCards: learnCards.slice(0, 6),
+  skillCards: skillCards.slice(0, 6),
+  fontCards: fontCards.slice(0, 6),
+};
+
 // 预览字体合为一个 Google Fonts 请求（仅拉丁字体；中文字体不进这个列表）。
-const previewFonts = FONTS.filter((f) => f.googleFonts && !f.languages.includes("cjk"));
+const previewFonts = FONTS.filter((f) => f.googleFonts && !f.languages.includes("cjk")).slice(0, 6);
 const gfUrl =
   "https://fonts.googleapis.com/css2?" +
   previewFonts.map((f) => `family=${(f.googleFonts as string).replace(/ /g, "+")}`).join("&") +
@@ -135,7 +146,7 @@ const boxes: Box[] = [
     titleCls: "sm:max-w-[48%]",
     direction: "ltr",
     variant: "visual",
-    cards: componentCards,
+    cards: featuredCards.componentCards,
     carouselLabel: en ? "Components carousel" : "组件轮播",
   },
   {
@@ -152,7 +163,7 @@ const boxes: Box[] = [
     titleCls: "sm:max-w-[36%]",
     direction: "rtl",
     variant: "visual",
-    cards: effectCards,
+    cards: featuredCards.effectCards,
     carouselLabel: en ? "Effects carousel" : "效果轮播",
   },
   {
@@ -169,7 +180,7 @@ const boxes: Box[] = [
     titleCls: "sm:max-w-[43%]",
     direction: "ltr",
     variant: "text",
-    cards: promptCards,
+    cards: featuredCards.promptCards,
     carouselLabel: en ? "Prompts carousel" : "提示词轮播",
   },
   {
@@ -186,7 +197,7 @@ const boxes: Box[] = [
     titleCls: "sm:max-w-[50%]",
     direction: "rtl",
     variant: "text",
-    cards: resourceCards,
+    cards: featuredCards.resourceCards,
     carouselLabel: en ? "Resources carousel" : "资源轮播",
   },
   {
@@ -203,7 +214,7 @@ const boxes: Box[] = [
     titleCls: "sm:max-w-[50%]",
     direction: "ltr",
     variant: "text",
-    cards: learnCards,
+    cards: featuredCards.learnCards,
     carouselLabel: en ? "Learn carousel" : "学设计轮播",
   },
   {
@@ -218,7 +229,7 @@ const boxes: Box[] = [
     titleCls: "sm:max-w-[50%]",
     direction: "rtl",
     variant: "text",
-    cards: skillCards,
+    cards: featuredCards.skillCards,
     carouselLabel: en ? "Skills carousel" : "设计 skills 轮播",
   },
   {
@@ -235,7 +246,7 @@ const boxes: Box[] = [
     titleCls: "sm:max-w-[42%]",
     direction: "ltr",
     variant: "text",
-    cards: fontCards,
+    cards: featuredCards.fontCards,
     carouselLabel: en ? "Fonts carousel" : "字体轮播",
   },
 ];
@@ -283,10 +294,10 @@ const boxes: Box[] = [
           <div class="relative p-5 sm:absolute sm:left-0 sm:top-0 sm:max-w-[46%] sm:p-6 lg:p-8">
             <div class="flex flex-wrap items-baseline gap-3">
               <h2 class="text-xl font-bold tracking-tight">
-                <a href="/styles/" class="hover:underline underline-offset-4">{d.nav.styles}</a>
+                <a href={lp(lang, "/styles")} class="hover:underline underline-offset-4">{d.nav.styles}</a>
               </h2>
               <a
-                href="/styles/"
+                href={lp(lang, "/styles")}
                 class="ml-auto rounded-md bg-primary px-4 py-2 text-sm font-semibold text-onprimary transition-opacity hover:opacity-90"
               >
                 {en ? "Enter the styles library →" : "进入风格库 →"}

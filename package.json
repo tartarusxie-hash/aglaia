@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/gen-tokens-css.mjs && astro build && node scripts/build-registry.mjs && node scripts/finalize.mjs && pagefind --site dist && npm run build:worker",
+    "build": "node scripts/gen-tokens-css.mjs && astro build && node scripts/build-registry.mjs && node scripts/finalize.mjs && node scripts/generate-sitemap.mjs && pagefind --site dist && npm run build:worker",
     "build:worker": "node worker/scripts/build-worker.mjs",
     "test:worker": "node --test worker/test/api.test.mjs",
+    "test:production": "node --test test/production.test.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

@@ -34,13 +34,14 @@ function compTags(item: Item): string[] {
 }
 ---
 
-<div class="marquee relative overflow-hidden" data-marquee>
+<div class="marquee relative" data-marquee>
+  <div class="overflow-hidden">
   <div
     class="marquee-track flex w-max"
     style={`animation-duration: ${duration}s;${reverse ? " animation-direction: reverse;" : ""}`}
   >
     {[0, 1].map((copy) => (
-      <div class="flex" aria-hidden={copy === 1 ? "true" : undefined}>
+      <div class="flex" aria-hidden={copy === 1 ? "true" : undefined} inert={copy === 1}>
         {items.map((item) =>
           kind === "components" ? (
             <a
@@ -77,6 +78,17 @@ function compTags(item: Item): string[] {
       </div>
     ))}
   </div>
+  </div>
+  <div class="mt-1 flex min-h-11 items-center justify-end">
+    <button
+      type="button"
+      data-marquee-toggle
+      class="inline-flex min-h-11 items-center rounded-full px-3 text-xs font-medium text-ink2 underline decoration-linestrong underline-offset-4 transition-colors hover:text-ink"
+      aria-pressed="false"
+      data-pause-label={lang === "en" ? "Pause row" : "暂停本行"}
+      data-play-label={lang === "en" ? "Play row" : "播放本行"}
+    >{lang === "en" ? "Pause row" : "暂停本行"}</button>
+  </div>
 </div>
 
 <style>
@@ -89,6 +101,10 @@ function compTags(item: Item): string[] {
   .marquee:focus-within .marquee-track,
   .marquee.is-paused .marquee-track {
     animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation-play-state: paused; }
+    .marquee.is-user-playing .marquee-track { animation-play-state: running; }
   }
   @keyframes marquee-scroll {
     from {
@@ -106,6 +122,19 @@ function compTags(item: Item): string[] {
     (window as any).__marqueeTouchBound = true;
     document.querySelectorAll("[data-marquee]").forEach((m) => {
       let t: number | undefined;
+      const toggle = m.querySelector("[data-marquee-toggle]");
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let userPaused = motionQuery.matches;
+      const sync = () => {
+        m.classList.toggle("is-paused", userPaused);
+        m.classList.toggle("is-user-playing", !userPaused);
+        if (!toggle) return;
+        toggle.textContent = toggle.getAttribute(userPaused ? "data-play-label" : "data-pause-label") || "";
+        toggle.setAttribute("aria-pressed", String(userPaused));
+      };
+      toggle?.addEventListener("click", () => { userPaused = !userPaused; sync(); });
+      motionQuery.addEventListener("change", (event) => { if (event.matches) { userPaused = true; sync(); } });
+      sync();
       m.addEventListener(
         "touchstart",
         () => {
@@ -117,7 +146,7 @@ function compTags(item: Item): string[] {
       m.addEventListener(
         "touchend",
         () => {
-          t = window.setTimeout(() => m.classList.remove("is-paused"), 4000);
+          t = window.setTimeout(() => { if (!userPaused) m.classList.remove("is-paused"); }, 4000);
         },
         { passive: true },
       );

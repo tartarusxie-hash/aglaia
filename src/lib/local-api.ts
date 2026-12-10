@@ -1,5 +1,5 @@
 // 仅用于 localhost 的可操作预览：同一套 API 契约，数据保存在当前浏览器。
-// 这不是多用户线上后端；生产构建始终使用 Cloudflare Worker / D1。
+// 这不是多用户线上后端；正式域名始终使用 Cloudflare Worker / D1。
 const STORAGE_KEY = "aglaia.community.preview.v2";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -31,11 +31,15 @@ type Post = {
 type Follow = { follower_id: string; following_id: string; created_at: string };
 type Message = { id: string; sender_id: string; body: string; created_at: string; read_at: string | null };
 type Conversation = { id: string; member_ids: string[]; created_at: string; messages: Message[] };
+type Block = { blocker_id: string; blocked_id: string; created_at: string };
+type Report = { id: string; reporter_id: string; target_type: "post" | "user"; target_id: string; reason: string; created_at: string };
 type State = {
   users: LocalUser[];
   posts: Post[];
   follows: Follow[];
   conversations: Conversation[];
+  blocks: Block[];
+  reports: Report[];
   session_user_id: string | null;
 };
 
@@ -86,6 +90,8 @@ function seedState(): State {
     ],
     follows: [],
     conversations: [],
+    blocks: [],
+    reports: [],
     session_user_id: null,
   };
 }
@@ -100,7 +106,7 @@ function readState(): State {
     }
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed.users) || !Array.isArray(parsed.posts)) throw new Error("invalid");
-    return { conversations: [], follows: [], session_user_id: null, ...parsed };
+    return { conversations: [], follows: [], blocks: [], reports: [], session_user_id: null, ...parsed };
   } catch {
     return seedState();
   }
@@ -143,6 +149,13 @@ const currentUser = (state: State, required = true) => {
   return user || null;
 };
 const cleanText = (value: unknown, max: number) => typeof value === "string" ? value.trim().slice(0, max) : "";
+function pageInfo(url: URL, defaultLimit = 20, maxLimit = 50) {
+  const page = Math.max(1, Number.parseInt(url.searchParams.get("page") || "1", 10) || 1);
+  const limit = Math.min(maxLimit, Math.max(1, Number.parseInt(url.searchParams.get("limit") || String(defaultLimit), 10) || defaultLimit));
+  return { page, limit, offset: (page - 1) * limit };
+}
+const isBlocked = (state: State, userA: string, userB: string) => state.blocks.some((block) =>
+  (block.blocker_id === userA && block.blocked_id === userB) || (block.blocker_id === userB && block.blocked_id === userA));
 
 async function derivePassword(password: string, salt: string): Promise<string> {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
@@ -261,6 +274,39 @@ export async function localFetch(path: string, init: RequestInit = {}): Promise<
     } else if (url.pathname === "/api/auth/logout" && method === "POST") {
       state.session_user_id = null;
       writeState(state);
+    } else if (url.pathname === "/api/account/export" && method === "GET") {
+      const user = currentUser(state)!;
+      const conversationIds = state.conversations.filter((item) => item.member_ids.includes(user.id)).map((item) => item.id);
+      result = {
+        exported_at: iso(), user: publicUser(user),
+        posts: clone(state.posts.filter((item) => item.author_id === user.id)),
+        comments: clone(state.posts.flatMap((post) => post.comments.filter((item) => item.author_id === user.id).map((item) => ({ ...item, post_id: post.id })))),
+        reactions: state.posts.flatMap((post) => [
+          ...(post.liked_by.includes(user.id) ? [{ post_id: post.id, kind: "like" }] : []),
+          ...(post.favorited_by.includes(user.id) ? [{ post_id: post.id, kind: "favorite" }] : []),
+        ]),
+        follows: clone(state.follows.filter((item) => item.follower_id === user.id || item.following_id === user.id)),
+        messages: clone(state.conversations.filter((item) => conversationIds.includes(item.id)).flatMap((item) => item.messages.map((message) => ({ ...message, conversation_id: item.id })))),
+        blocks: clone(state.blocks.filter((item) => item.blocker_id === user.id || item.blocked_id === user.id)),
+        reports: clone(state.reports.filter((item) => item.reporter_id === user.id)),
+      };
+    } else if (url.pathname === "/api/account/delete" && method === "POST") {
+      const user = currentUser(state)!;
+      if (typeof data.current_password !== "string" || !data.current_password) fail(400, "validation_error", "请输入当前密码确认删除", "current_password");
+      if (!(await verifyPassword(data.current_password, user.password_hash))) fail(401, "invalid_credentials", "当前密码不正确", "current_password");
+      state.posts = state.posts.filter((item) => item.author_id !== user.id);
+      for (const post of state.posts) {
+        post.comments = post.comments.filter((item) => item.author_id !== user.id);
+        post.liked_by = post.liked_by.filter((id) => id !== user.id);
+        post.favorited_by = post.favorited_by.filter((id) => id !== user.id);
+      }
+      state.follows = state.follows.filter((item) => item.follower_id !== user.id && item.following_id !== user.id);
+      state.blocks = state.blocks.filter((item) => item.blocker_id !== user.id && item.blocked_id !== user.id);
+      state.reports = state.reports.filter((item) => item.reporter_id !== user.id);
+      state.conversations = state.conversations.filter((item) => !item.member_ids.includes(user.id));
+      state.users = state.users.filter((item) => item.id !== user.id);
+      state.session_user_id = null;
+      writeState(state);
     } else if (url.pathname === "/api/account/profile" && method === "PATCH") {
       const user = currentUser(state)!;
       if (data.nickname !== undefined) {
@@ -293,14 +339,14 @@ export async function localFetch(path: string, init: RequestInit = {}): Promise<
       result = { user: publicUser(user) };
     } else if (url.pathname === "/api/community/feed" && method === "GET") {
       const kind = url.searchParams.get("kind") || "all";
-      const posts = state.posts
-        .filter((p) => kind === "all" || p.kind === kind)
-        .sort((a, b) => b.created_at.localeCompare(a.created_at))
-        .map((p) => decoratePost(state, p, state.session_user_id));
-      result = { posts, total: posts.length };
+      const { page, limit, offset } = pageInfo(url);
+      const filtered = state.posts.filter((p) => kind === "all" || p.kind === kind).sort((a, b) => b.created_at.localeCompare(a.created_at));
+      const posts = filtered.slice(offset, offset + limit).map((p) => decoratePost(state, p, state.session_user_id));
+      result = { posts, total: filtered.length, page, limit };
     } else if (url.pathname === "/api/community/people" && method === "GET") {
-      const people = state.users.map((u) => decoratePerson(state, u, state.session_user_id));
-      result = { people, total: people.length };
+      const { page, limit, offset } = pageInfo(url);
+      const people = state.users.slice(offset, offset + limit).map((u) => decoratePerson(state, u, state.session_user_id));
+      result = { people, total: state.users.length, page, limit };
     } else if (url.pathname === "/api/community/posts" && method === "POST") {
       const user = currentUser(state)!;
       const kind = data.kind === "work" ? "work" : data.kind === "discussion" ? "discussion" : null;
@@ -352,6 +398,28 @@ export async function localFetch(path: string, init: RequestInit = {}): Promise<
       else state.follows.push({ follower_id: user.id, following_id: targetId, created_at: iso() });
       writeState(state);
       result = { following: index < 0, person: decoratePerson(state, state.users.find((u) => u.id === targetId)!, user.id) };
+    } else if (/^\/api\/community\/users\/[^/]+\/block$/.test(url.pathname) && method === "POST") {
+      const user = currentUser(state)!;
+      const targetId = url.pathname.split("/")[4];
+      if (targetId === user.id || !state.users.some((u) => u.id === targetId)) fail(400, "validation_error", "无法拉黑这个账号");
+      const index = state.blocks.findIndex((item) => item.blocker_id === user.id && item.blocked_id === targetId);
+      if (index >= 0) state.blocks.splice(index, 1);
+      else state.blocks.push({ blocker_id: user.id, blocked_id: targetId, created_at: iso() });
+      writeState(state);
+      result = { ok: true, blocked: index < 0 };
+    } else if (url.pathname === "/api/community/reports" && method === "POST") {
+      const user = currentUser(state)!;
+      const targetType = data.target_type === "post" ? "post" : data.target_type === "user" ? "user" : null;
+      const targetId = cleanText(data.target_id, 120);
+      const reason = cleanText(data.reason, 500);
+      if (!targetType || !targetId) fail(400, "validation_error", "举报目标不正确", "target_id");
+      if ([...reason].length < 2) fail(400, "validation_error", "请填写至少 2 个字的举报理由", "reason");
+      const exists = targetType === "post" ? state.posts.some((item) => item.id === targetId) : state.users.some((item) => item.id === targetId);
+      if (!exists) fail(404, "not_found", "举报目标不存在");
+      if (targetType === "user" && targetId === user.id) fail(400, "validation_error", "不能举报自己的账号", "target_id");
+      state.reports.push({ id: id("report"), reporter_id: user.id, target_type: targetType, target_id: targetId, reason, created_at: iso() });
+      writeState(state);
+      result = { ok: true }; status = 201;
     } else if (url.pathname === "/api/community/conversations" && method === "GET") {
       const user = currentUser(state)!;
       const conversations = state.conversations.filter((c) => c.member_ids.includes(user.id)).map((c) => {
@@ -370,6 +438,7 @@ export async function localFetch(path: string, init: RequestInit = {}): Promise<
       const user = currentUser(state)!;
       const otherId = cleanText(data.user_id, 100);
       if (otherId === user.id || !state.users.some((u) => u.id === otherId)) fail(400, "validation_error", "无法与该账号发起会话");
+      if (isBlocked(state, user.id, otherId)) fail(403, "forbidden", "当前无法与该账号私信");
       let conversation = state.conversations.find((c) => c.member_ids.includes(user.id) && c.member_ids.includes(otherId));
       if (!conversation) {
         conversation = { id: id("conv"), member_ids: [user.id, otherId], created_at: iso(), messages: [] };
@@ -383,16 +452,21 @@ export async function localFetch(path: string, init: RequestInit = {}): Promise<
       const conversation = state.conversations.find((c) => c.id === url.pathname.split("/")[4]);
       if (!conversation || !conversation.member_ids.includes(user.id)) fail(404, "not_found", "会话不存在或无权访问");
       if (method === "POST") {
+        const otherId = conversation.member_ids.find((member) => member !== user.id)!;
+        if (isBlocked(state, user.id, otherId)) fail(403, "forbidden", "当前无法与该账号私信");
         const body = cleanText(data.body, 2000);
         if (!body) fail(400, "validation_error", "消息不能为空", "body");
         conversation.messages.push({ id: id("msg"), sender_id: user.id, body, created_at: iso(), read_at: null });
+        status = 201;
       } else {
         conversation.messages.forEach((m) => { if (m.sender_id !== user.id) m.read_at ||= iso(); });
       }
       writeState(state);
+      const { page, limit, offset } = pageInfo(url, 50, 100);
+      const ordered = [...conversation.messages].sort((a, b) => b.created_at.localeCompare(a.created_at));
       result = {
         conversation: { id: conversation.id, other_user: publicUser(state.users.find((u) => u.id === conversation!.member_ids.find((m) => m !== user.id))) },
-        messages: [...conversation.messages].sort((a, b) => a.created_at.localeCompare(b.created_at)),
+        messages: ordered.slice(offset, offset + limit).reverse(), total: ordered.length, page, limit,
       };
     } else if (url.pathname === "/api/account/activity" && method === "GET") {
       const user = currentUser(state)!;
