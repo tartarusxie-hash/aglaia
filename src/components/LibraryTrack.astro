@@ -18,7 +18,7 @@ const label = (key: LibrarySection) => d.nav[key];
 const capsuleClass = "absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/9)] rounded-full bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.10)] ring-1 ring-black/[0.05] backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]";
 ---
 
-<nav aria-label={lang === "en" ? "Library sections" : "资源库分区"} class="sticky top-14 z-30 -mx-4 mt-6 overflow-x-auto bg-bg/90 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6">
+<nav data-library-track-nav aria-label={lang === "en" ? "Library sections" : "资源库分区"} class="sticky top-14 z-30 -mx-4 mt-6 hidden overflow-x-auto bg-bg/90 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:block sm:px-6">
   <div
     data-lib-track
     class="relative flex min-w-[420px] rounded-full bg-subtle p-1"
@@ -58,8 +58,20 @@ const capsuleClass = "absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/9)] roun
     })}
   </div>
 </nav>
+<nav data-library-category-nav class="sticky top-14 z-30 -mx-4 mt-6 bg-bg/90 px-4 py-2 backdrop-blur-md sm:hidden" aria-label={lang === "en" ? "Library sections" : "资源库分区"}>
+  <label class="sr-only" for={`library-category-${active || "page"}`}>{lang === "en" ? "Choose a library section" : "选择资源库分区"}</label>
+  <select id={`library-category-${active || "page"}`} data-library-category-select class="min-h-11 w-full rounded-md border border-linestrong bg-surface px-3 py-2 text-sm">
+    <option value={lp(lang, "/library")} selected={active === "all"}>{d.library.all}</option>
+    {LIBRARY_SECTIONS.map((section) => <option value={section.zhOnly ? section.href : lp(lang, section.href)} selected={section.key === active}>{label(section.key)}</option>)}
+  </select>
+</nav>
+<noscript><style>[data-library-track-nav] { display: block !important; } [data-library-category-nav] { display: none !important; }</style></noscript>
 
 <script>
+  document.querySelector("[data-library-category-select]")?.addEventListener("change", (event) => {
+    window.location.href = (event.currentTarget as HTMLSelectElement).value;
+  });
+
   // 点选：胶囊先滑到目标，再跳转；减动效或已在当前页时直接处理。
   const track = document.querySelector("[data-lib-track]");
   if (track) {

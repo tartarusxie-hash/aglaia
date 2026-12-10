@@ -81,6 +81,23 @@ assert.equal(await page.locator("a[href='/registry.json']").count(), 1);
 assert.equal(await page.locator("a[href='/llms.txt']").count(), 1);
 writeFileSync(new URL("library-desktop.png", output), await page.screenshot({ fullPage: true }));
 
+for (const path of ["/styles/", "/components/", "/effects/"]) {
+  await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
+  const hero = await page.locator("[data-compact-hero]").boundingBox();
+  assert.ok(hero && hero.height <= 380, `${path} 分类头部过高：${hero?.height}`);
+  assert.equal(await page.locator("[data-library-category-select]").count(), 1);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${path} 不应横向溢出`);
+}
+await page.setViewportSize({ width: 375, height: 812 });
+await page.goto(`${base}/effects/`, { waitUntil: "networkidle" });
+assert.equal(await page.locator("[data-library-category-select]").isVisible(), true, "手机应显示分类选择器");
+assert.equal(await page.locator("[data-library-track-nav]").isVisible(), false, "手机不应同时显示桌面轨道");
+assert.ok(await page.locator("[data-effect-item]:visible").count() <= 9, "手机效果首批最多九项");
+const before = await page.locator("[data-effect-item]:visible").count();
+await page.locator("[data-effects-more]").click();
+assert.ok(await page.locator("[data-effect-item]:visible").count() > before, "加载更多应展开后续效果");
+await page.setViewportSize({ width: 1440, height: 1000 });
+
 for (const path of ["/community/", "/privacy/", "/en/terms/", "/library/"]) {
   await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
   await audit(page, path);

@@ -9,6 +9,7 @@
 import Base from "../layouts/Base.astro";
 import { dict, lp, type Lang } from "../lib/i18n";
 import LibraryTrack from "./LibraryTrack.astro";
+import CompactCategoryHero from "./library/CompactCategoryHero.astro";
 import type { LibrarySection } from "../lib/library";
 
 export interface SidebarGroup {
@@ -20,16 +21,9 @@ export interface SidebarGroup {
   extraLabel?: string;
 }
 
-/** 分区图片头图（与风格索引页同一做法）。标题块限宽必须按该图的实测内容边缘定：
- *  标题侧留出安全距离，不得压到她的脸、身体与道具。maxWidthClass 写完整 Tailwind 类
- *  （如 "sm:max-w-[38%]"），必须字面出现在调用方文件里，Tailwind 才能扫到并生成。 */
+/** 分区原始素材：紧凑头部中独立展示，不再作为文字背景。 */
 export interface SectionHero {
-  /** 分区头图（1920×1080，public/brand/sections/ 下）。 */
   src: string;
-  /** 标题压在哪一侧——她在哪侧，标题就放对侧。 */
-  side: "left" | "right";
-  /** 标题块的桌面端限宽，完整 Tailwind 类。 */
-  maxWidthClass: string;
 }
 
 interface Props {
@@ -57,23 +51,7 @@ const en = lang === "en";
 <Base lang={lang} title={title} current={section}>
   <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-16">
     {hero ? (
-      <header class="relative overflow-hidden rounded-xl border border-line sm:aspect-video">
-        <img
-          src={hero.src}
-          alt=""
-          aria-hidden="true"
-          width="1920"
-          height="1080"
-          loading="eager"
-          decoding="async"
-          class="relative block aspect-video w-full object-contain sm:absolute sm:inset-0 sm:h-full sm:w-full sm:object-cover"
-        />
-        <div class={`absolute inset-0 hidden ${hero.side === "left" ? "bg-gradient-to-r" : "bg-gradient-to-l"} from-white/75 via-white/25 to-transparent sm:block`} aria-hidden="true"></div>
-        <div class={`relative p-5 sm:absolute sm:top-1/2 sm:-translate-y-1/2 ${hero.side === "left" ? "sm:left-0" : "sm:right-0"} ${hero.maxWidthClass} sm:p-6 lg:p-8`}>
-          <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
-          {intro && <p class="mt-4 max-w-2xl text-lg leading-loose text-ink2">{intro}</p>}
-        </div>
-      </header>
+      <CompactCategoryHero title={title} intro={intro} imageSrc={hero.src} total={total} lang={lang} />
     ) : (
       <header class="library-hero" data-bg-slot="aglaia-in-library">
         <h1 class="text-3xl font-bold tracking-tight">{title}</h1>
@@ -231,6 +209,7 @@ const en = lang === "en";
       if (cat) url.searchParams.set("cat", cat); else url.searchParams.delete("cat");
       if (paged && page > 1) url.searchParams.set("page", String(page)); else url.searchParams.delete("page");
       history.replaceState(null, "", url);
+      document.dispatchEvent(new CustomEvent("library:filtered", { detail: { visible } }));
     }
 
     filterBtns.forEach((b) => b.addEventListener("click", () => {

@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  intro?: string;
+  imageSrc: string;
+  imageAlt?: string;
+  total: number;
+  lang?: "zh" | "en";
+}
+const { title, intro, imageSrc, imageAlt = "", total, lang = "zh" } = Astro.props;
+---
+<header data-compact-hero class="grid items-center gap-5 rounded-xl border border-line p-5 sm:grid-cols-[minmax(0,3fr)_minmax(220px,2fr)] sm:p-7">
+  <div>
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
+    <p class="mt-2 text-sm text-muted">{total} {lang === "en" ? "entries" : "项内容"}</p>
+    {intro && <p class="mt-4 max-w-2xl leading-relaxed text-ink2">{intro}</p>}
+  </div>
+  <img src={imageSrc} alt={imageAlt} width="640" height="360" loading="eager" decoding="async" class="max-h-64 w-full object-contain" />
+</header>

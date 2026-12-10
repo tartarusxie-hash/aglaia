@@ -9,6 +9,7 @@
 // 手机 2 列、平板 3 列、桌面 lg 4 列、xl 5 列（与组件页一致）。
 import Base from "../layouts/Base.astro";
 import LibraryTrack from "../components/LibraryTrack.astro";
+import CompactCategoryHero from "../components/library/CompactCategoryHero.astro";
 import { dict, lp, type Lang } from "../lib/i18n";
 import { STYLES, STYLE_CATEGORIES } from "../lib/styles-data";
 
@@ -24,35 +25,15 @@ const countOf = (key: string) => (key === "all" ? STYLES.length : counts.get(key
 
 <Base lang={lang} title={en ? "Art Styles" : "艺术风格"} description={en ? "Explore 39 art movements from Impressionism to Frutiger Aero, with Aglaia's visual interpretations, AI prompts and machine-readable style cards." : "39 个艺术流派，从印象派到 Frutiger Aero。每篇都有阿格莱亚的变身形象、给 AI 的第一个 prompt，和一张机器可用的风格卡。"} current="styles">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-16">
-    {/*
-      分区头图（用户 2026-11-15 晚）：背景图换成阿格莱亚在右侧的那张（与首页第三页、
-      资源库艺术风格框同一张，1920×1080，她在右、左侧大面积留空），大标题放左侧。
-      框的宽高比 = 图的 16:9，整图完整可见不裁头；标题块限宽 46%（画笔尖在框宽约 56% 处）。
-      用户 2026-11-16：标题块垂直居中（原先贴顶，留白太多像未完成），简介加大到
-      text-lg + leading-loose，并说清为什么设这个分区、收录了什么与多少。
-      手机端图是通栏带、标题在图下白底上（窄屏叠放会盖住她）。
-    */}
-    <header class="relative overflow-hidden rounded-xl border border-line sm:aspect-video">
-      <img
-        src="/brand/styles/art-styles-bg-right.webp"
-        alt=""
-        aria-hidden="true"
-        width="1920"
-        height="1080"
-        loading="eager"
-        decoding="async"
-        class="relative block aspect-video w-full object-contain sm:absolute sm:inset-0 sm:h-full sm:w-full sm:object-cover"
-      />
-      <div class="absolute inset-0 hidden bg-gradient-to-r from-white/75 via-white/25 to-transparent sm:block" aria-hidden="true"></div>
-      <div class="relative p-5 sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2 sm:max-w-[46%] sm:p-6 lg:p-8">
-        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{en ? "Art Styles" : "艺术风格"}</h1>
-        <p class="mt-4 max-w-2xl text-lg leading-loose text-ink2">
-          {en
-            ? "The first layer of Aglaia's aesthetics encyclopedia. Define a coherent visual language before choosing components and effects. Explore 39 movements across five periods, each with Aglaia's visual interpretation, an AI-ready opening prompt and a machine-readable style card."
-            : "美学百科全书的第一层。许多 vibecoder 做视觉设计时忽略整体风格定义，这是『AI 感』的罪魁祸首之一——风格得先立起来，再谈组件与效果。这里收录 39 个流派，分属五个时期：19 世纪末到 20 世纪初 6 个、20 世纪上半叶 10 个、20 世纪中后期 11 个、数字时代 8 个、非西方美学 4 个。每篇都有阿格莱亚的变身形象、跟 AI 说这个风格的第一句话，和一张机器可用的风格卡。点任意一张卡片进去看整篇。"}
-        </p>
-      </div>
-    </header>
+    <CompactCategoryHero
+      title={en ? "Art Styles" : "艺术风格"}
+      imageSrc="/brand/styles/art-styles-bg-right.webp"
+      total={STYLES.length}
+      lang={lang}
+      intro={en
+        ? "The first layer of Aglaia's aesthetics encyclopedia. Define a coherent visual language before choosing components and effects. Explore 39 movements across five periods, each with Aglaia's visual interpretation, an AI-ready opening prompt and a machine-readable style card."
+        : "美学百科全书的第一层。许多 vibecoder 做视觉设计时忽略整体风格定义，这是『AI 感』的罪魁祸首之一——风格得先立起来，再谈组件与效果。这里收录 39 个流派，分属五个时期：19 世纪末到 20 世纪初 6 个、20 世纪上半叶 10 个、20 世纪中后期 11 个、数字时代 8 个、非西方美学 4 个。每篇都有阿格莱亚的变身形象、跟 AI 说这个风格的第一句话，和一张机器可用的风格卡。点任意一张卡片进去看整篇。"}
+    />
 
     <LibraryTrack lang={lang} active="styles" />
 
