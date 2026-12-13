@@ -6,7 +6,8 @@
 // himoose/aeo-skills、dev-gtm-claude-skills（SEO/GEO）、noxpublishing/mobile-design-mcp
 // （非商业许可）、anima / mobbin-skill（未核实）。
 // stars 为 2026-11-15 核实值，3dviz-pro-max 为 2026-11-16 核实值（MIT 许可已对原仓库复核），
-// vane-gpt-image-skills 与 awesome-design-md 为 2026-12-09 核实值；
+// vane-gpt-image-skills 与 awesome-design-md 为 2026-12-09 核实值，
+// beUI 为 2026-12-14 核实值（MIT 许可已对原仓库复核）；
 // 按 stars 降序排列，Landingfolio 无 GitHub 星数，排最后。
 
 export const SKILLS = [
@@ -166,6 +167,18 @@ export const SKILLS = [
     category: "design",
     summaryZh: "65 个源自畅销书的 skills；UX 包含重构 UI、iOS 设计规范、UX 启发式、微交互等。",
     summaryEn: "65 skills drawn from bestselling books; the UX pack covers refactoring-ui, iOS HIG, ux-heuristics, microinteractions and more.",
+  },
+  {
+    id: "beui",
+    name: "beUI",
+    repo: "https://github.com/starc007/ui-components",
+    author: "starc007",
+    license: "MIT",
+    stars: 2151,
+    category: "motion",
+    flag: "pro",
+    summaryZh: "免费动画组件库（React / Next.js / React Native）：Framer Motion + Tailwind，shadcn 一行装，自带 MCP 服务器与 agent skill（npx skills add starc007/ui-components --skill beui）。",
+    summaryEn: "Free animated component library for React, Next.js and React Native: Framer Motion + Tailwind, one-command shadcn install, with its own MCP server and agent skill (npx skills add starc007/ui-components --skill beui).",
   },
   {
     id: "vane-gpt-image-skills",
