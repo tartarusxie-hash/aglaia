@@ -1,6 +1,5 @@
 [
   "about",
-  "account/settings",
   "admin",
   "community",
   "components",
@@ -106,7 +105,6 @@
   "effects/tilt-card",
   "effects/tooltip",
   "en/about",
-  "en/account/settings",
   "en/admin",
   "en/community",
   "en/components",

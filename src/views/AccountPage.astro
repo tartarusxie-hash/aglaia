@@ -44,6 +44,21 @@ const en = lang === "en";
         <div><span>{en ? "MCP USAGE" : "MCP 用量"}</span><strong>{en ? "No personal meter" : "不计个人用量"}</strong><p>{en ? "Public recipe calls use anonymous security rate limits. Workspace generation remains recorded separately in your account." : "公开配方调用使用匿名安全限流；工作台生成仍在账号内单独记录。"}</p></div>
       </div>
       <a class="connect-link" href={lp(lang, "/connect")}><span>{en ? "Read the MCP connection guide" : "查看 MCP 接入说明"}</span><span aria-hidden="true">→</span></a>
+      <div class="access-grid">
+        <div><span>{en ? "YOUR DATA" : "你的数据"}</span><strong>{en ? "Export or delete" : "导出或删除"}</strong><p>{en ? "Download a JSON copy of your profile, drafts, generation records and asset list. Export never includes your password or active sessions." : "下载个人资料、草稿、生成记录与素材清单的 JSON 副本。导出内容不会包含密码或有效会话。"}</p><div class="table-actions"><button id="account-export" class="table-button secondary" type="button">{en ? "Export my data" : "导出我的数据"}</button></div><p id="export-status" class="data-status" role="status" hidden></p></div>
+        <div><span>{en ? "SUPPORT" : "客服支持"}</span><strong>{en ? "Talk to us" : "联系我们"}</strong><p>{en ? "Questions about your account, generations or billing — write to official@aglaia.design and include your account email." : "账号、生成或账单问题，写信到 official@aglaia.design，并附上你的账号邮箱。"}</p><div class="table-actions"><a class="table-button secondary" href="mailto:official@aglaia.design">{en ? "Email support" : "写信给客服"}</a></div></div>
+      </div>
+      <div class="table-row">
+        <div class="table-cell"><span class="table-label">{en ? "DANGER ZONE" : "危险区"}</span><h3>{en ? "Delete account" : "注销账号"}</h3><p>{en ? "Permanently deletes your account, drafts, generated versions, uploaded assets and community content. This cannot be undone." : "永久删除账号、草稿、生成版本、上传素材与社区内容，无法恢复。"}</p></div>
+        <div class="table-cell">
+          <form id="form-delete" class="auth-form" novalidate>
+            <label>{en ? "Current password" : "当前密码"}<input id="delete-password" type="password" autocomplete="current-password" maxlength="128" required /></label>
+            <label class="delete-confirm"><input id="delete-confirm" type="checkbox" /> <span>{en ? "I understand this account and its content will be permanently deleted." : "我了解该账号及其内容将被永久删除。"}</span></label>
+            <div class="table-actions"><button id="delete-submit" class="table-button danger" type="submit">{en ? "Permanently delete account" : "永久注销账号"}</button></div>
+            <p id="delete-status" class="data-status" role="status" hidden></p>
+          </form>
+        </div>
+      </div>
     </section>
     <StudioAdmin lang={lang} />
   </div>
@@ -68,6 +83,11 @@ const en = lang === "en";
     .access-grid p { margin: 12px 0 0; color: #586174; font-size: 13px; }
     .connect-link { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 32px; color: #17233d; font-size: 14px; font-weight: 500; text-decoration: none; }
     .connect-link:hover { background: #17233d; color: #fff; }
+    .data-status { margin: 12px 0 0; color: #586174; font-size: 13px; }
+    .table-button.danger { border-color: #a44a3f; background: transparent; color: #823c34; }
+    .table-button.danger:hover, .table-button.danger:focus-visible { background: #a44a3f; color: #fff; }
+    .auth-form label.delete-confirm { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; cursor: pointer; font-size: 13px; line-height: 1.6; }
+    .auth-form label.delete-confirm input { width: auto; min-height: 0; margin-top: 3px; }
     @media (max-width: 760px) {
       .access-grid { grid-template-columns: 1fr; }
       .access-grid > div { padding: 24px 22px; }
@@ -76,7 +96,7 @@ const en = lang === "en";
     }
   </style>
   <script>
-    import { ApiError, getMe, login, register, logout, type User } from "../lib/account-client";
+    import { ApiError, getMe, login, register, logout, exportAccount, deleteAccount, type User } from "../lib/account-client";
     const en = document.documentElement.lang === "en";
     const $ = (id: string) => document.getElementById(id)!;
     const loading = $("account-loading"); const auth = $("account-auth"); const profile = $("account-profile"); const alert = $("auth-alert");
@@ -118,6 +138,34 @@ const en = lang === "en";
       try { showProfile(await register({ nickname, email, password, password_confirm: confirm })); } catch (error) { showAlert(errorText(error)); } finally { button.disabled = false; }
     });
     $("profile-logout").addEventListener("click", async () => { try { await logout(); } catch {} location.reload(); });
+    $("account-export").addEventListener("click", async () => {
+      const button = $("account-export") as HTMLButtonElement; const status = $("export-status");
+      button.disabled = true; status.hidden = true;
+      try {
+        const data = await exportAccount();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a"); link.href = url; link.download = "aglaia-account-export.json"; link.click();
+        URL.revokeObjectURL(url);
+        status.textContent = en ? "Export downloaded." : "导出文件已下载。"; status.hidden = false;
+      } catch { status.textContent = en ? "Export failed. Please try again later." : "导出失败，请稍后再试。"; status.hidden = false; }
+      finally { button.disabled = false; }
+    });
+    ($("form-delete") as HTMLFormElement).addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = $("delete-status"); const button = $("delete-submit") as HTMLButtonElement;
+      const password = ($("delete-password") as HTMLInputElement).value;
+      const confirmed = ($("delete-confirm") as HTMLInputElement).checked;
+      if (!password || !confirmed) { status.textContent = en ? "Enter your current password and tick the confirmation." : "请输入当前密码并勾选确认。"; status.hidden = false; return; }
+      button.disabled = true; status.hidden = true;
+      try { await deleteAccount(password); location.href = en ? "/en/" : "/"; }
+      catch (error) {
+        status.textContent = error instanceof ApiError && error.status === 401
+          ? (en ? "Incorrect current password." : "当前密码不正确。")
+          : (en ? "Deletion failed. Please try again later." : "注销失败，请稍后再试。");
+        status.hidden = false; button.disabled = false;
+      }
+    });
     getMe().then(showProfile).catch(() => showAuth());
   </script>
 </Base>

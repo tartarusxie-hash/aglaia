@@ -13,7 +13,7 @@ const en = lang === "en";
     <div class="stat-cell"><span>{en ? "Registered users" : "注册用户"}</span><strong data-stat="users">—</strong></div>
     <div class="stat-cell"><span>{en ? "Generation runs" : "生成次数"}</span><strong data-stat="generations">—</strong></div>
     <div class="stat-cell"><span>{en ? "Succeeded / failed" : "成功 / 失败"}</span><strong><i data-stat="succeeded">—</i> / <i data-stat="failed">—</i></strong></div>
-    <div class="stat-cell"><span>{en ? "Total tokens" : "累计 Tokens"}</span><strong data-stat="tokens">—</strong></div>
+    <div class="stat-cell"><span>{en ? "Total tokens (brief + site)" : "累计 Tokens（简报+整站）"}</span><strong data-stat="tokens">—</strong><small data-stat="tokens-split"></small></div>
     <div class="stat-cell"><span>{en ? "Stored source files" : "素材文件"}</span><strong data-stat="assets">—</strong></div>
     <div class="stat-cell"><span>{en ? "Private storage" : "私有存储"}</span><strong data-stat="asset-storage">—</strong></div>
     <div class="stat-cell"><span>{en ? "Parsed files" : "已提取文档"}</span><strong data-stat="parsed_assets">—</strong></div>
@@ -69,6 +69,7 @@ const en = lang === "en";
   .admin-panel { margin-top: 64px; }
   .stat-cell strong { font-size: clamp(20px, 2.5vw, 30px); }
   .stat-cell i { font-style: normal; }
+  .stat-cell small { display: block; margin-top: 6px; color: #656e7f; font-size: 11px; }
   .admin-actions { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 32px; }
   .admin-actions > p { margin: 0; }
   .admin-actions .table-actions { margin-top: 0; }
@@ -148,7 +149,10 @@ const en = lang === "en";
   async function loadOverview() {
     const result = await apiRequest<{ stats: Record<string, number>; queue: QueueOverview; recent: { id: string; email: string; nickname: string; status: string; input: { brand?: string }; model: string; usage: { prompt_tokens: number; completion_tokens: number }; created_at: string }[] }>("/api/studio/admin/overview");
     for (const name of ["users", "generations", "succeeded", "failed", "assets", "parsed_assets", "asset_issues"]) document.querySelector(`[data-stat='${name}']`)!.textContent = String(result.stats[name] || 0);
-    document.querySelector("[data-stat='tokens']")!.textContent = String((result.stats.prompt_tokens || 0) + (result.stats.completion_tokens || 0));
+    document.querySelector("[data-stat='tokens']")!.textContent = String(result.stats.total_tokens || ((result.stats.prompt_tokens || 0) + (result.stats.completion_tokens || 0)));
+    document.querySelector("[data-stat='tokens-split']")!.textContent = en
+      ? `brief ${result.stats.brief_tokens || 0} · site ${result.stats.website_tokens || 0} · ${result.stats.model_calls || 0} calls`
+      : `简报 ${result.stats.brief_tokens || 0} · 整站 ${result.stats.website_tokens || 0} · ${result.stats.model_calls || 0} 次调用`;
     const bytes = result.stats.asset_bytes || 0;
     document.querySelector("[data-stat='asset-storage']")!.textContent = bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
     queueConcurrency.value = String(result.queue.concurrency);

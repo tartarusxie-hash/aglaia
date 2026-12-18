@@ -38,6 +38,7 @@ export class MockD1 {
     this.studioDrafts = new Map();
     this.draftAssets = new Map(); // `${draft_id}:${asset_id}` -> row
     this.generationDownloads = new Map();
+    this.modelUsage = new Map();
     this.schemaMigrations = new Map();
     this.generationRunColumns = new Set(["id", "user_id", "status", "input_json", "html", "model", "prompt_tokens", "completion_tokens", "error_message", "created_at", "completed_at"]);
     this.execCalls = [];
@@ -322,10 +323,30 @@ export class MockD1 {
       const row = [...this.conversationMembers.values()].find((m) => m.conversation_id === p[0] && m.user_id !== p[1]);
       return row ? { user_id: row.user_id } : null;
     }
+    if (q.includes("from model_usage")) {
+      const rows = [...this.modelUsage.values()];
+      const sum = (kind) => rows.filter((r) => !kind || r.kind === kind).reduce((acc, r) => acc + (r.prompt_tokens || 0) + (r.completion_tokens || 0), 0);
+      return { brief_tokens: sum("brief"), website_tokens: sum("website"), total_tokens: sum(null), model_calls: rows.length };
+    }
     throw new Error(`MockD1: unsupported SELECT: ${q}`);
   }
 
   _all(q, p) {
+    if (q.startsWith("select id, title, input_json, direction_json, parent_generation_id, submitted_generation_id, created_at, updated_at from studio_drafts where user_id = ?")) {
+      return [...this.studioDrafts.values()].filter((row) => row.user_id === p[0]).map((row) => ({ ...row }));
+    }
+    if (q.startsWith("select id, status, model, prompt_tokens, completion_tokens, error_message, created_at, completed_at from generation_runs where user_id = ?")) {
+      return [...this.generationRuns.values()].filter((row) => row.user_id === p[0]).map((row) => ({ ...row }));
+    }
+    if (q.startsWith("select id, kind, filename, extension, mime, size_bytes, status, parse_status, text_chars, page_count, note, purpose, created_at from studio_assets where user_id = ?")) {
+      return [...this.studioAssets.values()].filter((row) => row.user_id === p[0]).map((row) => ({ ...row }));
+    }
+    if (q.startsWith("select id, generation_id, created_at from generation_downloads where user_id = ?")) {
+      return [...this.generationDownloads.values()].filter((row) => row.user_id === p[0]).map((row) => ({ ...row }));
+    }
+    if (q.startsWith("select r2_key, preview_key, text_key from studio_assets where user_id = ?")) {
+      return [...this.studioAssets.values()].filter((row) => row.user_id === p[0]).map((row) => ({ r2_key: row.r2_key, preview_key: row.preview_key, text_key: row.text_key }));
+    }
     if (q.startsWith("pragma table_info(generation_runs)")) {
       return [...this.generationRunColumns].map((name) => ({ name }));
     }
@@ -491,6 +512,41 @@ export class MockD1 {
     if (q.startsWith("update generation_runs set status = 'queued' where status = 'pending'")) {
       for (const row of this.generationRuns.values()) if (row.status === "pending") row.status = "queued";
       return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("insert into model_usage")) {
+      const [id, userId, generationId, kind, provider, model, promptTokens, completionTokens, cachedTokens, attempt, status, createdAt] = p;
+      this.modelUsage.set(id, { id, user_id: userId, generation_id: generationId, kind, provider, model, prompt_tokens: promptTokens, completion_tokens: completionTokens, cached_tokens: cachedTokens, attempt, status, created_at: createdAt });
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("delete from generation_downloads where user_id = ?")) {
+      let changes = 0;
+      for (const [key, row] of this.generationDownloads) if (row.user_id === p[0]) { this.generationDownloads.delete(key); changes++; }
+      return { success: true, meta: { changes } };
+    }
+    if (q.startsWith("delete from generation_assets where generation_id in")) {
+      let changes = 0;
+      for (const [key, row] of this.generationAssets) if (this.generationRuns.get(row.generation_id)?.user_id === p[0] || this.studioAssets.get(row.asset_id)?.user_id === p[1]) { this.generationAssets.delete(key); changes++; }
+      return { success: true, meta: { changes } };
+    }
+    if (q.startsWith("delete from draft_assets where draft_id in")) {
+      let changes = 0;
+      for (const [key, row] of this.draftAssets) if (this.studioDrafts.get(row.draft_id)?.user_id === p[0] || this.studioAssets.get(row.asset_id)?.user_id === p[1]) { this.draftAssets.delete(key); changes++; }
+      return { success: true, meta: { changes } };
+    }
+    if (q.startsWith("delete from studio_assets where user_id = ?")) {
+      let changes = 0;
+      for (const [key, row] of this.studioAssets) if (row.user_id === p[0]) { this.studioAssets.delete(key); changes++; }
+      return { success: true, meta: { changes } };
+    }
+    if (q.startsWith("delete from studio_drafts where user_id = ?")) {
+      let changes = 0;
+      for (const [key, row] of this.studioDrafts) if (row.user_id === p[0]) { this.studioDrafts.delete(key); changes++; }
+      return { success: true, meta: { changes } };
+    }
+    if (q.startsWith("delete from generation_runs where user_id = ?")) {
+      let changes = 0;
+      for (const [key, row] of this.generationRuns) if (row.user_id === p[0]) { this.generationRuns.delete(key); changes++; }
+      return { success: true, meta: { changes } };
     }
     if (q.startsWith("insert into schema_migrations")) {
       this.schemaMigrations.set(p[0], { version: p[0], applied_at: p[1] });

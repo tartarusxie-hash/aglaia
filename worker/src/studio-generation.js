@@ -2,6 +2,7 @@
 import { generationFailureReason, isRetryableModelError, requestModel, resolvedSettings } from "./llm.js";
 import { assetsForGeneration, buildAssetPrompt, materializeGenerationHtml } from "./studio-assets.js";
 import { claimGeneration } from "./studio-queue.js";
+import { recordModelUsage } from "./model-usage.js";
 
 const MAX_HTML_BYTES = 240_000;
 const MAX_ATTEMPTS = 3;
@@ -84,12 +85,14 @@ export async function executeGeneration(env, generationId) {
       { role: "system", content: "你输出完整、独立、可运行的网站 HTML。遵守用户需求，不输出解释。" },
       { role: "user", content: prompt },
     ]);
+    await recordModelUsage(env, { userId: row.user_id, generationId, kind: "website", provider: safe.provider, model: safe.model, promptTokens: result.promptTokens, completionTokens: result.completionTokens, cachedTokens: result.cachedTokens, attempt: Number(row.attempts || 1), status: "succeeded" });
     await stage(env, generationId, "validating");
     const html = extractHtml(result.content);
     if (!html) {
       const error = new Error("provider_invalid_html");
       error.promptTokens = result.promptTokens;
       error.completionTokens = result.completionTokens;
+      error.usageRecorded = true;
       throw error;
     }
     const renderedHtml = await materializeGenerationHtml(env, generationId, html);
@@ -99,6 +102,9 @@ export async function executeGeneration(env, generationId) {
       .bind(html, result.promptTokens, result.completionTokens, now, now, generationId).run();
     return { ok: true, generation: { ...row, status: "succeeded", stage: "completed", html: renderedHtml } };
   } catch (error) {
+    if (!error?.usageRecorded && (Number(error?.promptTokens) > 0 || Number(error?.completionTokens) > 0)) {
+      await recordModelUsage(env, { userId: row.user_id, generationId, kind: "website", provider: "", model: row.model || "", promptTokens: error.promptTokens, completionTokens: error.completionTokens, cachedTokens: error.cachedTokens, attempt: Number(row.attempts || 1), status: "failed" });
+    }
     const retryable = isRetryableModelError(error) && Number(row.attempts || 1) < MAX_ATTEMPTS;
     if (retryable) {
       await env.DB.prepare("UPDATE generation_runs SET stage = 'queued', started_at = NULL, error_message = ?, updated_at = ? WHERE id = ? AND status = 'pending'")

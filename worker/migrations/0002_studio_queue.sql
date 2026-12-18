@@ -38,3 +38,22 @@ CREATE INDEX IF NOT EXISTS idx_generation_downloads_user ON generation_downloads
 CREATE INDEX IF NOT EXISTS idx_generation_runs_queue ON generation_runs (status, stage, created_at);
 CREATE INDEX IF NOT EXISTS idx_generation_runs_root ON generation_runs (root_id, version);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_generation_runs_idempotency ON generation_runs (user_id, idempotency_key_hash) WHERE idempotency_key_hash IS NOT NULL;
+
+-- 模型调用成本账：简报/整站分开，每次尝试一行（含失败与重试）
+CREATE TABLE IF NOT EXISTS model_usage (
+  id TEXT PRIMARY KEY,
+  user_id TEXT,
+  generation_id TEXT,
+  kind TEXT NOT NULL CHECK (kind IN ('brief', 'website')),
+  provider TEXT NOT NULL DEFAULT '',
+  model TEXT NOT NULL DEFAULT '',
+  prompt_tokens INTEGER NOT NULL DEFAULT 0,
+  completion_tokens INTEGER NOT NULL DEFAULT 0,
+  cached_tokens INTEGER NOT NULL DEFAULT 0,
+  attempt INTEGER NOT NULL DEFAULT 1,
+  status TEXT NOT NULL DEFAULT 'succeeded',
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_model_usage_kind ON model_usage (kind, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_model_usage_generation ON model_usage (generation_id);
+CREATE INDEX IF NOT EXISTS idx_model_usage_user ON model_usage (user_id, created_at DESC);

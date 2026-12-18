@@ -108,7 +108,7 @@ test("迁移 SQL 文件与 worker 内联的 SQL 一致", () => {
   assert.equal(MIGRATION_SQL, fileSql);
 });
 
-test("迁移拆分：基础 39 条 DDL 保持完整，队列新增 10 条可重复 DDL", async () => {
+test("迁移拆分：基础 39 条 DDL 保持完整，队列新增 14 条可重复 DDL", async () => {
   const stmts = splitMigrationStatements(MIGRATION_SQL);
   assert.equal(stmts.length, 39);
   assert.ok(stmts.every((s) => !s.includes("--")), "拆出的语句里不得残留注释");
@@ -120,7 +120,7 @@ test("迁移拆分：基础 39 条 DDL 保持完整，队列新增 10 条可重�
   const env = freshEnv();
   const res = await register(env);
   assert.equal(res.status, 201);
-  assert.equal(env.DB.ddlCalls.length, 49);
+  assert.equal(env.DB.ddlCalls.length, 53);
   assert.equal(env.DB.ddlCalls.slice(0, 39).length, 39);
   assert.equal(env.DB.execCalls.length, 0);
 });

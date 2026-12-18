@@ -1,5 +1,6 @@
 import { PALETTES, STYLE_CATALOG, catalogPrompt, styleAllowed, validPalette } from "./design-catalog.js";
 import { clean, requestModel, resolvedSettings } from "./llm.js";
+import { recordModelUsage } from "./model-usage.js";
 
 function parseJson(content) {
   const text = String(content || "").trim();
@@ -11,7 +12,7 @@ function bounded(value, max, fallback = "") {
   return typeof value === "string" && value.trim() ? value.trim().slice(0, max) : fallback;
 }
 
-export async function createDesignBrief(env, input) {
+export async function createDesignBrief(env, input, context = {}) {
   const brand = clean(input.brand, 80);
   const description = clean(input.description || input.need, 4000);
   if (!brand || !description) {
@@ -27,10 +28,17 @@ ${catalogPrompt()}
 只输出 JSON 对象，不要 Markdown。结构：
 {"brief":{"industry":"具体行业","audience":"具体受众","language":"网站语言","need":"整理后的网站目标与必要页面"},"recommended_direction_id":"direction-1","directions":[{"id":"direction-1","name":"人话名称","description":"版式与体验说明","reason":"为何适合此品牌","style":"目录内风格ID","palette_id":"目录内调色板ID"}]}
 必须恰好三个方向，id 只能为 direction-1、direction-2、direction-3；不能编造参考网站、截图、客户或数据。描述不足时做保守推断，不虚构品牌事实。`;
-  const result = await requestModel(env, safe, apiKey, [
-    { role: "system", content: "你是设计简报编辑，只选择给定目录内的风格和调色板，只输出严格 JSON。" },
-    { role: "user", content: prompt },
-  ], 2500, { responseFormat: { type: "json_object" }, temperature: 0.3, timeoutMs: 90_000 });
+  let result;
+  try {
+    result = await requestModel(env, safe, apiKey, [
+      { role: "system", content: "你是设计简报编辑，只选择给定目录内的风格和调色板，只输出严格 JSON。" },
+      { role: "user", content: prompt },
+    ], 2500, { responseFormat: { type: "json_object" }, temperature: 0.3, timeoutMs: 90_000 });
+  } catch (error) {
+    await recordModelUsage(env, { userId: context.userId, kind: "brief", provider: safe.provider, model: safe.model, promptTokens: error?.promptTokens, completionTokens: error?.completionTokens, cachedTokens: error?.cachedTokens, status: "failed" });
+    throw error;
+  }
+  await recordModelUsage(env, { userId: context.userId, kind: "brief", provider: safe.provider, model: safe.model, promptTokens: result.promptTokens, completionTokens: result.completionTokens, cachedTokens: result.cachedTokens, status: "succeeded" });
   const data = parseJson(result.content);
   const brief = data?.brief;
   if (!brief || !Array.isArray(data.directions) || data.directions.length !== 3) throw new Error("brief_invalid");

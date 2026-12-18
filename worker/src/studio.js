@@ -132,7 +132,7 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
     const body = await readJsonBody(request);
     if (!body || !clean(body.brand, 80) || !clean(body.description || body.need, 4000)) return err("validation_error", "请填写品牌名和网站描述", 400, "description");
     try {
-      return json(await createDesignBrief(env, body));
+      return json(await createDesignBrief(env, body, { userId: session.userId }));
     } catch (error) {
       if (error?.message === "generation_unavailable") return err("generation_unavailable", "设计推荐服务尚未启用", 503);
       if (error?.message === "brief_invalid") return err("brief_invalid", "设计推荐未通过目录校验，请重试", 502);
@@ -336,6 +336,7 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
   async function overview(env) {
     const users = await env.DB.prepare("SELECT COUNT(*) AS total FROM users").first();
     const stats = await env.DB.prepare("SELECT COUNT(*) AS total, SUM(CASE WHEN status = 'succeeded' THEN 1 ELSE 0 END) AS succeeded, SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed, COALESCE(SUM(prompt_tokens), 0) AS prompt_tokens, COALESCE(SUM(completion_tokens), 0) AS completion_tokens FROM generation_runs").first();
+    const usageStats = await env.DB.prepare("SELECT COALESCE(SUM(CASE WHEN kind = 'brief' THEN prompt_tokens + completion_tokens END), 0) AS brief_tokens, COALESCE(SUM(CASE WHEN kind = 'website' THEN prompt_tokens + completion_tokens END), 0) AS website_tokens, COALESCE(SUM(prompt_tokens + completion_tokens), 0) AS total_tokens, COUNT(*) AS model_calls FROM model_usage").first();
     const assetStats = await env.DB.prepare("SELECT COUNT(*) AS total, COALESCE(SUM(size_bytes), 0) AS bytes, SUM(CASE WHEN parse_status IN ('parsed', 'partial') THEN 1 ELSE 0 END) AS parsed, SUM(CASE WHEN parse_status IN ('failed', 'unsupported') THEN 1 ELSE 0 END) AS issues FROM studio_assets").first();
     const { results } = await env.DB.prepare("SELECT g.*, u.email, u.nickname FROM generation_runs g JOIN users u ON u.id = g.user_id ORDER BY g.created_at DESC LIMIT 12").all();
     const queueStats = await env.DB.prepare(`SELECT COUNT(*) AS total,
@@ -363,7 +364,7 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
       truncation_errors: Number(queueStats?.truncation_errors) || 0,
     };
     return json({
-      stats: { users: Number(users?.total) || 0, generations: Number(stats?.total) || 0, succeeded: Number(stats?.succeeded) || 0, failed: Number(stats?.failed) || 0, prompt_tokens: Number(stats?.prompt_tokens) || 0, completion_tokens: Number(stats?.completion_tokens) || 0, assets: Number(assetStats?.total) || 0, asset_bytes: Number(assetStats?.bytes) || 0, parsed_assets: Number(assetStats?.parsed) || 0, asset_issues: Number(assetStats?.issues) || 0 },
+      stats: { users: Number(users?.total) || 0, generations: Number(stats?.total) || 0, succeeded: Number(stats?.succeeded) || 0, failed: Number(stats?.failed) || 0, prompt_tokens: Number(stats?.prompt_tokens) || 0, completion_tokens: Number(stats?.completion_tokens) || 0, brief_tokens: Number(usageStats?.brief_tokens) || 0, website_tokens: Number(usageStats?.website_tokens) || 0, total_tokens: Number(usageStats?.total_tokens) || 0, model_calls: Number(usageStats?.model_calls) || 0, assets: Number(assetStats?.total) || 0, asset_bytes: Number(assetStats?.bytes) || 0, parsed_assets: Number(assetStats?.parsed) || 0, asset_issues: Number(assetStats?.issues) || 0 },
       recent: (results || []).map((row) => ({ ...publicGeneration(row, false), email: row.email, nickname: row.nickname })),
       queue,
     });

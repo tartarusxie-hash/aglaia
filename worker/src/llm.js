@@ -90,13 +90,15 @@ export async function requestModel(env, settings, apiKey, messages, maxTokens = 
     const content = choice?.message?.content;
     const promptTokens = Math.max(0, Number(data?.usage?.prompt_tokens) || 0);
     const completionTokens = Math.max(0, Number(data?.usage?.completion_tokens) || 0);
+    const cachedTokens = Math.max(0, Number(data?.usage?.prompt_cache_hit_tokens ?? data?.usage?.prompt_tokens_details?.cached_tokens) || 0);
     if (choice?.finish_reason === "length" || typeof content !== "string" || !content.trim()) {
       const error = new Error(choice?.finish_reason === "length" ? "provider_output_limit" : "provider_empty_response");
       error.promptTokens = promptTokens;
       error.completionTokens = completionTokens;
+      error.cachedTokens = cachedTokens;
       throw error;
     }
-    return { content, promptTokens, completionTokens };
+    return { content, promptTokens, completionTokens, cachedTokens };
   } finally {
     clearTimeout(timeout);
   }
