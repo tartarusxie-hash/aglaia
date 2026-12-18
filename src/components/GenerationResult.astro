@@ -1,0 +1,142 @@
+---
+import type { Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+---
+<section id="preview-section" class="generation-result" hidden aria-labelledby="preview-heading" data-generation-result>
+  <div class="result-heading">
+    <div>
+      <span class="table-label">OUTPUT / {en ? "VERSIONED WEBSITE" : "可追溯的网站版本"}</span>
+      <h2 id="preview-heading" data-result-title>{en ? "Your generated website" : "生成结果"}</h2>
+      <p data-result-meta></p>
+    </div>
+    <div class="viewport-switch" role="group" aria-label={en ? "Preview width" : "预览宽度"}>
+      <button type="button" data-viewport="desktop" aria-pressed="true">{en ? "Desktop" : "桌面"}</button>
+      <button type="button" data-viewport="mobile" aria-pressed="false">{en ? "Mobile" : "手机"}</button>
+    </div>
+  </div>
+  <div class="result-actions">
+    <p>{en ? "Download a self-contained HTML file, or a ZIP with index.html, local assets and the original brief." : "可下载内嵌素材的单文件 HTML，或包含 index.html、本地素材与原始简报的 ZIP 完整包。"}</p>
+    <div class="table-actions">
+      <a class="table-button" data-download-html href="#" download>{en ? "Download HTML" : "下载 HTML"}<span aria-hidden="true">↓</span></a>
+      <a class="table-button secondary" data-download-zip href="#" download>{en ? "Download source ZIP" : "下载 ZIP 源文件"}<span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <div class="preview-canvas" data-preview-canvas>
+    <iframe id="website-preview" title={en ? "Generated website preview" : "生成网站预览"} sandbox="allow-scripts allow-forms"></iframe>
+  </div>
+  <form class="revision-form" data-revision-form>
+    <div class="revision-field">
+      <label for="revision-instruction">{en ? "Continue modifying this version" : "在这个版本上继续修改"}</label>
+      <textarea id="revision-instruction" name="instruction" maxlength="3000" required placeholder={en ? "For example: keep the layout, change the footer to three columns and make the hero copy more concise." : "例如：保留当前布局，把页脚改为三列，并让首屏文案更简洁。"}></textarea>
+      <small>{en ? "A new version will be created. This version and its downloads stay unchanged." : "修改会创建一个新版本；当前版本和它的下载文件始终保持不变。"}</small>
+    </div>
+    <div class="revision-submit">
+      <p class="table-status" role="status" aria-live="polite" data-revision-status>{en ? "Describe only what you want changed." : "只需说明想改什么，其余内容会尽量保留。"}</p>
+      <button class="table-button" type="submit" data-revision-submit>{en ? "Generate next version" : "生成下一个版本"}<span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+</section>
+<style>
+  .generation-result { border-top: 1px solid #17233d; }
+  .generation-result[hidden] { display: none; }
+  .result-heading, .result-actions, .revision-submit { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px; }
+  .result-heading { border-bottom: 1px solid #17233d; }
+  .result-heading h2 { margin: 0; font-size: 32px; font-weight: 500; letter-spacing: -.04em; }
+  .result-heading p { margin: 7px 0 0; color: #656e7f; font-family: "JetBrains Mono", monospace; font-size: 11px; }
+  .viewport-switch { display: flex; flex-shrink: 0; border: 1px solid #17233d; }
+  .viewport-switch button { min-height: 44px; padding: 8px 16px; border: 0; border-right: 1px solid #17233d; background: transparent; color: #17233d; cursor: pointer; }
+  .viewport-switch button:last-child { border-right: 0; }
+  .viewport-switch button[aria-pressed="true"] { background: #17233d; color: #fff; }
+  .result-actions { border-bottom: 1px solid #17233d; }
+  .result-actions > p { max-width: 620px; margin: 0; color: #586174; font-size: 12px; line-height: 1.7; }
+  .result-actions .table-actions { flex-shrink: 0; margin: 0; }
+  .preview-canvas { display: flex; justify-content: center; overflow: auto; background: #e7e3da; }
+  .preview-canvas iframe { display: block; width: 100%; height: 760px; border: 0; background: #fff; transition: width 180ms ease-out; }
+  .preview-canvas[data-mode="mobile"] iframe { width: min(100%, 390px); border-inline: 1px solid #17233d; }
+  .revision-form { display: grid; grid-template-columns: 1.35fr .65fr; border-top: 1px solid #17233d; }
+  .revision-field { padding: 28px 32px; }
+  .revision-field label { display: block; margin-bottom: 12px; font-size: 18px; font-weight: 500; }
+  .revision-field textarea { width: 100%; min-height: 120px; padding: 10px 0; border: 0; border-bottom: 1px solid #737a87; border-radius: 0; background: transparent; color: #17233d; line-height: 1.7; resize: vertical; }
+  .revision-field small { display: block; margin-top: 10px; color: #656e7f; font-size: 11px; line-height: 1.6; }
+  .revision-submit { align-items: stretch; flex-direction: column; border-left: 1px solid #17233d; }
+  .revision-submit p { margin: 0; line-height: 1.6; }
+  @media (max-width: 760px) {
+    .result-heading, .result-actions { align-items: stretch; flex-direction: column; padding: 24px 22px; }
+    .result-actions .table-actions { align-items: stretch; flex-direction: column; }
+    .preview-canvas iframe { height: 680px; }
+    .revision-form { grid-template-columns: 1fr; }
+    .revision-field, .revision-submit { padding: 24px 22px; }
+    .revision-submit { border-top: 1px solid #17233d; border-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .preview-canvas iframe { transition: none; } }
+</style>
+<script>
+  import { studioClient, announce, type Generation } from "../lib/studio-client";
+  const en = document.documentElement.lang === "en";
+  const root = document.querySelector<HTMLElement>("[data-generation-result]")!;
+  const preview = document.getElementById("website-preview") as HTMLIFrameElement;
+  const canvas = document.querySelector<HTMLElement>("[data-preview-canvas]")!;
+  const form = document.querySelector<HTMLFormElement>("[data-revision-form]")!;
+  const instruction = document.getElementById("revision-instruction") as HTMLTextAreaElement;
+  const submit = document.querySelector<HTMLButtonElement>("[data-revision-submit]")!;
+  const status = document.querySelector<HTMLElement>("[data-revision-status]")!;
+  let current: Generation | null = null;
+  let revisionKey = "";
+  function show(generation: Generation) {
+    if (generation.status !== "succeeded" || !generation.html) return;
+    current = generation;
+    root.hidden = false;
+    preview.removeAttribute("srcdoc");
+    preview.src = `/api/studio/generations/${generation.id}/preview`;
+    document.querySelector("[data-result-title]")!.textContent = generation.input.brand || (en ? "Generated website" : "生成网站");
+    const tokens = generation.usage.prompt_tokens + generation.usage.completion_tokens;
+    document.querySelector("[data-result-meta]")!.textContent = `${en ? "Version" : "版本"} ${generation.version} · ${generation.model} · ${tokens} tokens`;
+    document.querySelector<HTMLAnchorElement>("[data-download-html]")!.href = `/api/studio/generations/${generation.id}/download?format=html`;
+    document.querySelector<HTMLAnchorElement>("[data-download-zip]")!.href = `/api/studio/generations/${generation.id}/download?format=zip`;
+    revisionKey = "";
+    form.reset();
+    status.textContent = en ? "Describe only what you want changed." : "只需说明想改什么，其余内容会尽量保留。";
+    status.className = "table-status";
+  }
+  async function open(id: string) {
+    try {
+      const { generation } = await studioClient.getGeneration(id);
+      show(generation);
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : (en ? "Unable to open this version." : "无法打开这个版本。");
+      status.className = "table-status error";
+    }
+  }
+  document.addEventListener("aglaia:generation-ready", (event) => show((event as CustomEvent<{ generation: Generation }>).detail.generation));
+  document.addEventListener("aglaia:generation-open", (event) => {
+    const generation = (event as CustomEvent<{ generation: Generation }>).detail.generation;
+    if (generation.status === "succeeded") open(generation.id);
+  });
+  document.addEventListener("aglaia:job-created", () => { root.hidden = true; });
+  document.querySelectorAll<HTMLButtonElement>("[data-viewport]").forEach((control) => control.addEventListener("click", () => {
+    canvas.dataset.mode = control.dataset.viewport!;
+    document.querySelectorAll("[data-viewport]").forEach((item) => item.setAttribute("aria-pressed", String(item === control)));
+  }));
+  instruction.addEventListener("input", () => { revisionKey = ""; });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!current || !form.reportValidity()) return;
+    submit.disabled = true;
+    status.textContent = en ? "Saving the revision brief…" : "正在保存修改草稿…";
+    status.className = "table-status";
+    try {
+      revisionKey ||= crypto.randomUUID();
+      const { draft } = await studioClient.saveDraft({ ...current.input, description: instruction.value.trim() }, current.direction, null, current.id);
+      const { generation } = await studioClient.createRevision(current.id, instruction.value.trim(), revisionKey, draft.id);
+      status.textContent = en ? "The next version is queued." : "新版本已进入生成队列。";
+      status.className = "table-status success";
+      announce("aglaia:job-created", { generation });
+      announce("aglaia:history-refresh");
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : (en ? "Unable to submit this revision." : "修改任务提交失败，请重试。");
+      status.className = "table-status error";
+    } finally { submit.disabled = false; }
+  });
+</script>

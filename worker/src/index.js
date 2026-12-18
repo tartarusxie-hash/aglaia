@@ -24,8 +24,32 @@ import { handleCommunity } from "./community.js";
 import { handleAccountDelete, handleAccountExport } from "./account.js";
 import { rateLimited, rejectUnsafeRequest } from "./security.js";
 import { serveImage, storeImage } from "./media.js";
+import { createStudioHandlers } from "./studio.js";
+import { executeGeneration } from "./studio-generation.js";
+import { serveStudioAsset } from "./studio-assets.js";
+import { handleMcp } from "./mcp.js";
+
+const handleStudio = createStudioHandlers({ json, err, readJsonBody, clientIp });
 
 const SESSION_COOKIE = "aglaia_session";
+const SECURITY_HEADERS = {
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "DENY",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests",
+};
+
+function withSecurityHeaders(response) {
+  const secured = new Response(response.body, response);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    if (name === "Content-Security-Policy" && response.headers.has(name)) continue;
+    secured.headers.set(name, value);
+  }
+  return secured;
+}
 const SESSION_TTL_SECONDS = 30 * 24 * 3600; // 30 天
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024; // 2MB
 const MAX_NICKNAME_LEN = 20;
@@ -49,7 +73,7 @@ function clientIp(request) {
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers },
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SECURITY_HEADERS, ...headers },
   });
 }
 
@@ -170,6 +194,32 @@ async function readJsonBody(request) {
 }
 
 // ---- 端点 ----
+
+async function internalExecutionAuthorized(request, env) {
+  const secret = env.STUDIO_EXECUTION_SECRET;
+  if (!secret) return false;
+  const token = request.headers.get("Authorization")?.replace(/^Bearer /, "") || "";
+  const digest = async (value) => {
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+    return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  };
+  const [provided, expected] = await Promise.all([digest(token), digest(secret)]);
+  return provided === expected;
+}
+
+async function handleInternalExecution(request, env) {
+  if (!(await internalExecutionAuthorized(request, env))) return err("unauthorized", "内部执行凭据无效", 401);
+  const body = await readJsonBody(request);
+  const id = body?.generation_id;
+  if (typeof id !== "string" || !/^gen_[A-Za-z0-9-]+$/.test(id)) return err("bad_request", "任务编号无效", 400);
+  try {
+    const result = await executeGeneration(env, id);
+    return json({ ok: true, duplicate: result.duplicate === true });
+  } catch (error) {
+    if (error?.retryable === false) return json({ ok: false, permanent: true });
+    return json({ ok: false, deferred: error?.message === "queue_deferred", attempts: Number(error?.attempts) || 0 }, 503);
+  }
+}
 
 async function handleRegister(request, env) {
   if (await rateLimited(env, "register", clientIp(request), 5, 3600_000)) {
@@ -359,7 +409,7 @@ async function handleAvatar(request, env, session) {
     if (!mime) {
       return err("invalid_image", "仅支持 JPG / PNG / WebP 图片", 400, "file");
     }
-    // 有 R2 绑定时写对象存储；本地或未绑定环境保留 data URL 兼容路径。
+    // 有对象存储（R2 或 OSS）时写入私有存储；本地或未配置环境保留 data URL 兼容路径。
     avatarType = "custom";
     avatarUrl = await storeImage(env, "avatars", bytes, mime);
   } else {
@@ -436,15 +486,27 @@ export default {
     try {
       const url = new URL(request.url);
       const path = url.pathname;
+      const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+      if (url.protocol === "http:" && !localHost) {
+        url.protocol = "https:";
+        url.port = "";
+        return Response.redirect(url.toString(), 308);
+      }
+      // 官方公开只读 MCP 独立于 Cookie API；在静态资源兜底前处理。
+      if (path === "/mcp" || path === "/mcp/") {
+        return withSecurityHeaders(await handleMcp(request, env, clientIp(request)));
+      }
+
       const unsafe = rejectUnsafeRequest(request);
       if (unsafe) return err(unsafe.code, unsafe.message, unsafe.status);
 
-      if (path.startsWith("/media/")) return serveImage(request, env);
+      if (path.startsWith("/media/")) return withSecurityHeaders(await serveImage(request, env));
+      if (path.startsWith("/studio-media/")) return withSecurityHeaders(await serveStudioAsset(request, env));
 
       // 非 /api/* 请求本应由 _routes.json 直接走静态资源；这里是兜底：
       // 万一 _routes.json 失效，worker 仍把静态资源原样交回去。
       if (!path.startsWith("/api/")) {
-        if (env.ASSETS) return env.ASSETS.fetch(request);
+        if (env.ASSETS) return withSecurityHeaders(await env.ASSETS.fetch(request));
         return err("not_found", "接口不存在", 404);
       }
 
@@ -483,6 +545,10 @@ export default {
         return json({ user: session.user });
       }
 
+      if (path === "/api/studio/internal/executions" && request.method === "POST") {
+        return handleInternalExecution(request, env);
+      }
+
       // 社区动态与找人可匿名读取；其余社区写操作、私信与个人动态
       // 在 handleCommunity 内统一校验会话和资源归属。
       if (path.startsWith("/api/community/") || path === "/api/account/activity") {
@@ -497,6 +563,7 @@ export default {
         (path === "/api/account/password" && request.method === "POST") ||
         (path === "/api/account/export" && request.method === "GET") ||
         (path === "/api/account/delete" && request.method === "POST") ||
+        path.startsWith("/api/studio/") ||
         (path === "/api/admin/users" && request.method === "GET");
       if (needsAuth) {
         const session = await getSessionUser(request, env);
@@ -510,6 +577,7 @@ export default {
           if (response.status === 200) response.headers.set("Set-Cookie", sessionClearCookie());
           return response;
         }
+        if (path.startsWith("/api/studio/")) return handleStudio(request, env, session);
         if (path === "/api/admin/users") return handleAdminUsers(request, env, session);
       }
 

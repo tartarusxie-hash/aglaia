@@ -1,0 +1,9 @@
+{
+  "name": "aglaia-cat-motion-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs"
+  }
+}

@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/Base.astro";
+import { type Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+const endpoint = "https://aglaia.design/mcp";
+const config = `{
+  "mcpServers": {
+    "aglaia": {
+      "type": "http",
+      "url": "https://aglaia.design/mcp"
+    }
+  }
+}`;
+const connectPrompt = en
+  ? `Use the official Aglaia MCP server at https://aglaia.design/mcp.\n\n1. Call list_facets to inspect the available industries, styles, palettes and collections.\n2. Call search_recipes with my industry, style and product need; compare the returned editorial summaries.\n3. Choose one primary recipe and, only when useful, up to two auxiliary recipes. Call mix_recipes with my real brand and content variables.\n4. Follow the returned generation_prompt, conflict_rules and acceptance criteria. Keep every do_not_copy boundary attached and create an original website.\n\nIf a call fails, report the actual error. Do not pretend a tool was called or invent deeper research.`
+  : `使用阿格莱亚官方 MCP：https://aglaia.design/mcp。\n\n1. 调用 list_facets，查看当前可用的行业、风格、调色板与集合。\n2. 调用 search_recipes，传入我的行业、风格和产品需求，比较返回的编辑策展摘要。\n3. 选择一个主配方；确有需要时最多加入两个辅助配方。调用 mix_recipes，带入我的真实品牌与内容变量。\n4. 遵守返回的 generation_prompt、conflict_rules 和验收标准，完整保留 do_not_copy 边界，制作原创网站。\n\n如果调用失败，请报告真实错误。不要假装调用成功，也不要编造更深入的研究结论。`;
+---
+<Base lang={lang} title={en ? "Connect Aglaia MCP" : "MCP 接入"} description={en ? "Connect the official Aglaia remote MCP and retrieve original website design recipes with three read-only tools." : "接入阿格莱亚官方远程 MCP，通过三个只读工具获取原创网站设计配方。"} current="connect">
+  <div class="table-shell connect-shell">
+    <div class="continuous-table connect-table">
+      <header class="table-heading connect-heading">
+        <p class="table-eyebrow">MCP / {en ? "CONNECTION" : "接入说明"}</p>
+        <h1>{en ? "Connect Aglaia to your AI." : "把阿格莱亚接入你的 AI。"}</h1>
+        <p>{en ? "The official remote server is open for public read-only access. No token is required; use only the address below." : "官方远程服务已开放公开只读访问，无需 Token；请只使用下方官方地址。"}</p>
+      </header>
+      <section class="connect-step" aria-labelledby="endpoint-title">
+        <div class="table-row">
+          <div class="table-cell"><span class="table-label">01 / {en ? "OFFICIAL ENDPOINT" : "官方地址"}</span><h2 id="endpoint-title">{en ? "One remote MCP endpoint." : "一个远程 MCP 地址。"}</h2></div>
+          <div class="table-cell"><p>{en ? "For a client with a native remote-server form, choose HTTP or Streamable HTTP and paste this URL." : "如果客户端提供远程服务添加表单，选择 HTTP 或 Streamable HTTP，然后粘贴这个地址。"}</p></div>
+        </div>
+        <pre class="table-code connect-code"><code>{endpoint}</code></pre>
+      </section>
+
+      <section class="connect-step" aria-labelledby="config-title">
+        <div class="table-row">
+          <div class="table-cell"><span class="table-label">02 / {en ? "CLIENT CONFIGURATION" : "客户端配置"}</span><h2 id="config-title">{en ? "Copy the official configuration." : "复制官方配置。"}</h2></div>
+          <div class="table-cell"><p>{en ? "For clients that use JSON MCP configuration, add this server and restart or reconnect the client." : "如果客户端使用 JSON 格式管理 MCP，添加这项配置后重启或重新连接客户端。"}</p><div class="table-actions"><button class="table-button" type="button" data-copy-config>{en ? "Copy configuration" : "复制配置"}<span aria-hidden="true">↗</span></button><span class="table-status success" data-copy-config-status role="status" aria-live="polite"></span></div></div>
+        </div>
+        <pre class="table-code connect-code"><code data-connect-config>{config}</code></pre>
+      </section>
+
+      <section class="connect-step" aria-labelledby="connect-title">
+        <div class="table-row">
+          <div class="table-cell"><span class="table-label">03 / {en ? "USE IN A CONVERSATION" : "在对话中使用"}</span><h2 id="connect-title">{en ? "From facets to an original recipe." : "从检索到原创配方。"}</h2></div>
+          <div class="table-cell"><p>{en ? "After connecting, send this instruction to make the AI verify the connection and retrieve a complete recipe." : "完成连接后，把这段指令发给 AI，让它验证连接并获取完整配方。"}</p><div class="table-actions"><button class="table-button" type="button" data-copy-connect>{en ? "Copy instruction" : "复制使用指令"}<span aria-hidden="true">↗</span></button><span class="table-status success" data-copy-connect-status role="status" aria-live="polite"></span></div></div>
+        </div>
+        <pre class="table-code connect-code"><code data-connect-prompt>{connectPrompt}</code></pre>
+      </section>
+
+      <section class="table-row connect-tools">
+        <div class="table-cell"><span class="table-label">04 / {en ? "AVAILABLE TOOLS" : "已开放工具"}</span><h2>{en ? "Three tools. Read-only by design." : "三个工具，全程只读。"}</h2></div>
+        <div class="table-cell"><p><strong>list_facets</strong> · <strong>search_recipes</strong> · <strong>mix_recipes</strong></p><p>{en ? "Public read-only access requires no token. Recipes contain real editorial summaries and transferable principles; they are not presented as complete source-site reverse engineering." : "公开只读访问无需 Token。配方来自真实编辑策展摘要与可迁移设计规律，不会冒充来源网站的完整深拆报告。"}</p></div>
+      </section>
+    </div>
+  </div>
+  <style>
+    .connect-shell { width: min(100%, 1440px); padding: 0 0 104px; }
+    .connect-heading { padding: 56px 64px; border-bottom: 1px solid #17233d; }
+    .connect-heading h1 { max-width: 1100px; }
+    .connect-heading > p:last-child { max-width: 720px; }
+    .connect-step { border-bottom: 1px solid #17233d; }
+    .connect-step .table-row, .connect-tools { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+    .connect-step .table-cell, .connect-tools .table-cell { padding: 36px 48px; }
+    .connect-step .table-cell h2, .connect-tools .table-cell h2 { font-size: clamp(30px, 3.5vw, 50px); }
+    .connect-step .table-cell > p:first-child, .connect-tools .table-cell > p:first-child { margin-top: 0; }
+    .connect-code { padding: 32px 48px; }
+    .connect-tools { border-bottom: 0; }
+
+    @media (max-width: 900px) {
+      .connect-heading { padding: 48px 32px; }
+      .connect-step .table-cell, .connect-tools .table-cell { padding: 32px; }
+      .connect-code { padding: 28px 32px; }
+    }
+    @media (max-width: 680px) {
+      .connect-shell { width: 100%; padding-bottom: 64px; }
+      .connect-table { border-right: 0; border-left: 0; }
+      .connect-heading { padding: 40px 16px; }
+      .connect-heading h1 { font-size: 44px; }
+      .connect-step .table-row, .connect-tools { grid-template-columns: minmax(0, 1fr); }
+      .connect-step .table-cell, .connect-tools .table-cell { padding: 28px 16px; }
+      .connect-step .table-cell h2, .connect-tools .table-cell h2 { font-size: 32px; }
+      .connect-code { padding: 24px 16px; }
+    }
+  </style>
+  <script>
+    const isEnglish = document.documentElement.lang === "en";
+    function bindCopy(buttonSelector, sourceSelector, statusSelector) {
+      const button = document.querySelector(buttonSelector);
+      const source = document.querySelector(sourceSelector);
+      const status = document.querySelector(statusSelector);
+      button?.addEventListener("click", async () => {
+        if (!source) return;
+        let copied = false;
+        try { await navigator.clipboard.writeText(source.textContent || ""); copied = true; }
+        catch {
+          const range = document.createRange(); range.selectNodeContents(source);
+          const selection = window.getSelection(); selection?.removeAllRanges(); selection?.addRange(range);
+          copied = document.execCommand("copy");
+        }
+        if (status) status.textContent = copied ? (isEnglish ? "Copied" : "已复制") : (isEnglish ? "Selected — copy manually" : "已选中，请手动复制");
+      });
+    }
+    bindCopy("[data-copy-config]", "[data-connect-config]", "[data-copy-config-status]");
+    bindCopy("[data-copy-connect]", "[data-connect-prompt]", "[data-copy-connect-status]");
+  </script>
+</Base>

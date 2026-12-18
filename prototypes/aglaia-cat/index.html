@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f4ef">
+  <meta name="description" content="Aglaia 阿格莱亚几何单线猫互动样机：目光追踪、伸懒腰入睡与滚动线团。">
+  <title>Aglaia 阿格莱亚 · 一线一猫互动样机</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#observe" aria-label="Aglaia 回到开头">AGLAIA</a>
+    <nav aria-label="样机场景">
+      <a href="#observe">观察</a>
+      <a href="#rest">休息</a>
+      <a href="#yarn">线团</a>
+    </nav>
+    <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">暂停动画</button>
+  </header>
+
+  <main>
+    <section class="observe" id="observe" aria-labelledby="observe-title">
+      <div class="observe-copy">
+        <h1 id="observe-title">一线一猫，<br>设计档案馆。</h1>
+        <p class="lead">Aglaia 阿格莱亚是 AI 原生的设计档案馆。这只几何单线猫会跟随你的选择，陪你找到艺术风格、设计史与创作者档案。</p>
+        <div class="choices" role="group" aria-label="让猫看向一个档案入口">
+          <button type="button" data-choice="艺术风格" data-angle="-11">艺术风格</button>
+          <button type="button" data-choice="设计史" data-angle="0">设计史</button>
+          <button type="button" data-choice="创作者" data-angle="11">创作者</button>
+        </div>
+        <p class="choice-note"><span class="accent-dot" aria-hidden="true"></span><span id="choice-status" aria-live="polite">移动鼠标，或指向一个入口</span></p>
+        <a class="primary-action" href="#rest">继续向下，看看它休息的样子<span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="observe-figure">
+        <svg class="cat cat-observe" id="observe-cat" viewBox="0 0 560 480" role="img" aria-labelledby="observe-cat-title">
+          <title id="observe-cat-title">披着靛蓝披肩的阿格莱亚静坐，青绿色眼睛跟随鼠标转动</title>
+          <defs>
+            <clipPath id="observe-eye-left"><path d="M235 133 C248 119 269 120 284 134 C271 150 249 149 235 133 Z"/></clipPath>
+            <clipPath id="observe-eye-right"><path d="M309 134 C324 119 345 118 358 131 C347 148 325 150 309 134 Z"/></clipPath>
+          </defs>
+          <path class="story-line draw" pathLength="1" d="M18 439 C89 451 132 447 176 429 C212 414 238 408 271 411 C351 419 420 445 542 425"/>
+          <g class="cat-body">
+            <path class="navy draw" pathLength="1" d="M329 374 C377 400 429 386 443 347 C456 311 432 279 434 244 C436 204 463 178 493 187 C520 195 525 229 505 244 C491 255 472 250 466 237 C484 243 499 229 491 216 C482 201 460 214 458 238 C454 278 485 313 470 358 C451 417 388 442 334 411 Z"/>
+            <path class="cape-detail" d="M451 363 C473 322 449 288 447 253"/>
+            <path class="fur draw" pathLength="1" d="M244 245 C218 265 204 305 203 346 C202 382 206 421 229 437 C252 451 322 451 346 432 C365 416 363 381 352 347 C339 307 325 271 310 246 Z"/>
+            <path class="fur" d="M253 190 C256 217 249 236 239 251 L323 251 C311 232 311 214 316 190 Z"/>
+            <path class="navy draw" pathLength="1" d="M238 239 C259 253 297 257 323 238 C341 263 355 300 371 332 C386 363 405 389 414 411 C382 422 347 410 318 386 C284 357 271 310 249 280 Z"/>
+            <path class="cape-fold" d="M270 278 C302 313 329 359 379 395 M297 271 C316 306 337 333 361 352"/>
+            <path class="fur" d="M229 268 C207 298 208 353 211 394 L208 425 C206 443 220 450 237 448 C253 446 258 436 253 423 L250 361 C256 323 257 292 248 273 Z"/>
+            <path class="fur" d="M271 285 C264 327 267 382 270 425 C260 434 263 447 279 449 H300 C315 445 313 430 302 424 C306 376 309 329 302 292 Z"/>
+            <path class="fur" d="M317 371 C341 374 353 397 349 423 C359 428 362 442 350 448 H308 C295 443 296 429 307 422 Z"/>
+            <path class="toe-line" d="M224 432 L224 444 M237 431 L238 444 M283 433 L283 445 M294 433 L295 445 M325 433 L325 445 M338 432 L339 444"/>
+            <path class="collar" d="M238 234 Q281 264 324 234 L333 259 Q282 289 228 257 Z"/>
+            <path class="collar-fold" d="M235 246 Q281 273 328 246"/>
+          </g>
+          <g class="cat-head" id="observe-head">
+            <path class="navy draw" pathLength="1" d="M232 112 C214 86 207 44 220 18 C249 27 269 49 278 80 L267 116 Z"/>
+            <path class="ear-inner" d="M229 83 C220 62 220 43 224 33 C243 43 256 57 264 77 Z"/>
+            <path class="ear-tuft" d="M235 78 L249 67 L246 80 L259 74 L253 92 Z"/>
+            <path class="navy draw" pathLength="1" d="M311 80 C326 47 346 23 369 17 C382 50 375 93 358 118 L326 113 Z"/>
+            <path class="ear-inner" d="M329 78 C339 54 352 38 364 32 C369 52 366 74 357 90 Z"/>
+            <path class="ear-tuft" d="M337 82 L350 69 L350 81 L362 72 L356 94 Z"/>
+            <path class="fur draw" pathLength="1" d="M230 94 C250 70 272 66 295 67 C322 66 345 77 359 99 C369 116 369 139 363 155 L373 151 L366 165 L371 169 C357 196 330 215 297 216 C261 217 234 200 221 173 L229 172 L218 158 L229 159 C222 137 222 113 230 94 Z"/>
+            <path class="brow" d="M241 108 Q257 99 273 106 M319 106 Q336 99 350 108"/>
+            <path class="eye-white" d="M235 133 C248 119 269 120 284 134 C271 150 249 149 235 133 Z"/>
+            <path class="eye-white" d="M309 134 C324 119 345 118 358 131 C347 148 325 150 309 134 Z"/>
+            <g class="cat-eyes" id="observe-eyes">
+              <g clip-path="url(#observe-eye-left)">
+                <ellipse class="iris" cx="263" cy="135" rx="12" ry="15"/>
+                <ellipse class="pupil" cx="266" cy="135" rx="5" ry="10"/>
+                <circle class="eye-glint" cx="269" cy="128" r="2.6"/>
+              </g>
+              <g clip-path="url(#observe-eye-right)">
+                <ellipse class="iris" cx="331" cy="134" rx="12" ry="15"/>
+                <ellipse class="pupil" cx="334" cy="134" rx="5" ry="10"/>
+                <circle class="eye-glint" cx="337" cy="127" r="2.6"/>
+              </g>
+            </g>
+            <path class="eyelid" d="M234 132 C249 117 270 119 285 133 M308 133 C324 117 346 116 359 130"/>
+            <path class="nose" d="M286 158 Q292 155 298 158 L292 165 Z"/>
+            <path class="mouth" d="M292 165 C290 174 279 176 273 169 M292 165 C294 174 305 176 311 169"/>
+            <path class="whiskers" d="M269 164 C246 159 226 159 207 163 M268 171 C243 170 222 175 204 182 M315 163 C338 157 359 157 380 161 M316 171 C340 169 361 173 380 180"/>
+          </g>
+          <g class="clasp" aria-hidden="true">
+            <path class="clasp-gold" d="M267 275 L282 245 L298 275 M273 264 H292"/>
+            <path class="clasp-gem" d="M282 254 L294 268 L282 283 L270 268 Z"/>
+            <path class="clasp-star" d="M282 258 C284 265 286 267 291 268 C286 270 284 273 282 279 C280 273 278 270 273 268 C278 266 280 264 282 258 Z"/>
+          </g>
+          <path class="ground-line" d="M184 453 H438"/>
+        </svg>
+        <p class="figure-caption">静坐观察 · 头部与视线跟随</p>
+      </div>
+    </section>
+
+    <section class="rest" id="rest" aria-labelledby="rest-title">
+      <div class="rest-figure" id="rest-figure">
+        <svg class="cat cat-rest" id="rest-cat" data-state="stretch" viewBox="0 0 600 400" role="img" aria-labelledby="rest-cat-title">
+          <title id="rest-cat-title">一只单线猫伸懒腰、趴下并蜷卧休息</title>
+          <defs>
+            <g id="rest-head">
+              <path d="M178 224 C164 228 149 225 136 219 L112 229 L117 213 C104 199 102 178 108 158 L132 178 C145 173 158 174 169 180 L187 160 C193 185 191 207 178 224 Z"/>
+              <circle cx="147" cy="203" r="3"/>
+              <path d="M112 216 L106 219 L113 222"/>
+            </g>
+          </defs>
+          <g class="rest-pose pose-stretch">
+            <use href="#rest-head"/>
+            <path d="M176 224 C210 214 235 190 267 165 C306 134 353 132 390 158 C420 178 433 217 459 248"/>
+            <path d="M180 224 L137 300 H180 L218 216 M405 190 C407 229 420 270 435 300 H471 C451 271 447 237 446 217"/>
+            <path d="M444 201 C488 166 502 108 474 82 C454 63 432 83 444 103 C454 119 475 111 477 96"/>
+            <path d="M151 300 H478"/>
+          </g>
+          <g class="rest-pose pose-lie">
+            <g transform="translate(0 54)"><use href="#rest-head"/></g>
+            <path d="M176 278 C221 242 277 223 337 230 C390 236 426 263 448 302 C401 324 320 327 254 314 C221 307 194 294 176 278 Z"/>
+            <path d="M433 285 C489 256 526 278 510 311 C497 338 451 334 442 312"/>
+            <path d="M161 321 C242 334 384 337 478 322"/>
+          </g>
+          <g class="rest-pose pose-curl">
+            <path class="curl-body" d="M423 290 C456 244 435 176 374 151 C303 121 220 146 186 207 C157 259 179 320 244 337 C312 355 391 334 423 290 Z"/>
+            <path d="M407 286 C367 322 284 322 247 288 C218 261 235 222 274 219 C310 217 329 249 311 270 C297 286 270 279 271 260"/>
+            <path d="M191 269 C178 248 182 222 192 204 L214 225 C229 219 245 221 257 229 L278 209 C286 237 281 264 266 280 C244 301 209 292 191 269 Z"/>
+            <path class="sleep-eye" d="M213 260 Q220 265 227 260 M242 260 Q249 265 256 260"/>
+            <path class="sleep-mark" d="M305 120 L321 104 M318 137 L342 113"/>
+          </g>
+        </svg>
+        <p class="figure-caption">伸懒腰 → 趴伏 → 蜷卧</p>
+      </div>
+
+      <div class="rest-copy">
+        <h2 id="rest-title">看累了，<br>就蜷成一团。</h2>
+        <p id="rest-instruction">进入这一屏，它会伸个懒腰，再慢慢趴下。把鼠标靠近它，它会抬头看你；离开后，又安心蜷回去。</p>
+        <p class="rest-status" id="rest-status" aria-live="polite">它正在伸懒腰。</p>
+        <button class="secondary-action" id="replay-rest" type="button">再演示一次<span aria-hidden="true">↺</span></button>
+      </div>
+    </section>
+
+    <section class="yarn" id="yarn" aria-labelledby="yarn-title">
+      <div class="yarn-stage">
+        <div class="yarn-copy">
+          <h2 id="yarn-title">故事的末尾，<br>变成一团线。</h2>
+          <p>继续滚动，阿格莱亚会把线团推远。向上滚动，它又会把线团拨回来。</p>
+        </div>
+        <div class="yarn-scene">
+          <svg class="cat cat-yarn" id="yarn-cat" viewBox="0 0 960 430" role="img" aria-labelledby="yarn-cat-title">
+            <title id="yarn-cat-title">一只猫用前爪推动蓝色线团，线团随滚动前进</title>
+            <path class="story-line" d="M0 47 C107 36 152 69 134 112 C115 158 44 153 44 207 C44 267 135 265 171 301 C207 337 262 352 331 339 C403 325 468 322 526 333"/>
+            <g class="yarn-cat-body" id="yarn-body">
+              <path d="M215 333 C166 377 93 354 105 305 C114 268 165 273 165 305 C165 331 135 338 121 320"/>
+              <path d="M207 340 C186 301 190 253 210 219 C226 191 251 180 275 181 C261 215 267 249 290 273 C314 298 348 310 360 340"/>
+              <path d="M272 265 C269 291 272 316 278 340 M207 340 H363"/>
+              <g class="yarn-head" id="yarn-head">
+                <path d="M235 166 C222 138 225 104 237 72 L271 103 C289 96 309 97 325 104 L358 74 C369 105 370 139 357 166 C343 191 322 203 297 203 C270 203 248 191 235 166 Z"/>
+                <circle cx="277" cy="148" r="3.4"/>
+                <circle cx="320" cy="148" r="3.4"/>
+                <path d="M293 168 L298 171 L303 168"/>
+              </g>
+              <g class="yarn-paw" id="yarn-paw">
+                <path d="M309 279 C355 276 399 290 433 319 C450 333 475 337 502 331"/>
+                <path d="M493 326 Q505 331 498 340"/>
+              </g>
+            </g>
+            <path class="loose-thread" id="loose-thread" d="M502 331 C551 313 596 319 650 333"/>
+            <g class="yarn-ball" id="yarn-ball">
+              <circle cx="691" cy="326" r="54"/>
+              <path d="M653 295 C686 277 725 294 731 325 C737 356 704 375 675 359 C646 343 650 310 676 300 C703 290 724 314 713 337 C703 357 675 350 671 331 C667 313 689 305 700 318 C711 331 697 343 686 336"/>
+              <path d="M659 359 C678 337 706 303 734 286 M645 328 C676 323 712 323 744 331"/>
+            </g>
+          </svg>
+        </div>
+        <div class="yarn-actions">
+          <button class="secondary-action" id="nudge-yarn" type="button">轻推线团<span aria-hidden="true">→</span></button>
+          <p id="yarn-status" aria-live="polite">线团就在它的爪子旁边。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>一线，一猫，一座设计档案馆。</p>
+    <a class="footer-wordmark" href="#observe">AGLAIA</a>
+    <a href="#observe">回到开头 ↑</a>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

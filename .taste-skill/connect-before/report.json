@@ -1,0 +1,1606 @@
+{
+ "url": "https://aglaia.design/connect/",
+ "at": "2026-12-18T14:58:59.893Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 3,
+   "filled": [
+    0.22,
+    0.13,
+    0.13
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 1831,
+     "screens": 2,
+     "words": 98,
+     "img": 1,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "把阿格莱亚接入你的 AI。",
+     "words": 2,
+     "chars": 13,
+     "lines": 1,
+     "size": 78,
+     "vw": 5.4,
+     "font": "Stack Sans Text",
+     "weight": 500,
+     "tracking": -0.06,
+     "leading": 1.1,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.69,
+     "top": 177,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "把阿格莱亚接入你的 AI。",
+     "words": 2,
+     "lines": 1,
+     "size": 78,
+     "font": "Stack Sans Text"
+    },
+    "headings": [
+     {
+      "text": "把阿格莱亚接入你的 AI。",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 78,
+      "vw": 5.4,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.06,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.69,
+      "top": 177,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "一个远程 MCP 地址。",
+      "words": 3,
+      "chars": 12,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.24,
+      "top": 426,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "复制官方配置。",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.24,
+      "top": 645,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "从检索到原创配方。",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.24,
+      "top": 1065,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "三个工具，全程只读。",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.24,
+      "top": 1484,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 5,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "JetBrains Mono",
+       "share": 0.54,
+       "mono": true
+      },
+      {
+       "family": "Stack Sans Text",
+       "share": 0.46,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      20,
+      25,
+      36,
+      78
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 78,
+      "vw": 5.4,
+      "font": "Stack Sans Text",
+      "text": "把阿格莱亚接入你的 AI。"
+     },
+     "monoShare": 0.54,
+     "monoProseShare": 0.06,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [
+      "MCP / 接入说明",
+      "01 / 官方地址",
+      "02 / 客户端配置",
+      "03 / 在对话中使用",
+      "04 / 已开放工具"
+     ],
+     "microLabels": 1,
+     "microLabelShare": 0.012,
+     "microSamples": [
+      "MCP / 接入说明"
+     ],
+     "upperShare": 0.14,
+     "centerShare": 0.01,
+     "smallText": 1
+    },
+    "eyebrows": [
+     {
+      "text": "MCP / 接入说明",
+      "above": "把阿格莱亚接入你的 AI。",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 11,
+      "top": 137
+     },
+     {
+      "text": "01 / 官方地址",
+      "above": "一个远程 MCP 地址。",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 10,
+      "top": 398
+     },
+     {
+      "text": "02 / 客户端配置",
+      "above": "复制官方配置。",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 10,
+      "top": 616
+     },
+     {
+      "text": "03 / 在对话中使用",
+      "above": "从检索到原创配方。",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 10,
+      "top": 1036
+     },
+     {
+      "text": "04 / 已开放工具",
+      "above": "三个工具，全程只读。",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 10,
+      "top": 1456
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01 / 官方地址",
+      "size": 10,
+      "top": 398
+     },
+     {
+      "text": "02 / 客户端配置",
+      "size": 10,
+      "top": 616
+     },
+     {
+      "text": "03 / 在对话中使用",
+      "size": 10,
+      "top": 1036
+     },
+     {
+      "text": "04 / 已开放工具",
+      "size": 10,
+      "top": 1456
+     }
+    ],
+    "color": {
+     "bodyBg": "#f7f4ed",
+     "bodyBgHsl": {
+      "h": 42,
+      "s": 0.38,
+      "l": 0.95
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f7f4ed",
+       "top": 369,
+       "hsl": {
+        "h": 42,
+        "s": 0.38,
+        "l": 0.95
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#17233d",
+       "share": 0.55
+      },
+      {
+       "color": "#586174",
+       "share": 0.3
+      },
+      {
+       "color": "#656e7f",
+       "share": 0.07
+      },
+      {
+       "color": "#465168",
+       "share": 0.04
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#17233d",
+      "hsl": {
+       "h": 221,
+       "s": 0.45,
+       "l": 0.16
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 3,
+     "radius": 0,
+     "height": 46,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文",
+      "MCP 接入",
+      "复制配置 ↗"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 5,
+     "hairlineSamples": [
+      "header.site-header 1440px",
+      "div.table-row 1278px",
+      "div.table-row 1278px",
+      "div.table-row 1278px",
+      "footer.site-footer 1440px"
+     ],
+     "outlinedBoxes": 1,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 6,
+     "fixed": false,
+     "height": 65,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "jetbrains mono",
+     "stack sans text"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 1831,
+    "margins": {
+     "left": 80,
+     "right": 80
+    },
+    "sections": [
+     {
+      "sel": "main#main-content",
+      "tag": "main",
+      "top": 65,
+      "height": 1589,
+      "words": 105,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "把阿格莱亚接入你的 AI。",
+       "size": 78,
+       "tag": "h1"
+      },
+      "left": 80,
+      "right": 222,
+      "textLeft": 80,
+      "textRight": 222,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 1654,
+      "height": 177,
+      "words": 11,
+      "media": 0,
+      "middle": 702,
+      "heading": null,
+      "left": 80,
+      "right": 80,
+      "textLeft": 80,
+      "textRight": 80,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "把阿格莱亚接入你的 AI。",
+      "size": 78,
+      "top": 177,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 113,
+      "n": 4
+     },
+     {
+      "x": 80,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 13,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0.18,
+    "voidBox": {
+     "x": 1140,
+     "y": 120,
+     "w": 300,
+     "h": 780
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 2,
+   "filled": [
+    0.21,
+    0.23
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 1888,
+     "screens": 1.8,
+     "words": 98,
+     "img": 1,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "把阿格莱亚接入你的 AI。",
+     "words": 2,
+     "chars": 13,
+     "lines": 1,
+     "size": 49.9,
+     "vw": 6.5,
+     "font": "Stack Sans Text",
+     "weight": 500,
+     "tracking": -0.06,
+     "leading": 1.1,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.94,
+     "top": 177,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "把阿格莱亚接入你的 AI。",
+     "words": 2,
+     "lines": 1,
+     "size": 49.9,
+     "font": "Stack Sans Text"
+    },
+    "headings": [
+     {
+      "text": "把阿格莱亚接入你的 AI。",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 49.9,
+      "vw": 6.5,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.06,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 177,
+      "tag": "h1",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 1,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": null,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "JetBrains Mono",
+       "share": 0.54,
+       "mono": true
+      },
+      {
+       "family": "Stack Sans Text",
+       "share": 0.46,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      20,
+      24,
+      25,
+      50
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 49.9,
+      "vw": 6.5,
+      "font": "Stack Sans Text",
+      "text": "把阿格莱亚接入你的 AI。"
+     },
+     "monoShare": 0.54,
+     "monoProseShare": 0.06,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [
+      "MCP / 接入说明",
+      "01 / 官方地址",
+      "02 / 客户端配置",
+      "03 / 在对话中使用",
+      "04 / 已开放工具"
+     ],
+     "microLabels": 1,
+     "microLabelShare": 0.012,
+     "microSamples": [
+      "MCP / 接入说明"
+     ],
+     "upperShare": 0.14,
+     "centerShare": 0.01,
+     "smallText": 1
+    },
+    "eyebrows": [
+     {
+      "text": "MCP / 接入说明",
+      "above": "把阿格莱亚接入你的 AI。",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 11,
+      "top": 137
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01 / 官方地址",
+      "size": 10,
+      "top": 367
+     },
+     {
+      "text": "02 / 客户端配置",
+      "size": 10,
+      "top": 600
+     },
+     {
+      "text": "03 / 在对话中使用",
+      "size": 10,
+      "top": 1045
+     },
+     {
+      "text": "04 / 已开放工具",
+      "size": 10,
+      "top": 1489
+     }
+    ],
+    "color": {
+     "bodyBg": "#f7f4ed",
+     "bodyBgHsl": {
+      "h": 42,
+      "s": 0.38,
+      "l": 0.95
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f7f4ed",
+       "top": 338,
+       "hsl": {
+        "h": 42,
+        "s": 0.38,
+        "l": 0.95
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#17233d",
+       "share": 0.55
+      },
+      {
+       "color": "#586174",
+       "share": 0.3
+      },
+      {
+       "color": "#656e7f",
+       "share": 0.07
+      },
+      {
+       "color": "#465168",
+       "share": 0.04
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#17233d",
+      "hsl": {
+       "h": 221,
+       "s": 0.45,
+       "l": 0.16
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 3,
+     "radius": 0,
+     "height": 46,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文",
+      "MCP 接入",
+      "复制配置 ↗"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 5,
+     "hairlineSamples": [
+      "header.site-header 768px",
+      "div.table-row 718px",
+      "div.table-row 718px",
+      "div.table-row 718px",
+      "footer.site-footer 768px"
+     ],
+     "outlinedBoxes": 1,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 6,
+     "fixed": false,
+     "height": 65,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "jetbrains mono",
+     "stack sans text"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 1888,
+    "margins": {
+     "left": 24,
+     "right": 33
+    },
+    "sections": [
+     {
+      "sel": "main#main-content",
+      "tag": "main",
+      "top": 65,
+      "height": 1646,
+      "words": 105,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "把阿格莱亚接入你的 AI。",
+       "size": 50,
+       "tag": "h1"
+      },
+      "left": 24,
+      "right": 61,
+      "textLeft": 24,
+      "textRight": 61,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 1711,
+      "height": 177,
+      "words": 11,
+      "media": 0,
+      "middle": 142,
+      "heading": null,
+      "left": 24,
+      "right": 24,
+      "textLeft": 24,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "把阿格莱亚接入你的 AI。",
+      "size": 50,
+      "top": 177,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 57,
+      "n": 4
+     },
+     {
+      "x": 24,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 13,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 3,
+   "filled": [
+    0.36,
+    0.31,
+    0.37
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 2403,
+     "screens": 2.8,
+     "words": 92,
+     "img": 1,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "把阿格莱亚接入你的 AI。",
+     "words": 2,
+     "chars": 13,
+     "lines": 2,
+     "size": 44,
+     "vw": 11.3,
+     "font": "Stack Sans Text",
+     "weight": 500,
+     "tracking": -0.06,
+     "leading": 1.1,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.92,
+     "top": 155,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "把阿格莱亚接入你的 AI。",
+     "words": 2,
+     "lines": 2,
+     "size": 44,
+     "font": "Stack Sans Text"
+    },
+    "headings": [
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 23,
+      "vw": 5.9,
+      "font": "Stack Sans Text",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 1.65,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 9,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "把阿格莱亚接入你的 AI。",
+      "words": 2,
+      "chars": 13,
+      "lines": 2,
+      "size": 44,
+      "vw": 11.3,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.06,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 155,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "一个远程 MCP 地址。",
+      "words": 3,
+      "chars": 12,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.8,
+      "top": 419,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "复制官方配置。",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.8,
+      "top": 707,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "从检索到原创配方。",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.8,
+      "top": 1220,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "三个工具，全程只读。",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.8,
+      "top": 1888,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 6,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "JetBrains Mono",
+       "share": 0.55,
+       "mono": true
+      },
+      {
+       "family": "Stack Sans Text",
+       "share": 0.45,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      20,
+      23,
+      24,
+      44
+     ],
+     "sizeCount": 10,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 44,
+      "vw": 11.3,
+      "font": "Stack Sans Text",
+      "text": "把阿格莱亚接入你的 AI。"
+     },
+     "monoShare": 0.55,
+     "monoProseShare": 0.06,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [
+      "MCP / 接入说明",
+      "01 / 官方地址",
+      "02 / 客户端配置",
+      "03 / 在对话中使用",
+      "04 / 已开放工具"
+     ],
+     "microLabels": 1,
+     "microLabelShare": 0.012,
+     "microSamples": [
+      "MCP / 接入说明"
+     ],
+     "upperShare": 0.13,
+     "centerShare": 0.01,
+     "smallText": 1
+    },
+    "eyebrows": [
+     {
+      "text": "01 / 官方地址",
+      "above": "一个远程 MCP 地址。",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 10,
+      "top": 391
+     },
+     {
+      "text": "02 / 客户端配置",
+      "above": "复制官方配置。",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 10,
+      "top": 679
+     },
+     {
+      "text": "03 / 在对话中使用",
+      "above": "从检索到原创配方。",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 10,
+      "top": 1192
+     },
+     {
+      "text": "04 / 已开放工具",
+      "above": "三个工具，全程只读。",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 10,
+      "top": 1860
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01 / 官方地址",
+      "size": 10,
+      "top": 391
+     },
+     {
+      "text": "02 / 客户端配置",
+      "size": 10,
+      "top": 679
+     },
+     {
+      "text": "03 / 在对话中使用",
+      "size": 10,
+      "top": 1192
+     },
+     {
+      "text": "04 / 已开放工具",
+      "size": 10,
+      "top": 1860
+     }
+    ],
+    "color": {
+     "bodyBg": "#f7f4ed",
+     "bodyBgHsl": {
+      "h": 42,
+      "s": 0.38,
+      "l": 0.95
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f7f4ed",
+       "top": 366,
+       "hsl": {
+        "h": 42,
+        "s": 0.38,
+        "l": 0.95
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#17233d",
+       "share": 0.57
+      },
+      {
+       "color": "#586174",
+       "share": 0.3
+      },
+      {
+       "color": "#656e7f",
+       "share": 0.08
+      },
+      {
+       "color": "#465168",
+       "share": 0.04
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#17233d",
+      "hsl": {
+       "h": 221,
+       "s": 0.45,
+       "l": 0.16
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 1,
+     "radius": 0,
+     "height": 46,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 9,
+     "hairlineSamples": [
+      "header.site-header 390px",
+      "div.table-row 356px",
+      "div.table-cell 356px",
+      "div.table-row 356px",
+      "div.table-cell 356px"
+     ],
+     "outlinedBoxes": 1,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 2,
+     "fixed": false,
+     "height": 63,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "jetbrains mono",
+     "stack sans text"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 2403,
+    "margins": {
+     "left": 16,
+     "right": 19
+    },
+    "sections": [
+     {
+      "sel": "main#main-content",
+      "tag": "main",
+      "top": 63,
+      "height": 2119,
+      "words": 105,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "把阿格莱亚接入你的 AI。",
+       "size": 44,
+       "tag": "h1"
+      },
+      "left": 16,
+      "right": 19,
+      "textLeft": 16,
+      "textRight": 19,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 2182,
+      "height": 221,
+      "words": 11,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 16,
+      "right": 67,
+      "textLeft": 16,
+      "textRight": 67,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "把阿格莱亚接入你的 AI。",
+      "size": 44,
+      "top": 155,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 39,
+      "n": 4
+     },
+     {
+      "x": 16,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 12,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "5 eyebrow/kicker label(s) above headings: \"MCP / 接入说明\" above \"把阿格莱亚接入你的 AI。\"; \"01 / 官方地址\" above \"一个远程 MCP 地址。\"; \"02 / 客户端配置\" above \"复制官方配置。\"; \"03 / 在对话中使用\" above \"从检索到原创配方。\"; \"04 / 已开放工具\" above \"三个工具，全程只读。\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "mono",
+   "width": 1440,
+   "message": "Monospace type outside code: JetBrains Mono — e.g. \"MCP / 接入说明\", \"01 / 官方地址\", \"02 / 客户端配置\", \"03 / 在对话中使用\"",
+   "fix": "Set it in the text face. Monospace is for literal code inside <pre>/<code> only.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01 / 官方地址\", \"02 / 客户端配置\", \"03 / 在对话中使用\", \"04 / 已开放工具\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "1 tiny uppercase letter-spaced label(s): \"MCP / 接入说明\"",
+   "fix": "Prefer sentence case at body size.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "5 thin rule(s)/divider line(s): header.site-header 1440px | div.table-row 1278px | div.table-row 1278px | div.table-row 1278px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "1 box(es) drawn with a 1px outline.",
+   "fix": "Prefer a filled surface or no box.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (page background #f7f4ed, section #f7f4ed).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "11 different font sizes (10, 11, 12, 13, 14, 16, 17, 20, 25, 36, 78).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 0 picture(s) on the page (0 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "small-text",
+   "width": 1440,
+   "message": "1 text block(s) under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "name-only-title",
+   "width": 1440,
+   "message": "The h1 is a bare name (\"把阿格莱亚接入你的 AI。\") and nothing else on the first screen says what this is.",
+   "fix": "Keep the name if it leads, and give the line under it (18px or more) the plain words: what it is, for whom, where or when. In the study of 97 Sites of the Day, first screens that named nothing lost usability and content points.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Only 0 element(s) moved while the page loaded and scrolled.",
+   "fix": "Build the motion layer (SKILL.md step 9, references/motion.md): the signature move, an entrance for the parts of every section, feedback on every control, and one moving picture. Transform and opacity only, with a reduced-motion fallback."
+  },
+  {
+   "level": "FAIL",
+   "id": "empty-screens",
+   "width": 1440,
+   "message": "2 of 3 desktop screens are almost empty ground (under 20% of the screen holds text, a picture or a colour field): screens 2, 3.",
+   "fix": "An empty screen is a rest only once per page. Elsewhere it means the section is underbuilt: set its content larger, give it the full information, put it on a colour field, or cut it."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/connect-before/desktop-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/connect-before/desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/connect-before/tablet-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/connect-before/tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/connect-before/mobile-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/connect-before/mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

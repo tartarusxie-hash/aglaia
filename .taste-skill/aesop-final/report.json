@@ -1,0 +1,1674 @@
+{
+ "url": "http://localhost:7103/references/aesop/",
+ "at": "2026-12-17T11:00:14.221Z",
+ "allow": [
+  "font-count",
+  "few-pictures",
+  "still-page"
+ ],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 3,
+   "filled": [
+    0.63,
+    0.66,
+    0.86
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 2617,
+     "screens": 2.9,
+     "words": 74,
+     "img": 2,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Aesop",
+     "words": 1,
+     "chars": 5,
+     "lines": 1,
+     "size": 129.6,
+     "vw": 9,
+     "font": "Stack Sans Headline",
+     "weight": 400,
+     "tracking": -0.055,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.57,
+     "top": 250,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Aesop",
+     "words": 1,
+     "lines": 1,
+     "size": 129.6,
+     "font": "Stack Sans Headline"
+    },
+    "headings": [
+     {
+      "text": "Aesop",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 129.6,
+      "vw": 9,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.57,
+      "top": 250,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "可以迁移的设计规律",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 56,
+      "vw": 3.9,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 788,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "观察。提炼。转译。",
+      "words": 1,
+      "chars": 9,
+      "lines": 2,
+      "size": 72,
+      "vw": 5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.39,
+      "top": 816,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "本页研究范围",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 56,
+      "vw": 3.9,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 1296,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "带走方法，而不是表面",
+      "words": 1,
+      "chars": 10,
+      "lines": 2,
+      "size": 56,
+      "vw": 3.9,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 1551,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "上一个 Airbnb",
+      "words": 2,
+      "chars": 10,
+      "lines": 2,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.49,
+      "top": 2099,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "下一个 SSENSE",
+      "words": 2,
+      "chars": 10,
+      "lines": 2,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "right",
+      "position": "right",
+      "widthRatio": 0.49,
+      "top": 2099,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 220,
+      "vw": 15.3,
+      "font": "Stack Sans Headline",
+      "weight": 300,
+      "tracking": -0.075,
+      "leading": 0.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 2344,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 8,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Stack Sans Text",
+       "share": 0.45,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.4,
+       "mono": true
+      },
+      {
+       "family": "Inter Variable",
+       "share": 0.09,
+       "mono": false
+      },
+      {
+       "family": "Stack Sans Headline",
+       "share": 0.06,
+       "mono": false
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      13,
+      14,
+      16,
+      17,
+      18,
+      20,
+      25,
+      26,
+      28,
+      56,
+      72,
+      130,
+      220
+     ],
+     "sizeCount": 13,
+     "notLoaded": [],
+     "body": {
+      "font": "Stack Sans Text",
+      "size": 18,
+      "leading": 1.75,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 12
+     },
+     "measureChars": 67,
+     "max": {
+      "size": 220,
+      "vw": 15.3,
+      "font": "Stack Sans Headline",
+      "text": "Aglaia"
+     },
+     "monoShare": 0.4,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.06,
+     "centerShare": 0.02,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ebe5e3",
+     "bodyBgHsl": {
+      "h": 15,
+      "s": 0.17,
+      "l": 0.91
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ebe5e3",
+       "top": 68,
+       "hsl": {
+        "h": 15,
+        "s": 0.17,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#e1dad7",
+       "top": 80,
+       "hsl": {
+        "h": 18,
+        "s": 0.14,
+        "l": 0.86
+       }
+      },
+      {
+       "color": "#2b2622",
+       "top": 2271,
+       "hsl": {
+        "h": 27,
+        "s": 0.12,
+        "l": 0.15
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f4efed",
+       "share": 0.51
+      },
+      {
+       "color": "#2b2622",
+       "share": 0.3
+      },
+      {
+       "color": "#5a514d",
+       "share": 0.07
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.07
+      },
+      {
+       "color": "#0a5c33",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#2b2622",
+      "hsl": {
+       "h": 27,
+       "s": 0.12,
+       "l": 0.15
+      },
+      "fg": "#ebe5e3"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 1,
+     "radius": 0,
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 10,
+     "fixed": false,
+     "height": 68,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter variable",
+     "jetbrains mono",
+     "stack sans headline",
+     "stack sans text"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 2617,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.flex-1.w-full",
+      "tag": "main",
+      "top": 68,
+      "height": 2203,
+      "words": 72,
+      "media": 0,
+      "middle": 15,
+      "heading": {
+       "text": "Aesop",
+       "size": 130,
+       "tag": "h1"
+      },
+      "left": 36,
+      "right": 36,
+      "textLeft": 36,
+      "textRight": 36,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 2271,
+      "height": 346,
+      "words": 13,
+      "media": 0,
+      "middle": 281,
+      "heading": {
+       "text": "Aglaia",
+       "size": 220,
+       "tag": "a"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 1836,
+      "height": 288
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Aesop",
+      "size": 130,
+      "top": 250,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 60,
+      "n": 4
+     },
+     {
+      "x": 744,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 14,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0.27,
+    "voidBox": {
+     "x": 0,
+     "y": 540,
+     "w": 1440,
+     "h": 240
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 3,
+   "filled": [
+    0.71,
+    0.74,
+    0.85
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 2621,
+     "screens": 2.6,
+     "words": 67,
+     "img": 2,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Aesop",
+     "words": 1,
+     "chars": 5,
+     "lines": 1,
+     "size": 69.1,
+     "vw": 9,
+     "font": "Stack Sans Headline",
+     "weight": 400,
+     "tracking": -0.055,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.51,
+     "top": 479,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Aesop",
+     "words": 1,
+     "lines": 1,
+     "size": 69.1,
+     "font": "Stack Sans Headline"
+    },
+    "headings": [
+     {
+      "text": "Aesop",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 69.1,
+      "vw": 9,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.51,
+      "top": 479,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "可以迁移的设计规律",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 863,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "观察。提炼。转译。",
+      "words": 1,
+      "chars": 9,
+      "lines": 2,
+      "size": 40,
+      "vw": 5.2,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.4,
+      "top": 940,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "本页研究范围",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 1324,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "带走方法，而不是表面",
+      "words": 1,
+      "chars": 10,
+      "lines": 2,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.32,
+      "top": 1561,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "上一个 Airbnb",
+      "words": 2,
+      "chars": 10,
+      "lines": 2,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.48,
+      "top": 2062,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "下一个 SSENSE",
+      "words": 2,
+      "chars": 10,
+      "lines": 2,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "right",
+      "position": "right",
+      "widthRatio": 0.48,
+      "top": 2062,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 110,
+      "vw": 14.3,
+      "font": "Stack Sans Headline",
+      "weight": 300,
+      "tracking": -0.075,
+      "leading": 0.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 2350,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 8,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Stack Sans Text",
+       "share": 0.42,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.41,
+       "mono": true
+      },
+      {
+       "family": "Inter Variable",
+       "share": 0.11,
+       "mono": false
+      },
+      {
+       "family": "Stack Sans Headline",
+       "share": 0.06,
+       "mono": false
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      23,
+      28,
+      32,
+      40,
+      69,
+      110
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": {
+      "font": "Stack Sans Text",
+      "size": 18,
+      "leading": 1.75,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 12
+     },
+     "measureChars": 35,
+     "max": {
+      "size": 110,
+      "vw": 14.3,
+      "font": "Stack Sans Headline",
+      "text": "Aglaia"
+     },
+     "monoShare": 0.41,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.06,
+     "centerShare": 0.02,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ebe5e3",
+     "bodyBgHsl": {
+      "h": 15,
+      "s": 0.17,
+      "l": 0.91
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ebe5e3",
+       "top": 106,
+       "hsl": {
+        "h": 15,
+        "s": 0.17,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#e1dad7",
+       "top": 118,
+       "hsl": {
+        "h": 18,
+        "s": 0.14,
+        "l": 0.86
+       }
+      },
+      {
+       "color": "#2b2622",
+       "top": 2234,
+       "hsl": {
+        "h": 27,
+        "s": 0.12,
+        "l": 0.15
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f4efed",
+       "share": 0.53
+      },
+      {
+       "color": "#2b2622",
+       "share": 0.32
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.07
+      },
+      {
+       "color": "#5a514d",
+       "share": 0.04
+      },
+      {
+       "color": "#0a5c33",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#d7ceca",
+      "hsl": {
+       "h": 18,
+       "s": 0.14,
+       "l": 0.82
+      },
+      "fg": "#2b2622"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 3,
+     "radius": 0,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文",
+      "参考站",
+      "工作台"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": false,
+     "height": 106,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter variable",
+     "jetbrains mono",
+     "stack sans headline",
+     "stack sans text"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 2621,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.flex-1.w-full",
+      "tag": "main",
+      "top": 106,
+      "height": 2128,
+      "words": 72,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Aesop",
+       "size": 69,
+       "tag": "h1"
+      },
+      "left": 36,
+      "right": 36,
+      "textLeft": 36,
+      "textRight": 36,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 2234,
+      "height": 387,
+      "words": 13,
+      "media": 0,
+      "middle": 240,
+      "heading": {
+       "text": "Aglaia",
+       "size": 110,
+       "tag": "a"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 346,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Aesop",
+      "size": 69,
+      "top": 479,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 43,
+      "n": 4
+     },
+     {
+      "x": 408,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 14,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.63,
+    0.77,
+    0.57,
+    0.87,
+    0.81
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 3580,
+     "screens": 4.2,
+     "words": 67,
+     "img": 2,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Aesop",
+     "words": 1,
+     "chars": 5,
+     "lines": 1,
+     "size": 52,
+     "vw": 13.3,
+     "font": "Stack Sans Headline",
+     "weight": 400,
+     "tracking": -0.055,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.82,
+     "top": 296,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Aesop",
+     "words": 1,
+     "lines": 1,
+     "size": 52,
+     "font": "Stack Sans Headline"
+    },
+    "headings": [
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 23,
+      "vw": 5.9,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.035,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 7,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Aesop",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 52,
+      "vw": 13.3,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.82,
+      "top": 296,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "可以迁移的设计规律",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.82,
+      "top": 1122,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "观察。提炼。转译。",
+      "words": 1,
+      "chars": 9,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.82,
+      "top": 1509,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "本页研究范围",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.82,
+      "top": 1866,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "带走方法，而不是表面",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.82,
+      "top": 2167,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 89.7,
+      "vw": 23,
+      "font": "Stack Sans Headline",
+      "weight": 300,
+      "tracking": -0.075,
+      "leading": 0.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.53,
+      "top": 3276,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 7,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Stack Sans Text",
+       "share": 0.42,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.41,
+       "mono": true
+      },
+      {
+       "family": "Inter Variable",
+       "share": 0.11,
+       "mono": false
+      },
+      {
+       "family": "Stack Sans Headline",
+       "share": 0.06,
+       "mono": false
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      32,
+      40,
+      52,
+      90
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": {
+      "font": "Stack Sans Text",
+      "size": 18,
+      "leading": 1.75,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 12
+     },
+     "measureChars": 35,
+     "max": {
+      "size": 89.7,
+      "vw": 23,
+      "font": "Stack Sans Headline",
+      "text": "Aglaia"
+     },
+     "monoShare": 0.41,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.06,
+     "centerShare": 0.02,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ebe5e3",
+     "bodyBgHsl": {
+      "h": 15,
+      "s": 0.17,
+      "l": 0.91
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ebe5e3",
+       "top": 106,
+       "hsl": {
+        "h": 15,
+        "s": 0.17,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#e1dad7",
+       "top": 118,
+       "hsl": {
+        "h": 18,
+        "s": 0.14,
+        "l": 0.86
+       }
+      },
+      {
+       "color": "#d7ceca",
+       "top": 1098,
+       "hsl": {
+        "h": 18,
+        "s": 0.14,
+        "l": 0.82
+       }
+      },
+      {
+       "color": "#2b2622",
+       "top": 1436,
+       "hsl": {
+        "h": 27,
+        "s": 0.12,
+        "l": 0.15
+       }
+      },
+      {
+       "color": "#0f7d45",
+       "top": 2143,
+       "hsl": {
+        "h": 149,
+        "s": 0.79,
+        "l": 0.27
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f4efed",
+       "share": 0.53
+      },
+      {
+       "color": "#2b2622",
+       "share": 0.32
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.07
+      },
+      {
+       "color": "#5a514d",
+       "share": 0.04
+      },
+      {
+       "color": "#0a5c33",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#d7ceca",
+      "hsl": {
+       "h": 18,
+       "s": 0.14,
+       "l": 0.82
+      },
+      "fg": "#2b2622"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 3,
+     "radius": 0,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文",
+      "参考站",
+      "工作台"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": false,
+     "height": 106,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter variable",
+     "jetbrains mono",
+     "stack sans headline",
+     "stack sans text"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 3580,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.flex-1.w-full",
+      "tag": "main",
+      "top": 106,
+      "height": 3039,
+      "words": 72,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Aesop",
+       "size": 52,
+       "tag": "h1"
+      },
+      "left": 36,
+      "right": 32,
+      "textLeft": 36,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 3145,
+      "height": 435,
+      "words": 13,
+      "media": 0,
+      "middle": 18,
+      "heading": {
+       "text": "Aglaia",
+       "size": 90,
+       "tag": "a"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 42,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Aesop",
+      "size": 52,
+      "top": 296,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 36,
+      "n": 5
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 14,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "13 different font sizes (13, 14, 16, 17, 18, 20, 25, 26, 28, 56, 72, 130, 220).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "name-only-title",
+   "width": 1440,
+   "message": "The h1 is a bare name (\"Aesop\") and nothing else on the first screen says what this is.",
+   "fix": "Keep the name if it leads, and give the line under it (18px or more) the plain words: what it is, for whom, where or when. In the study of 97 Sites of the Day, first screens that named nothing lost usability and content points.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/aesop-final/desktop-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/aesop-final/desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/aesop-final/tablet-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/aesop-final/tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/aesop-final/mobile-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/aesop-final/mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

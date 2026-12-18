@@ -1,3 +1,5 @@
+import { getObjectStore } from "./object-storage.js";
+
 function bytesToBase64(bytes) {
   let value = "";
   for (let i = 0; i < bytes.length; i += 0x8000) {
@@ -7,10 +9,11 @@ function bytesToBase64(bytes) {
 }
 
 export async function storeImage(env, scope, bytes, mime) {
-  if (!env.IMAGES) return `data:${mime};base64,${bytesToBase64(bytes)}`;
+  const store = getObjectStore(env);
+  if (!store) return `data:${mime};base64,${bytesToBase64(bytes)}`;
   const extension = mime === "image/jpeg" ? "jpg" : mime === "image/webp" ? "webp" : "png";
   const key = `${scope}/${crypto.randomUUID()}.${extension}`;
-  await env.IMAGES.put(key, bytes, { httpMetadata: { contentType: mime } });
+  await store.put(key, bytes, { httpMetadata: { contentType: mime } });
   return `/media/${key}`;
 }
 
@@ -18,10 +21,11 @@ export async function serveImage(request, env) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
   }
-  if (!env.IMAGES) return new Response("Not Found", { status: 404 });
+  const store = getObjectStore(env);
+  if (!store) return new Response("Not Found", { status: 404 });
   const key = new URL(request.url).pathname.slice("/media/".length);
-  if (!key || key.includes("..") || key.startsWith("/")) return new Response("Not Found", { status: 404 });
-  const object = await env.IMAGES.get(key);
+  if (!key || key.includes("..") || key.startsWith("/") || key.startsWith("studio/")) return new Response("Not Found", { status: 404 });
+  const object = await store.get(key);
   if (!object) return new Response("Not Found", { status: 404 });
   const headers = new Headers({
     "Cache-Control": "public, max-age=31536000, immutable",

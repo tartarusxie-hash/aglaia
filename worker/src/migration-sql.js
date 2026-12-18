@@ -1,4 +1,4 @@
-// 由 worker/scripts/build-worker.mjs 从 migrations/0001_init.sql 自动生成，请勿手改。
+// 由 worker/scripts/build-worker.mjs 从 migrations 自动生成，请勿手改。
 export const MIGRATION_SQL = `-- Aglaia 账号系统 v1：D1 初始化迁移（0001）
 --
 -- 来源：worker/src/db.js 的懒迁移在首次处理 API 请求时执行与此相同的内容
@@ -141,4 +141,102 @@ CREATE TABLE IF NOT EXISTS reports (
 );
 CREATE INDEX IF NOT EXISTS idx_reports_created_at ON reports (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_reports_target ON reports (target_type, target_id);
+
+-- 工作台：模型配置只存服务端，api_key 为 AES-GCM 密文且永不下发。
+CREATE TABLE IF NOT EXISTS site_settings (
+  key TEXT PRIMARY KEY,
+  value_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS generation_runs (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  status TEXT NOT NULL CHECK (status IN ('pending', 'succeeded', 'failed')),
+  input_json TEXT NOT NULL,
+  html TEXT NOT NULL DEFAULT '',
+  model TEXT NOT NULL DEFAULT '',
+  prompt_tokens INTEGER NOT NULL DEFAULT 0,
+  completion_tokens INTEGER NOT NULL DEFAULT 0,
+  error_message TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  completed_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_generation_runs_user ON generation_runs (user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_generation_runs_created ON generation_runs (created_at DESC);
+
+-- 工作台私有素材：正文与大文件放私有对象存储，D1 只保存元数据与生成引用。
+CREATE TABLE IF NOT EXISTS studio_assets (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('image', 'document')),
+  filename TEXT NOT NULL,
+  extension TEXT NOT NULL,
+  mime TEXT NOT NULL,
+  size_bytes INTEGER NOT NULL,
+  r2_key TEXT NOT NULL UNIQUE,
+  preview_key TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL CHECK (status IN ('processing', 'ready', 'failed')),
+  parse_status TEXT NOT NULL CHECK (parse_status IN ('pending', 'parsed', 'partial', 'unsupported', 'failed')),
+  text_key TEXT NOT NULL DEFAULT '',
+  text_chars INTEGER NOT NULL DEFAULT 0,
+  page_count INTEGER NOT NULL DEFAULT 0,
+  note TEXT NOT NULL DEFAULT '',
+  purpose TEXT NOT NULL DEFAULT '',
+  position INTEGER NOT NULL DEFAULT 0,
+  in_draft INTEGER NOT NULL DEFAULT 1,
+  error_message TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_studio_assets_user ON studio_assets (user_id, in_draft, position, created_at);
+CREATE INDEX IF NOT EXISTS idx_studio_assets_expiry ON studio_assets (in_draft, expires_at);
+
+CREATE TABLE IF NOT EXISTS generation_assets (
+  generation_id TEXT NOT NULL REFERENCES generation_runs (id) ON DELETE CASCADE,
+  asset_id TEXT NOT NULL REFERENCES studio_assets (id) ON DELETE CASCADE,
+  PRIMARY KEY (generation_id, asset_id)
+);
+CREATE INDEX IF NOT EXISTS idx_generation_assets_asset ON generation_assets (asset_id);
+`;
+export const QUEUE_MIGRATION_SQL = `-- 工作台 v2：异步队列、草稿、版本与下载记录。
+-- generation_runs 的新列由 db.js 先检查 PRAGMA table_info 再幂等添加，
+-- 因此本文件只保留可重复执行的 CREATE 语句。
+
+CREATE TABLE IF NOT EXISTS schema_migrations (
+  version TEXT PRIMARY KEY,
+  applied_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS studio_drafts (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  input_json TEXT NOT NULL,
+  direction_json TEXT NOT NULL DEFAULT '{}',
+  parent_generation_id TEXT,
+  submitted_generation_id TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS draft_assets (
+  draft_id TEXT NOT NULL REFERENCES studio_drafts (id) ON DELETE CASCADE,
+  asset_id TEXT NOT NULL REFERENCES studio_assets (id) ON DELETE CASCADE,
+  PRIMARY KEY (draft_id, asset_id)
+);
+
+CREATE TABLE IF NOT EXISTS generation_downloads (
+  id TEXT PRIMARY KEY,
+  generation_id TEXT NOT NULL REFERENCES generation_runs (id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_studio_drafts_user ON studio_drafts (user_id, updated_at DESC);
+CREATE INDEX IF NOT EXISTS idx_draft_assets_asset ON draft_assets (asset_id);
+CREATE INDEX IF NOT EXISTS idx_generation_downloads_user ON generation_downloads (user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_generation_runs_queue ON generation_runs (status, stage, created_at);
+CREATE INDEX IF NOT EXISTS idx_generation_runs_root ON generation_runs (root_id, version);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_generation_runs_idempotency ON generation_runs (user_id, idempotency_key_hash) WHERE idempotency_key_hash IS NOT NULL;
 `;

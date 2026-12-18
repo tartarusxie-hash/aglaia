@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import Workbench from "../components/Workbench.astro";
+import type { Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+---
+<Base lang={lang} title={en ? "Workspace" : "工作台"} description={en ? "Enter your real brand requirements, generate a website with the server-side model, and preview it on desktop or mobile." : "填写真实品牌需求，由服务端模型生成网站，并切换桌面与手机预览。"} current="pick" noindex>
+  <div class="table-shell">
+    <header class="table-heading">
+      <p class="table-eyebrow">WORKSPACE / {en ? "GENERATE & PREVIEW" : "在线生成与预览"}</p>
+      <h1>{en ? "From a real brief to a website you can inspect." : "从真实需求，到可预览的网站。"}</h1>
+      <p>{en ? "Start with your brand and a plain-language description. Aglaia will organise the brief, recommend three design directions with complete colour pairings, then generate a website you can preview, download and revise. Expert controls remain available when you want them." : "只需品牌名和自然语言描述。阿格莱亚会整理简报、推荐三个带完整配色的设计方向，再生成可预览、可下载、可继续修改的网站；需要精细控制时，也可展开专家模式。"}</p>
+    </header>
+    <Workbench lang={lang} />
+  </div>
+</Base>

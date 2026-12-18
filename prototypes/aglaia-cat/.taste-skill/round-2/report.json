@@ -1,0 +1,1467 @@
+{
+ "url": "http://127.0.0.1:7100",
+ "at": "2026-12-10T11:40:02.738Z",
+ "allow": [
+  "few-pictures"
+ ],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.38,
+    1,
+    0.61,
+    0.8,
+    0.91
+   ],
+   "motion": {
+    "elements": 21,
+    "css": 3,
+    "transitions": 12,
+    "scripted": 6,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 3918,
+     "screens": 4.4,
+     "words": 38,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 3,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "一条线， 看见设计。",
+     "words": 2,
+     "chars": 10,
+     "lines": 2,
+     "size": 93.6,
+     "vw": 6.5,
+     "font": "-apple-system",
+     "weight": 560,
+     "tracking": -0.065,
+     "leading": 0.99,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.4,
+     "top": 241,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "一条线， 看见设计。",
+     "words": 2,
+     "lines": 2,
+     "size": 93.6,
+     "font": "-apple-system"
+    },
+    "headings": [
+     {
+      "text": "一条线， 看见设计。",
+      "words": 2,
+      "chars": 10,
+      "lines": 2,
+      "size": 93.6,
+      "vw": 6.5,
+      "font": "-apple-system",
+      "weight": 560,
+      "tracking": -0.065,
+      "leading": 0.99,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 241,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "看累了， 就蜷成一团。",
+      "words": 2,
+      "chars": 11,
+      "lines": 2,
+      "size": 74.9,
+      "vw": 5.2,
+      "font": "-apple-system",
+      "weight": 560,
+      "tracking": -0.065,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.36,
+      "top": 1164,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "故事的末尾， 变成一团线。",
+      "words": 2,
+      "chars": 13,
+      "lines": 2,
+      "size": 67.7,
+      "vw": 4.7,
+      "font": "-apple-system",
+      "weight": 560,
+      "tracking": -0.065,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.52,
+      "top": 1880,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "AGLAIA",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 316.8,
+      "vw": 22,
+      "font": "-apple-system",
+      "weight": 650,
+      "tracking": -0.075,
+      "leading": 0.72,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 3587,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 4,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "-apple-system",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      23,
+      68,
+      75,
+      94,
+      317
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 316.8,
+      "vw": 22,
+      "font": "-apple-system",
+      "text": "AGLAIA"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.04,
+     "centerShare": 0.18,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f5f5f3",
+     "bodyBgHsl": {
+      "h": 60,
+      "s": 0.09,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#e9eae8",
+       "top": 900,
+       "hsl": {
+        "h": 90,
+        "s": 0.05,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#f5f5f3",
+       "top": 1800,
+       "hsl": {
+        "h": 60,
+        "s": 0.09,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#171816",
+       "top": 3465,
+       "hsl": {
+        "h": 90,
+        "s": 0.04,
+        "l": 0.09
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#171816",
+       "share": 0.6
+      },
+      {
+       "color": "#62645d",
+       "share": 0.22
+      },
+      {
+       "color": "#f5f5f3",
+       "share": 0.13
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.05
+      }
+     ],
+     "button": {
+      "bg": "#171816",
+      "hsl": {
+       "h": 90,
+       "s": 0.04,
+       "l": 0.09
+      },
+      "fg": "#f5f5f3"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 1,
+     "radius": "pill",
+     "height": 50,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "继续向下，看看它休息的样子 ↓"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "svg",
+      "ratio": 0.29
+     }
+    ],
+    "nav": {
+     "links": 4,
+     "fixed": false,
+     "height": 96,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 3918,
+    "margins": {
+     "left": 63,
+     "right": 63
+    },
+    "sections": [
+     {
+      "sel": "section#observe.observe",
+      "tag": "section",
+      "top": 0,
+      "height": 900,
+      "words": 11,
+      "media": 1,
+      "middle": 77,
+      "heading": {
+       "text": "一条线，",
+       "size": 94,
+       "tag": "h1"
+      },
+      "left": 63,
+      "right": 63,
+      "textLeft": 63,
+      "textRight": 325,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#rest.rest",
+      "tag": "section",
+      "top": 900,
+      "height": 900,
+      "words": 10,
+      "media": 1,
+      "middle": 86,
+      "heading": {
+       "text": "看累了，",
+       "size": 75,
+       "tag": "h2"
+      },
+      "left": 63,
+      "right": 81,
+      "textLeft": 352,
+      "textRight": 81,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#yarn.yarn",
+      "tag": "section",
+      "top": 1800,
+      "height": 1665,
+      "words": 5,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "故事的末尾，",
+       "size": 68,
+       "tag": "h2"
+      },
+      "left": 63,
+      "right": 63,
+      "textLeft": 63,
+      "textRight": 63,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 3465,
+      "height": 453,
+      "words": 4,
+      "media": 0,
+      "middle": 220,
+      "heading": {
+       "text": "AGLAIA",
+       "size": 317,
+       "tag": "a"
+      },
+      "left": 63,
+      "right": 103,
+      "textLeft": 63,
+      "textRight": 103,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 768,
+      "height": 332
+     }
+    ],
+    "h1s": [
+     {
+      "text": "一条线， 看见设计。",
+      "size": 94,
+      "top": 241,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 63,
+      "n": 4
+     },
+     {
+      "x": 855,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 6,
+    "bodySize": 18,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.13,
+    "voidBox": {
+     "x": 0,
+     "y": 780,
+     "w": 1440,
+     "h": 120
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.52,
+    0.93,
+    0.57,
+    0.76
+   ],
+   "motion": {
+    "elements": 20,
+    "css": 3,
+    "transitions": 11,
+    "scripted": 6,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 4069,
+     "screens": 4,
+     "words": 35,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 3,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "一条线， 看见设计。",
+     "words": 2,
+     "chars": 10,
+     "lines": 2,
+     "size": 80,
+     "vw": 10.4,
+     "font": "-apple-system",
+     "weight": 560,
+     "tracking": -0.065,
+     "leading": 0.99,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 118,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "一条线， 看见设计。",
+     "words": 2,
+     "lines": 2,
+     "size": 80,
+     "font": "-apple-system"
+    },
+    "headings": [
+     {
+      "text": "一条线， 看见设计。",
+      "words": 2,
+      "chars": 10,
+      "lines": 2,
+      "size": 80,
+      "vw": 10.4,
+      "font": "-apple-system",
+      "weight": 560,
+      "tracking": -0.065,
+      "leading": 0.99,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 118,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "看累了， 就蜷成一团。",
+      "words": 2,
+      "chars": 11,
+      "lines": 2,
+      "size": 64,
+      "vw": 8.3,
+      "font": "-apple-system",
+      "weight": 560,
+      "tracking": -0.065,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.74,
+      "top": 1190,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "故事的末尾， 变成一团线。",
+      "words": 2,
+      "chars": 13,
+      "lines": 2,
+      "size": 58,
+      "vw": 7.6,
+      "font": "-apple-system",
+      "weight": 560,
+      "tracking": -0.065,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 2201,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "AGLAIA",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 192,
+      "vw": 25,
+      "font": "-apple-system",
+      "weight": 650,
+      "tracking": -0.075,
+      "leading": 0.8,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 3825,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 4,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "-apple-system",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      21,
+      58,
+      64,
+      80,
+      192
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 192,
+      "vw": 25,
+      "font": "-apple-system",
+      "text": "AGLAIA"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.04,
+     "centerShare": 0.18,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f5f5f3",
+     "bodyBgHsl": {
+      "h": 60,
+      "s": 0.09,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#e9eae8",
+       "top": 1106,
+       "hsl": {
+        "h": 90,
+        "s": 0.05,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#f5f5f3",
+       "top": 2143,
+       "hsl": {
+        "h": 60,
+        "s": 0.09,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#171816",
+       "top": 3731,
+       "hsl": {
+        "h": 90,
+        "s": 0.04,
+        "l": 0.09
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#171816",
+       "share": 0.59
+      },
+      {
+       "color": "#62645d",
+       "share": 0.23
+      },
+      {
+       "color": "#f5f5f3",
+       "share": 0.13
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.05
+      }
+     ],
+     "button": {
+      "bg": "#171816",
+      "hsl": {
+       "h": 90,
+       "s": 0.04,
+       "l": 0.09
+      },
+      "fg": "#f5f5f3"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 1,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "继续向下，看看它休息的样子 ↓"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "svg",
+      "ratio": 0.29
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 78,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 4069,
+    "margins": {
+     "left": 22,
+     "right": 22
+    },
+    "sections": [
+     {
+      "sel": "section#observe.observe",
+      "tag": "section",
+      "top": 0,
+      "height": 1106,
+      "words": 11,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "一条线，",
+       "size": 80,
+       "tag": "h1"
+      },
+      "left": 22,
+      "right": 119,
+      "textLeft": 22,
+      "textRight": 185,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#rest.rest",
+      "tag": "section",
+      "top": 1106,
+      "height": 1037,
+      "words": 10,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "看累了，",
+       "size": 64,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 22,
+      "textLeft": 22,
+      "textRight": 185,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#yarn.yarn",
+      "tag": "section",
+      "top": 2143,
+      "height": 1587,
+      "words": 5,
+      "media": 1,
+      "middle": 144,
+      "heading": {
+       "text": "故事的末尾，",
+       "size": 58,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 22,
+      "textLeft": 22,
+      "textRight": 22,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 3731,
+      "height": 339,
+      "words": 4,
+      "media": 0,
+      "middle": 28,
+      "heading": {
+       "text": "AGLAIA",
+       "size": 192,
+       "tag": "a"
+      },
+      "left": 22,
+      "right": 50,
+      "textLeft": 22,
+      "textRight": 50,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "一条线， 看见设计。",
+      "size": 80,
+      "top": 118,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 22,
+      "n": 6
+     }
+    ],
+    "leftBlocks": 6,
+    "bodySize": 17,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.6,
+    0.89,
+    0.37,
+    0.65
+   ],
+   "motion": {
+    "elements": 20,
+    "css": 3,
+    "transitions": 11,
+    "scripted": 6,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 3288,
+     "screens": 3.9,
+     "words": 35,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 3,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "一条线， 看见设计。",
+     "words": 2,
+     "chars": 10,
+     "lines": 2,
+     "size": 66.3,
+     "vw": 17,
+     "font": "-apple-system",
+     "weight": 560,
+     "tracking": -0.065,
+     "leading": 0.99,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.89,
+     "top": 118,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "一条线， 看见设计。",
+     "words": 2,
+     "lines": 2,
+     "size": 66.3,
+     "font": "-apple-system"
+    },
+    "headings": [
+     {
+      "text": "一条线， 看见设计。",
+      "words": 2,
+      "chars": 10,
+      "lines": 2,
+      "size": 66.3,
+      "vw": 17,
+      "font": "-apple-system",
+      "weight": 560,
+      "tracking": -0.065,
+      "leading": 0.99,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 118,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "看累了， 就蜷成一团。",
+      "words": 2,
+      "chars": 11,
+      "lines": 2,
+      "size": 50.7,
+      "vw": 13,
+      "font": "-apple-system",
+      "weight": 560,
+      "tracking": -0.065,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 1043,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "故事的末尾， 变成一团线。",
+      "words": 2,
+      "chars": 13,
+      "lines": 2,
+      "size": 44.9,
+      "vw": 11.5,
+      "font": "-apple-system",
+      "weight": 560,
+      "tracking": -0.065,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 1775,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "AGLAIA",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 97.5,
+      "vw": 25,
+      "font": "-apple-system",
+      "weight": 650,
+      "tracking": -0.075,
+      "leading": 0.8,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 3119,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 4,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "-apple-system",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      21,
+      45,
+      51,
+      66,
+      98
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 97.5,
+      "vw": 25,
+      "font": "-apple-system",
+      "text": "AGLAIA"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.04,
+     "centerShare": 0.19,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f5f5f3",
+     "bodyBgHsl": {
+      "h": 60,
+      "s": 0.09,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#e9eae8",
+       "top": 959,
+       "hsl": {
+        "h": 90,
+        "s": 0.05,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#f5f5f3",
+       "top": 1717,
+       "hsl": {
+        "h": 60,
+        "s": 0.09,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#171816",
+       "top": 3025,
+       "hsl": {
+        "h": 90,
+        "s": 0.04,
+        "l": 0.09
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#171816",
+       "share": 0.57
+      },
+      {
+       "color": "#62645d",
+       "share": 0.24
+      },
+      {
+       "color": "#f5f5f3",
+       "share": 0.13
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.05
+      }
+     ],
+     "button": {
+      "bg": "#171816",
+      "hsl": {
+       "h": 90,
+       "s": 0.04,
+       "l": 0.09
+      },
+      "fg": "#f5f5f3"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 1,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "继续向下，看看它休息的样子 ↓"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "svg",
+      "ratio": 0.28
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 78,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 3288,
+    "margins": {
+     "left": 22,
+     "right": 22
+    },
+    "sections": [
+     {
+      "sel": "section#observe.observe",
+      "tag": "section",
+      "top": 0,
+      "height": 959,
+      "words": 11,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "一条线，",
+       "size": 66,
+       "tag": "h1"
+      },
+      "left": 22,
+      "right": 22,
+      "textLeft": 22,
+      "textRight": 28,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#rest.rest",
+      "tag": "section",
+      "top": 959,
+      "height": 758,
+      "words": 10,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "看累了，",
+       "size": 51,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 22,
+      "textLeft": 22,
+      "textRight": 28,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#yarn.yarn",
+      "tag": "section",
+      "top": 1717,
+      "height": 1308,
+      "words": 5,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "故事的末尾，",
+       "size": 45,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 22,
+      "textLeft": 22,
+      "textRight": 22,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 3025,
+      "height": 263,
+      "words": 4,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "AGLAIA",
+       "size": 98,
+       "tag": "a"
+      },
+      "left": 22,
+      "right": 50,
+      "textLeft": 22,
+      "textRight": 50,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "一条线， 看见设计。",
+      "size": 66,
+      "top": 118,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 22,
+      "n": 6
+     }
+    ],
+    "leftBlocks": 6,
+    "bodySize": 17,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "11 different font sizes (13, 14, 15, 16, 17, 18, 23, 68, 75, 94, 317).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "name-only-title",
+   "width": 768,
+   "message": "The h1 is a bare name (\"一条线， 看见设计。\") and nothing else on the first screen says what this is.",
+   "fix": "Keep the name if it leads, and give the line under it (18px or more) the plain words: what it is, for whom, where or when. In the study of 97 Sites of the Day, first screens that named nothing lost usability and content points.",
+   "alsoAt": [
+    390
+   ]
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/prototypes/aglaia-cat/.taste-skill/round-2/desktop-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/prototypes/aglaia-cat/.taste-skill/round-2/desktop-page-01.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/prototypes/aglaia-cat/.taste-skill/round-2/desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/prototypes/aglaia-cat/.taste-skill/round-2/tablet-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/prototypes/aglaia-cat/.taste-skill/round-2/tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/prototypes/aglaia-cat/.taste-skill/round-2/mobile-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/prototypes/aglaia-cat/.taste-skill/round-2/mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

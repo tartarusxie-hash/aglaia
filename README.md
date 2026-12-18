@@ -68,3 +68,21 @@ dist/
 ## 投稿
 
 正式上线后才开放 GitHub PR 投稿（先打基础，再拓展）。投稿须按 `docs/schema.md` 的入库 checklist 打标签并附许可元数据。
+
+## 生产部署门禁
+
+生产发布统一使用：
+
+```bash
+npm run deploy
+```
+
+该命令会依次运行源码与 Worker 测试、门禁自测和正式构建，然后先发布到 Cloudflare Pages 候选环境。候选环境必须通过 20 项上线验收，才会继续发布 `main`；正式发布后会再对 `https://aglaia.design` 执行一次相同复检。任一阶段失败都会以非零退出码结束，候选验收失败时不会执行正式发布。
+
+单独复检当前正式站点：
+
+```bash
+npm run qa:launch
+```
+
+每次报告包含 `ok`、`checks`、`failures` 和原始检测数据，保存在 `qa/launch-audit/report.json`，历史快照保存在对应输出目录的 `history/`。部署流程的候选与正式报告分别归档到 `qa/deploy-gate/<时间>/preview/` 和 `production/`。审计不会创建账号或提交网站生成任务。

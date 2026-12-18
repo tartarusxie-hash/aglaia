@@ -1,0 +1,144 @@
+---
+import Base from "../layouts/Base.astro";
+import { lp, type Lang } from "../lib/i18n";
+import { REFERENCES, referenceHref, referenceText, variablePrompt, type ReferenceEntry } from "../lib/references";
+
+interface Props { lang: Lang; item: ReferenceEntry }
+const { lang, item } = Astro.props;
+const en = lang === "en";
+const index = REFERENCES.findIndex((entry) => entry.id === item.id);
+const previous = REFERENCES[(index - 1 + REFERENCES.length) % REFERENCES.length];
+const next = REFERENCES[(index + 1) % REFERENCES.length];
+const prompt = variablePrompt(lang);
+---
+<Base
+  lang={lang}
+  title={`${item.name} · ${en ? "Design research" : "设计研究"}`}
+  description={referenceText(item, lang, "lesson")}
+  current="references"
+>
+  <article class="reference-page">
+    <header class="reference-hero">
+      <div class="reference-title-block">
+        <h1>{item.name}</h1>
+        <p>{referenceText(item, lang, "lesson")}</p>
+        <a class="reference-back" href={`${lp(lang, "/")}#reference-wall`}>{en ? "Back to the reference index" : "返回参考站索引"}</a>
+      </div>
+      <dl class="reference-facts">
+        <div><dt>{en ? "Industry" : "行业"}</dt><dd>{referenceText(item, lang, "industry")}</dd></div>
+        <div><dt>{en ? "Design cues" : "风格线索"}</dt><dd>{referenceText(item, lang, "style")}</dd></div>
+        <div><dt>{en ? "Curation" : "策展层级"}</dt><dd>{item.core ? (en ? "Core reference" : "核心参考站") : (en ? "Editorial selection" : "首页编辑策展")}</dd></div>
+        <div><dt>{en ? "Public scope" : "公开范围"}</dt><dd>{en ? "Summary and variable prompt" : "设计规律摘要与变量 Prompt"}</dd></div>
+      </dl>
+    </header>
+
+    <section class="reference-principle" aria-labelledby="principle-title">
+      <div>
+        <h2 id="principle-title">{en ? "The transferable principle" : "可以迁移的设计规律"}</h2>
+        <p>{referenceText(item, lang, "lesson")}</p>
+      </div>
+      <div class="principle-specimen" aria-label={en ? "Abstract principle map, not a reference-site screenshot" : "抽象规律图，不是参考站截图"}>
+        <strong>{en ? "Observe. Extract. Adapt." : "观察。提炼。转译。"}</strong>
+        <p>{referenceText(item, lang, "style")}</p>
+      </div>
+    </section>
+
+    <section class="reference-scope" aria-labelledby="scope-title">
+      <h2 id="scope-title">{en ? "What this page contains" : "本页研究范围"}</h2>
+      <p>{en
+        ? "This page publishes the editorial summary currently available on Aglaia. Deep page-structure, component and motion analysis is not yet public for this reference, so those layers are not simulated here."
+        : "本页公开的是阿格莱亚当前已有的编辑策展摘要。该参考站的逐页结构、组件与动效深拆尚未公开，因此这里不会用推测内容补出这些研究层。"}</p>
+    </section>
+
+    <section class="reference-prompt" aria-labelledby="reference-prompt-title">
+      <div class="reference-prompt-copy">
+        <h2 id="reference-prompt-title">{en ? "Take the method, not the surface" : "带走方法，而不是表面"}</h2>
+        <p>{en ? "Replace every variable with your own content. Keep the complete boundary attached when handing this prompt to an AI." : "把变量替换成你自己的内容，交给 AI 时保留完整的边界说明。"}</p>
+        <button id="reference-copy-prompt" type="button" data-copied={en ? "Copied" : "已复制"} data-original={en ? "Copy variable prompt" : "复制变量 Prompt"}>{en ? "Copy variable prompt" : "复制变量 Prompt"}</button>
+        <p id="reference-copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+      <pre><code id="reference-prompt-code">{prompt}</code></pre>
+    </section>
+
+    <nav class="reference-pagination" aria-label={en ? "More editorial references" : "更多策展参考站"}>
+      <a href={referenceHref(lang, previous.id)}><span>{en ? "Previous" : "上一个"}</span>{previous.name}</a>
+      <a href={referenceHref(lang, next.id)}><span>{en ? "Next" : "下一个"}</span>{next.name}</a>
+    </nav>
+  </article>
+
+  <style>
+    :global(body.board-theme) { --color-background: #ebe5e3; --color-surface: #e1dad7; --color-surface-subtle: #d7ceca; --color-ink-primary: #2b2622; --color-ink-secondary: #5a514d; --color-ink-muted: #5a514d; --color-primary: #0f7d45; --color-focus: #0f7d45; }
+    .reference-page { color: #2b2622; background: #ebe5e3; font-family: "Stack Sans Text", "Inter Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    .reference-page h1, .reference-page h2, .reference-page p, .reference-page dl, .reference-page dd { margin: 0; }
+    .reference-page h1, .reference-page h2 { font-family: "Stack Sans Headline", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; font-weight: 300; }
+    .reference-hero, .reference-principle, .reference-prompt, .reference-pagination { width: calc(100% - 24px); max-width: 1440px; margin-inline: auto; }
+    .reference-hero { display: grid; grid-template-columns: minmax(0, 8fr) minmax(280px, 4fr); gap: 8px; padding-block: 12px; }
+    .reference-title-block, .reference-facts { min-height: 430px; background: #e1dad7; }
+    .reference-title-block { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 4vw, 56px); }
+    .reference-title-block h1 { max-width: 100%; font-size: clamp(56px, 9vw, 132px); font-weight: 400; letter-spacing: -0.055em; line-height: 0.95; overflow-wrap: anywhere; }
+    .reference-title-block > p { max-width: 650px; margin-top: 32px !important; font-size: clamp(19px, 2vw, 26px); line-height: 1.5; }
+    .reference-back { width: fit-content; margin-top: 32px; color: #0a6638; font-weight: 600; text-underline-offset: 5px; }
+    .reference-facts { display: grid; grid-template-rows: repeat(4, 1fr); padding: 24px; }
+    .reference-facts div { display: flex; flex-direction: column; justify-content: center; padding: 18px; background: #ebe5e3; }
+    .reference-facts div + div { margin-top: 8px; }
+    .reference-facts dt { color: #5a514d; font-size: 14px; }
+    .reference-facts dd { margin-top: 8px; font-size: 18px; font-weight: 500; }
+    .reference-principle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-block: clamp(96px, 12vw, 168px) 12px; }
+    .reference-principle > div { min-height: 400px; padding: clamp(24px, 4vw, 48px); background: #d7ceca; }
+    .reference-principle h2, .reference-scope h2, .reference-prompt h2 { max-width: 680px; font-size: clamp(32px, 4vw, 56px); font-weight: 400; letter-spacing: -0.035em; line-height: 1.08; }
+    .reference-principle > div > p { max-width: 520px; margin-top: 40px !important; font-size: 20px; line-height: 1.6; }
+    .principle-specimen { display: flex; flex-direction: column; justify-content: center; gap: 32px; background: #2b2622 !important; color: #f4efed; }
+    .principle-specimen strong { max-width: 560px; font-size: clamp(40px, 5vw, 76px); font-weight: 400; letter-spacing: -0.05em; line-height: 1; }
+    .principle-specimen p { color: #c7bfbb; font-size: 15px; }
+    .reference-scope { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; width: calc(100% - 24px); max-width: 1440px; margin: 0 auto; padding: clamp(80px, 10vw, 144px) clamp(24px, 4vw, 48px); }
+    .reference-scope p { max-width: 600px; font-size: 18px; line-height: 1.75; }
+    .reference-prompt { display: grid; grid-template-columns: 5fr 7fr; gap: 8px; padding-bottom: 12px; }
+    .reference-prompt-copy, .reference-prompt pre { min-height: 440px; padding: clamp(24px, 4vw, 48px); }
+    .reference-prompt-copy { background: #0f7d45; color: #fff; }
+    .reference-prompt-copy p { max-width: 480px; margin-top: 24px !important; font-size: 17px; line-height: 1.7; }
+    .reference-prompt-copy button { min-height: 48px; margin-top: 40px; padding: 12px 20px; border: 0; border-radius: 0; background: #fff; color: #0a5c33; font-weight: 600; cursor: pointer; }
+    .reference-prompt-copy .copy-status { min-height: 26px; margin-top: 12px !important; font-size: 14px; }
+    .reference-prompt pre { display: flex; align-items: center; margin: 0; overflow-x: auto; background: #2b2622; color: #f4efed; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .reference-prompt code { font-family: "JetBrains Mono", monospace; font-size: 14px; line-height: 1.8; }
+    .reference-pagination { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-block: clamp(80px, 10vw, 144px) 12px; }
+    .reference-pagination a { display: flex; min-height: 160px; flex-direction: column; justify-content: space-between; padding: 24px; background: #e1dad7; color: #2b2622; font-size: 28px; text-decoration: none; }
+    .reference-pagination a:last-child { text-align: right; }
+    .reference-pagination a:hover { background: #d7ceca; }
+    .reference-pagination span { color: #5a514d; font-size: 14px; }
+    @media (max-width: 760px) {
+      .reference-hero, .reference-principle, .reference-scope, .reference-prompt { grid-template-columns: 1fr; }
+      .reference-title-block { min-height: 400px; }
+      .reference-facts { min-height: 0; grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 8px; }
+      .reference-facts div + div { margin-top: 0; }
+      .reference-principle { padding-top: 88px; }
+      .reference-principle > div { min-height: 330px; }
+      .reference-scope { gap: 28px; padding-block: 88px; }
+      .reference-prompt-copy, .reference-prompt pre { min-height: 360px; }
+      .reference-pagination a { min-height: 130px; font-size: 21px; }
+    }
+    @media (max-width: 420px) {
+      .reference-facts { grid-template-columns: 1fr; }
+      .reference-title-block h1 { font-size: 52px; }
+    }
+  </style>
+  <script>
+    const button = document.getElementById("reference-copy-prompt") as HTMLButtonElement | null;
+    const code = document.getElementById("reference-prompt-code");
+    const status = document.getElementById("reference-copy-status");
+    button?.addEventListener("click", async () => {
+      const text = code?.textContent || "";
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = button.dataset.copied || "Copied";
+      } catch {
+        const range = document.createRange();
+        if (code) range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        if (status) status.textContent = document.documentElement.lang === "en" ? "Prompt selected. Press ⌘/Ctrl+C." : "已选中 Prompt，请按 ⌘/Ctrl+C 复制。";
+      }
+      window.setTimeout(() => { button.textContent = button.dataset.original || "Copy"; }, 2400);
+    });
+  </script>
+</Base>

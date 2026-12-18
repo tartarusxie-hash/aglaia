@@ -1,118 +1,69 @@
 @import "./tokens.css";
+
+@font-face {
+  font-family: "Stack Sans Text";
+  src: url("/fonts/stack-sans-text-400.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Stack Sans Text";
+  src: url("/fonts/stack-sans-text-500.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+:root {
+  --color-background: #f7f4ed;
+  --color-surface: #fffdf8;
+  --color-surface-subtle: #eeeae1;
+  --color-ink-primary: #17233d;
+  --color-ink-secondary: #586174;
+  --color-ink-muted: #656e7f;
+  --color-primary: #06786c;
+  --color-on-primary: #ffffff;
+  --color-focus: #06786c;
+  --color-line: #dcd9d1;
+  --color-line-strong: #b8b8b2;
+  --font-family-sans: "Stack Sans Text", "Inter Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
+
+html { scroll-behavior: smooth; background: var(--color-background); }
 body {
+  margin: 0;
   background: var(--color-background);
   color: var(--color-ink-primary);
   font-family: var(--font-family-sans);
-  font-size: var(--font-size-body);
-  line-height: var(--font-lineHeight-body);
+  font-size: 16px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-.site-header {
-  background: var(--color-background);
-  background: color-mix(in srgb, var(--color-background) 94%, transparent);
-}
-::selection {
-  background: var(--color-ink-primary);
-  color: var(--color-background);
-}
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
+button, input, select, textarea { font: inherit; }
+input::placeholder, textarea::placeholder { color: var(--color-ink-muted); opacity: 1; }
+a, button, input, select { -webkit-tap-highlight-color: transparent; }
+::selection { background: #c6a65b; color: #17233d; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
 
-/* 内容正文（Markdown 渲染结果） */
-.prose-aglaia {
-  line-height: 1.8;
-  color: var(--color-ink-primary);
-}
-.prose-aglaia p {
-  margin: 0.9em 0;
-}
-.prose-aglaia h2 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  margin: 1.6em 0 0.6em;
-  line-height: 1.4;
-}
-.prose-aglaia h3 {
-  font-size: 1.12rem;
-  font-weight: 700;
-  margin: 1.3em 0 0.5em;
-}
-.prose-aglaia ul,
-.prose-aglaia ol {
-  margin: 0.8em 0;
-  padding-left: 1.4em;
-}
-.prose-aglaia ul {
-  list-style: disc;
-}
-.prose-aglaia ol {
-  list-style: decimal;
-}
-.prose-aglaia li {
-  margin: 0.3em 0;
-}
-.prose-aglaia code {
-  font-family: var(--font-family-mono);
-  font-size: 0.86em;
-  background: var(--color-surface-subtle);
-  border: 1px solid var(--color-line);
-  border-radius: 4px;
-  padding: 0.08em 0.35em;
-}
-.prose-aglaia pre {
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  padding: 1em 1.1em;
-  overflow-x: auto;
-  margin: 1em 0;
-}
-.prose-aglaia pre code {
-  background: none;
-  border: none;
-  padding: 0;
-}
-.prose-aglaia a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.prose-aglaia strong {
-  font-weight: 700;
-}
-.prose-aglaia table {
-  border-collapse: collapse;
-  margin: 1em 0;
-  font-size: 0.92rem;
-}
-.prose-aglaia th,
-.prose-aglaia td {
-  border: 1px solid var(--color-line);
-  padding: 0.45em 0.8em;
-  text-align: left;
-}
+.prose-aglaia { line-height: 1.8; color: var(--color-ink-primary); }
+.prose-aglaia p { margin: 0.9em 0; }
+.prose-aglaia h2 { margin: 1.8em 0 0.6em; font-size: 1.35rem; font-weight: 600; line-height: 1.4; }
+.prose-aglaia h3 { margin: 1.3em 0 0.5em; font-size: 1.12rem; font-weight: 600; }
+.prose-aglaia ul, .prose-aglaia ol { margin: 0.8em 0; padding-left: 1.4em; }
+.prose-aglaia ul { list-style: disc; }
+.prose-aglaia ol { list-style: decimal; }
+.prose-aglaia li { margin: 0.3em 0; }
+.prose-aglaia code { padding: 0.08em 0.35em; border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-surface-subtle); font-family: var(--font-family-mono); font-size: 0.86em; }
+.prose-aglaia pre { margin: 1em 0; padding: 1em 1.1em; overflow-x: auto; border: 1px solid var(--color-line); border-radius: 8px; background: var(--color-surface); }
+.prose-aglaia pre code { padding: 0; border: 0; background: none; }
+.prose-aglaia a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* 效果卡片：默认静态，悬停/点按才播放（规格 §3.3 卡片交互规则） */
-.fx-stage .fx-anim {
-  animation-play-state: paused !important;
-}
-.fx-card.is-playing .fx-anim,
-.fx-card:hover .fx-anim,
-.fx-card:focus-within .fx-anim {
-  animation-play-state: running !important;
-}
-.fx-card .fx-live {
-  transition: transform 0.35s var(--motion-easing-ease-out-expo), box-shadow 0.35s var(--motion-easing-ease-out-expo);
-}
-.fx-card.is-playing .fx-live,
-.fx-card:hover .fx-live {
-  transform: translateY(-2px);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

@@ -5,7 +5,7 @@
 // DDL 的权威来源是 worker/migrations/0001_init.sql，打包脚本把它内联
 // 成 migration-sql.js（单元测试钉住两者一致）。
 
-import { MIGRATION_SQL } from "./migration-sql.js";
+import { MIGRATION_SQL, QUEUE_MIGRATION_SQL } from "./migration-sql.js";
 
 // ---- 官方账号（role=official）----
 // 昵称「阿格莱亚」，邮箱 official@aglaia.design 是占位（v1 不发邮件）。
@@ -45,6 +45,37 @@ export function splitMigrationStatements(sql) {
 // 每个 isolate 只迁移一次；失败时清掉缓存，下个请求重试。
 let migratePromise = null;
 
+const STUDIO_QUEUE_COLUMNS = [
+  ["stage", "TEXT NOT NULL DEFAULT 'queued'"],
+  ["parent_id", "TEXT"],
+  ["root_id", "TEXT"],
+  ["version", "INTEGER NOT NULL DEFAULT 1"],
+  ["revision_instruction", "TEXT NOT NULL DEFAULT ''"],
+  ["direction_json", "TEXT NOT NULL DEFAULT '{}'"],
+  ["idempotency_key_hash", "TEXT"],
+  ["draft_id", "TEXT"],
+  ["attempts", "INTEGER NOT NULL DEFAULT 0"],
+  ["queued_at", "INTEGER"],
+  ["started_at", "INTEGER"],
+  ["updated_at", "INTEGER"],
+];
+
+async function ensureStudioQueueMigration(db) {
+  const { results } = await db.prepare("PRAGMA table_info(generation_runs)").all();
+  const existing = new Set((results || []).map((column) => column.name));
+  for (const [name, definition] of STUDIO_QUEUE_COLUMNS) {
+    if (!existing.has(name)) await db.prepare(`ALTER TABLE generation_runs ADD COLUMN ${name} ${definition}`).run();
+  }
+  for (const stmt of splitMigrationStatements(QUEUE_MIGRATION_SQL)) await db.prepare(stmt).run();
+  await db.prepare("UPDATE generation_runs SET root_id = id WHERE root_id IS NULL OR root_id = ''").run();
+  await db.prepare(`UPDATE generation_runs SET
+    queued_at = COALESCE(queued_at, created_at),
+    updated_at = COALESCE(updated_at, created_at),
+    stage = CASE WHEN status = 'pending' THEN COALESCE(NULLIF(stage, ''), 'queued') ELSE 'completed' END`).run();
+  await db.prepare("INSERT INTO schema_migrations (version, applied_at) VALUES (?, ?) ON CONFLICT(version) DO NOTHING")
+    .bind("studio_queue_v2", Math.floor(Date.now() / 1000)).run();
+}
+
 export async function ensureDb(env) {
   if (!env.DB) return false;
   if (!migratePromise) {
@@ -52,6 +83,7 @@ export async function ensureDb(env) {
       for (const stmt of splitMigrationStatements(MIGRATION_SQL)) {
         await env.DB.prepare(stmt).run();
       }
+      await ensureStudioQueueMigration(env.DB);
       const now = Math.floor(Date.now() / 1000);
       await env.DB.prepare(OFFICIAL_SEED_SQL)
         .bind(

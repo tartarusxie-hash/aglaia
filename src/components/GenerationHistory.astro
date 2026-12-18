@@ -1,0 +1,159 @@
+---
+import type { Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+---
+<details class="generation-history" aria-labelledby="history-heading" data-generation-history>
+  <summary class="history-heading">
+    <div>
+      <span class="table-label">HISTORY / {en ? "DRAFTS & VERSIONS" : "草稿与版本"}</span>
+      <h2 id="history-heading">{en ? "Your drafts and generated versions" : "你的草稿与生成版本"}</h2>
+    </div>
+    <span class="history-toggle" data-history-toggle>{en ? "View history" : "查看历史记录"}</span>
+  </summary>
+  <div class="history-body">
+    <div class="history-tools">
+      <p class="history-status table-status" role="status" aria-live="polite" data-history-status>{en ? "Sign in to restore drafts and generation tasks." : "登录后可恢复草稿与生成任务。"}</p>
+      <label>{en ? "Show" : "筛选"}
+        <select data-history-filter>
+          <option value="all">{en ? "All records" : "全部记录"}</option>
+          <option value="draft">{en ? "Unsubmitted drafts" : "未提交草稿"}</option>
+          <option value="active">{en ? "Queued / running" : "排队 / 运行中"}</option>
+          <option value="failed">{en ? "Failed" : "失败"}</option>
+          <option value="completed">{en ? "Completed" : "已完成"}</option>
+        </select>
+      </label>
+    </div>
+    <div class="history-columns" aria-hidden="true">
+      <span>{en ? "Project" : "项目"}</span>
+      <span>{en ? "Updated" : "更新时间"}</span>
+      <span>{en ? "Status" : "状态"}</span>
+      <span>{en ? "Action" : "操作"}</span>
+    </div>
+    <ol class="history-list" data-history-list>
+      <li class="history-empty">{en ? "No records yet." : "还没有历史记录。"}</li>
+    </ol>
+  </div>
+</details>
+<style is:inline>
+  .generation-history { border-top: 1px solid #17233d; }
+  .history-heading { display: flex; min-height: 132px; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px; list-style: none; cursor: pointer; }
+  .history-heading::-webkit-details-marker { display: none; }
+  .history-heading::marker { display: none; content: ""; }
+  .history-heading h2 { max-width: 750px; margin: 0; font-size: clamp(26px, 3vw, 38px); font-weight: 500; letter-spacing: -.04em; }
+  .history-heading:focus-visible { outline: 2px solid #06786c; outline-offset: -4px; }
+  .history-toggle { display: inline-flex; min-width: 164px; min-height: 46px; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 18px; border: 1px solid #17233d; color: #17233d; font-size: 14px; font-weight: 500; transition: background-color 160ms ease-out, color 160ms ease-out; }
+  .history-toggle::after { content: "+"; font-size: 20px; font-weight: 400; line-height: 1; }
+  .generation-history[open] .history-toggle::after { content: "−"; }
+  .history-heading:hover .history-toggle, .generation-history[open] .history-toggle { background: #17233d; color: #fff; }
+  .history-body { border-top: 1px solid #17233d; }
+  .history-tools { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 32px; border-bottom: 1px solid #17233d; }
+  .history-status { margin: 0; }
+  .history-tools label { display: flex; flex-shrink: 0; align-items: center; gap: 12px; color: #656e7f; font-size: 12px; }
+  .history-tools select { min-width: 160px; min-height: 44px; padding: 6px 0; border: 0; border-bottom: 1px solid #737a87; border-radius: 0; background: transparent; color: #17233d; cursor: pointer; }
+  .history-columns, .history-item { display: grid; grid-template-columns: minmax(0, 1fr) 190px 130px 132px; align-items: center; gap: 24px; padding-inline: 32px; }
+  .history-columns { min-height: 44px; border-bottom: 1px solid #17233d; color: #656e7f; font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+  .history-columns span:last-child { text-align: right; }
+  .history-list { margin: 0; padding: 0; list-style: none; }
+  .history-empty { padding: 28px 32px; color: #656e7f; font-size: 14px; }
+  .history-item { min-height: 88px; padding-block: 18px; border-bottom: 1px solid #17233d; }
+  .history-item:last-child { border-bottom: 0; }
+  .history-item h3 { margin: 0; overflow-wrap: anywhere; font-size: 17px; font-weight: 500; line-height: 1.45; }
+  .history-item p { margin: 5px 0 0; color: #656e7f; font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.6; }
+  .history-date { color: #465168; font-family: "JetBrains Mono", monospace; font-size: 11px; line-height: 1.6; }
+  .history-state { color: #465168; font-size: 13px; }
+  .history-state.active { color: #06786c; }
+  .history-state.failed { color: #913b32; }
+  .history-open { width: 100%; min-width: 112px; gap: 16px; }
+  @media (max-width: 760px) {
+    .history-heading { min-height: 116px; align-items: flex-start; flex-direction: column; gap: 20px; padding: 24px 22px; }
+    .history-toggle { width: 100%; }
+    .history-tools { align-items: stretch; flex-direction: column; gap: 12px; padding: 18px 22px; }
+    .history-tools label { align-items: flex-start; flex-direction: column; gap: 4px; }
+    .history-tools select { width: 100%; }
+    .history-columns { display: none; }
+    .history-item { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; min-height: 0; padding: 20px 22px; }
+    .history-project { grid-column: 1; grid-row: 1; }
+    .history-date { grid-column: 1; grid-row: 2; }
+    .history-state { grid-column: 1; grid-row: 3; }
+    .history-open { grid-column: 2; grid-row: 1 / 4; align-self: center; width: auto; }
+    .history-empty { padding: 24px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .history-toggle { transition: none; } }
+</style>
+<script>
+  import { getMe } from "../lib/account-client";
+  import { studioClient, announce, type HistoryItem } from "../lib/studio-client";
+  const en = document.documentElement.lang === "en";
+  const root = document.querySelector<HTMLDetailsElement>("[data-generation-history]")!;
+  const toggle = document.querySelector<HTMLElement>("[data-history-toggle]")!;
+  const list = document.querySelector<HTMLOListElement>("[data-history-list]")!;
+  const filter = document.querySelector<HTMLSelectElement>("[data-history-filter]")!;
+  const status = document.querySelector<HTMLElement>("[data-history-status]")!;
+  let signedIn = false;
+  let loading = false;
+  let dirty = false;
+  let firstLoad = true;
+  const stateNames: Record<string, string> = en
+    ? { draft: "Unsubmitted draft", queued: "Queued", running: "Running", failed: "Failed", succeeded: "Completed" }
+    : { draft: "未提交草稿", queued: "排队中", running: "正在生成", failed: "生成失败", succeeded: "已完成" };
+  function time(value: string) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "" : date.toLocaleString(en ? "en-US" : "zh-CN", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+  root.addEventListener("toggle", () => {
+    toggle.textContent = root.open ? (en ? "Hide history" : "收起历史记录") : (en ? "View history" : "查看历史记录");
+  });
+  function render(items: HistoryItem[]) {
+    list.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement("li"); empty.className = "history-empty"; empty.textContent = en ? "No records in this view." : "这个分类下暂时没有记录。"; list.append(empty); return;
+    }
+    for (const item of items) {
+      const row = document.createElement("li"); row.className = "history-item";
+      const content = document.createElement("div"); content.className = "history-project";
+      const heading = document.createElement("h3"); heading.textContent = item.title;
+      const meta = document.createElement("p");
+      const dateValue = item.kind === "draft" ? item.updated_at : item.generation.updated_at;
+      meta.textContent = item.kind === "generation" ? `${en ? "Version" : "版本"} ${item.generation.version}` : (en ? "Draft" : "草稿");
+      content.append(heading, meta);
+      const date = document.createElement("time"); date.className = "history-date"; date.dateTime = dateValue; date.textContent = time(dateValue);
+      const state = document.createElement("span"); state.className = `history-state ${["queued", "running"].includes(item.status) ? "active" : item.status === "failed" ? "failed" : ""}`;
+      state.textContent = stateNames[item.status] || item.status;
+      const open = document.createElement("button"); open.type = "button"; open.className = "table-button history-open";
+      const label = document.createElement("span"); label.textContent = en ? "Open" : "打开";
+      const arrow = document.createElement("span"); arrow.setAttribute("aria-hidden", "true"); arrow.textContent = "→";
+      open.append(label, arrow);
+      open.setAttribute("aria-label", `${en ? "Open" : "打开"} ${item.title}`);
+      open.addEventListener("click", () => {
+        if (item.kind === "draft") announce("aglaia:draft-open", { draft: item });
+        else announce("aglaia:generation-open", { generation: item.generation });
+      });
+      row.append(content, date, state, open); list.append(row);
+    }
+  }
+  async function load() {
+    if (!signedIn) return;
+    if (loading) { dirty = true; return; }
+    loading = true;
+    try {
+      const { items } = await studioClient.history(filter.value);
+      render(items);
+      status.textContent = en ? "Drafts and task states are stored on the server." : "草稿与任务状态均已保存在服务端。";
+      status.className = "table-status";
+      if (firstLoad && filter.value === "all") announce("aglaia:history-loaded", { items });
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : (en ? "Unable to load history." : "历史记录读取失败。");
+      status.className = "table-status error";
+    } finally {
+      loading = false; firstLoad = false;
+      if (dirty) { dirty = false; load(); }
+    }
+  }
+  filter.addEventListener("change", load);
+  document.addEventListener("aglaia:history-refresh", load);
+  getMe().then(() => { signedIn = true; load(); }).catch(() => {
+    status.textContent = en ? "Sign in to restore drafts and generation tasks." : "登录后可恢复草稿与生成任务。";
+  });
+</script>

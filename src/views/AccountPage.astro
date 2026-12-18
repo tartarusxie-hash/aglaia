@@ -1,400 +1,123 @@
 ---
 import Base from "../layouts/Base.astro";
-import AvatarPicker from "../components/AvatarPicker.astro";
-import { DEFAULT_AVATAR_ID } from "../lib/avatars.mjs";
-import { dict, lp, type Lang } from "../lib/i18n";
-
+import StudioAdmin from "../components/StudioAdmin.astro";
+import { lp, type Lang } from "../lib/i18n";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const d = dict(lang);
-const a = d.account;
 const en = lang === "en";
-const settingsHref = lp(lang, "/account/settings");
-// 表单字段统一样式（沿用搜索框的输入样式）
-const inputCls = "w-full rounded-md border border-linestrong bg-surface px-3.5 py-2.5 text-[15px] placeholder:text-muted";
-const labelCls = "mb-1.5 block text-sm font-medium";
-const errCls = "mt-1 hidden text-sm text-red-600";
-const btnCls = "w-full rounded-md bg-primary px-4 py-2.5 font-semibold text-onprimary transition-opacity hover:opacity-90 disabled:opacity-50";
-const tabs = [
-  { key: "posts", label: a.tabPosts, empty: a.emptyPosts },
-  { key: "likes", label: a.tabLikes, empty: a.emptyLikes },
-  { key: "favorites", label: a.tabFavorites, empty: a.emptyFavorites },
-  { key: "following", label: a.tabFollowing, empty: a.emptyFollowing },
-  { key: "followers", label: a.tabFollowers, empty: a.emptyFollowers },
-] as const;
 ---
+<Base lang={lang} title={en ? "Account" : "账号"} description={en ? "Manage your Aglaia account, workspace access and MCP connection status." : "管理阿格莱亚账号、工作台使用和 MCP 接入状态。"} current="account" noindex>
+  <div class="table-shell">
+    <header class="table-heading"><p class="table-eyebrow">ACCOUNT / ACCESS</p><h1>{en ? "One account. Your work, connected." : "一个账号，连接你的工作。"}</h1><p>{en ? "Use the workspace, follow real generation activity, and connect the public read-only MCP." : "使用工作台，查看真实生成状态，并接入公开只读 MCP。"}</p></header>
+    <div id="account-loading" class="loading-state" role="status">{en ? "Checking account status…" : "正在检查账号状态…"}</div>
+    <noscript><p class="service-note">{en ? "Enable JavaScript to use account features." : "请开启 JavaScript 后使用账号功能。"}</p></noscript>
 
-<Base lang={lang} title={en ? "Account" : "账号"} description={en ? "Log in or sign up for an Aglaia account." : "登录或注册阿格莱亚账号。"} current="account">
-  <!-- 加载态：先请求 /api/auth/me 再决定显示登录/注册还是个人页 -->
-  <div id="account-loading" class="mx-auto max-w-xl px-4 pt-24 pb-16 text-center sm:px-6">
-    <p class="text-muted">{a.loading}</p>
-  </div>
-  <noscript>
-    <div class="mx-auto max-w-xl px-4 pt-24 pb-16 text-center sm:px-6">
-      <p class="text-muted">{en ? "Please enable JavaScript to use your account." : "请开启 JavaScript 后使用账号功能。"}</p>
-    </div>
-  </noscript>
-
-  <!-- 未登录：登录 / 注册 -->
-  <div id="account-auth" class="mx-auto hidden max-w-md px-4 pt-14 pb-16 sm:px-6 sm:pt-20">
-    <div class="rounded-xl border border-line bg-surface p-6 sm:p-8">
-      <div class="flex gap-6 border-b border-line" role="tablist">
-        <button id="tab-login" type="button" role="tab" class="-mb-px border-b-2 border-ink px-1 pb-3 font-semibold">{a.loginTab}</button>
-        <button id="tab-register" type="button" role="tab" class="-mb-px border-b-2 border-transparent px-1 pb-3 text-ink2">{a.signupTab}</button>
+    <section id="account-auth" class="continuous-table" hidden aria-label={en ? "Log in or register" : "登录或注册"}>
+      <div class="table-row">
+        <div class="table-cell"><span class="table-label">WELCOME / AGLAIA</span><h2>{en ? "Log in or create an account." : "登录或创建账号。"}</h2><p>{en ? "An account is required for real website generation. Your password is never returned to the browser." : "真实网站生成需要登录。密码不会返回浏览器。"}</p></div>
+        <div class="table-cell auth-box">
+          <div class="auth-tabs" role="tablist" aria-label={en ? "Account action" : "账号操作"}><button id="tab-login" type="button" role="tab" aria-selected="true">{en ? "Log in" : "登录"}</button><button id="tab-register" type="button" role="tab" aria-selected="false">{en ? "Register" : "注册"}</button></div>
+          <p id="auth-alert" class="auth-alert" role="alert" hidden></p>
+          <form id="form-login" class="auth-form" novalidate>
+            <label>{en ? "Email" : "邮箱"}<input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" /></label>
+            <label>{en ? "Password" : "密码"}<input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required /></label>
+            <button class="table-button" type="submit">{en ? "Log in" : "登录"}</button>
+          </form>
+          <form id="form-register" class="auth-form" novalidate hidden>
+            <label>{en ? "Nickname" : "昵称"}<input id="reg-nickname" name="nickname" type="text" autocomplete="nickname" maxlength="20" required /></label>
+            <label>{en ? "Email" : "邮箱"}<input id="reg-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" /></label>
+            <label>{en ? "Password" : "密码"}<input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required /><small>{en ? "8–128 characters." : "8–128 位。"}</small></label>
+            <label>{en ? "Confirm password" : "确认密码"}<input id="reg-password-confirm" name="password_confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required /></label>
+            <button class="table-button" type="submit">{en ? "Create account" : "创建账号"}</button>
+          </form>
+        </div>
       </div>
+    </section>
 
-      <div id="auth-alert" role="alert" class="mt-5 hidden rounded-md border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"></div>
-
-      <!-- 登录 -->
-      <form id="form-login" class="mt-6 space-y-5" novalidate>
-        <div>
-          <label for="login-email" class={labelCls}>{a.email}</label>
-          <input id="login-email" name="email" type="email" autocomplete="email" placeholder={a.emailPlaceholder} class={inputCls} />
-          <p id="login-email-err" class={errCls}></p>
-        </div>
-        <div>
-          <label for="login-password" class={labelCls}>{a.password}</label>
-          <input id="login-password" name="password" type="password" autocomplete="current-password" class={inputCls} />
-          <p id="login-password-err" class={errCls}></p>
-        </div>
-        <button id="login-submit" type="submit" class={btnCls}>{a.loginBtn}</button>
-      </form>
-
-      <!-- 注册：只收昵称、头像、邮箱、密码、密码确认 -->
-      <form id="form-register" class="mt-6 hidden space-y-5" novalidate>
-        <div>
-          <label for="reg-nickname" class={labelCls}>{a.nickname}</label>
-          <input id="reg-nickname" name="nickname" type="text" autocomplete="nickname" maxlength="20" placeholder={a.nicknamePlaceholder} class={inputCls} />
-          <p id="reg-nickname-err" class={errCls}></p>
-        </div>
-        <div>
-          <span class={labelCls}>{a.avatar}</span>
-          <AvatarPicker lang={lang} prefix="reg" defaultPreset={DEFAULT_AVATAR_ID} />
-          <p id="reg-avatar-err" class={errCls}></p>
-        </div>
-        <div>
-          <label for="reg-email" class={labelCls}>{a.email}</label>
-          <input id="reg-email" name="email" type="email" autocomplete="email" placeholder={a.emailPlaceholder} class={inputCls} />
-          <p id="reg-email-err" class={errCls}></p>
-        </div>
-        <div>
-          <label for="reg-password" class={labelCls}>{a.password}</label>
-          <input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder={a.passwordPlaceholder} aria-describedby="reg-password-strength reg-password-err" class={inputCls} />
-          <p id="reg-password-strength" class="mt-1.5 text-xs text-muted">{en ? "Use at least 8 characters; a mix of letters, numbers and symbols is stronger." : "至少 8 位；混合字母、数字和符号会更安全。"}</p>
-          <p id="reg-password-err" class={errCls}></p>
-        </div>
-        <div>
-          <label for="reg-password-confirm" class={labelCls}>{a.passwordConfirm}</label>
-          <input id="reg-password-confirm" name="password_confirm" type="password" autocomplete="new-password" placeholder={a.passwordConfirmPlaceholder} class={inputCls} />
-          <p id="reg-password-confirm-err" class={errCls}></p>
-        </div>
-        <button id="register-submit" type="submit" class={btnCls}>{a.signupBtn}</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- 已登录：个人页。保留原版简洁布局，五个 tab 读取真实社区活动。 -->
-  <div id="account-profile" class="mx-auto hidden max-w-2xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16">
-    <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
-      <img id="profile-avatar" src="/brand/avatars/original.webp" alt="" width="96" height="96" class="h-24 w-24 shrink-0 rounded-full object-cover" />
-      <div class="min-w-0 flex-1">
-        <h1 id="profile-nickname" class="truncate text-2xl font-bold tracking-tight"></h1>
-        <p class="mt-1 text-sm text-muted"><span>{a.joined}</span> <span id="profile-joined"></span></p>
-        <p id="profile-bio" class="mt-3 leading-relaxed text-ink2"></p>
+    <section id="account-profile" class="continuous-table" hidden aria-label={en ? "Account details" : "账号详情"}>
+      <div class="table-row">
+        <div class="table-cell"><span class="table-label">{en ? "SIGNED IN" : "已登录"}</span><h2 id="profile-nickname"></h2><p id="profile-email"></p></div>
+        <div class="table-cell"><p>{en ? "Your workspace uses the same account session. Model calls are recorded only after a real request is submitted." : "工作台使用同一个账号会话。只有提交真实生成请求后，才会记录模型调用。"}</p><div class="table-actions"><a class="table-button" href={lp(lang, "/pick")}>{en ? "Open workspace" : "进入工作台"}<span aria-hidden="true">→</span></a><button id="profile-logout" class="table-button secondary" type="button">{en ? "Log out" : "退出登录"}</button></div></div>
       </div>
-      <a href={settingsHref} class="shrink-0 rounded-md border border-linestrong px-3.5 py-1.5 text-sm font-medium hover:bg-subtle">{a.settings}</a>
-    </div>
-
-    <div class="mt-8 grid grid-cols-3 gap-4 border-y border-line py-5">
-      <div><span class="font-mono text-xl" data-activity-count="posts">—</span><span class="ml-2 text-sm text-muted">{a.tabPosts}</span></div>
-      <div><span class="font-mono text-xl" data-activity-count="following">—</span><span class="ml-2 text-sm text-muted">{a.tabFollowing}</span></div>
-      <div><span class="font-mono text-xl" data-activity-count="followers">—</span><span class="ml-2 text-sm text-muted">{a.tabFollowers}</span></div>
-    </div>
-    <div class="mt-6 flex gap-1 overflow-x-auto border-b border-line" role="tablist" aria-label={en ? "Your activity" : "个人动态"}>
-      {tabs.map((t, i) => (
-        <button
-          type="button"
-          role="tab"
-          id={`profile-tab-${t.key}`}
-          aria-controls={`profile-panel-${t.key}`}
-          data-profile-tab={t.key}
-          aria-selected={i === 0 ? "true" : "false"}
-          tabindex={i === 0 ? "0" : "-1"}
-          class={`-mb-px min-h-11 shrink-0 border-b-2 px-3 py-2.5 text-sm sm:px-4 ${i === 0 ? "border-ink font-semibold" : "border-transparent text-ink2"}`}
-        >{t.label}</button>
-      ))}
-    </div>
-    {tabs.map((t, i) => (
-      <div id={`profile-panel-${t.key}`} role="tabpanel" aria-labelledby={`profile-tab-${t.key}`} data-profile-panel={t.key} data-empty={t.empty} class={i === 0 ? "py-8" : "hidden py-8"}>
-        <div data-activity-list={t.key}><p class="text-muted">{a.loading}</p></div>
+      <div class="access-grid">
+        <div><span>MCP ACCESS</span><strong>{en ? "Public read-only" : "公开只读"}</strong><p>{en ? "No token required. Connect any compatible AI client to the official remote endpoint." : "无需 Token。任何兼容的 AI 客户端都可以接入官方远程地址。"}</p></div>
+        <div><span>{en ? "MCP USAGE" : "MCP 用量"}</span><strong>{en ? "No personal meter" : "不计个人用量"}</strong><p>{en ? "Public recipe calls use anonymous security rate limits. Workspace generation remains recorded separately in your account." : "公开配方调用使用匿名安全限流；工作台生成仍在账号内单独记录。"}</p></div>
       </div>
-    ))}
+      <a class="connect-link" href={lp(lang, "/connect")}><span>{en ? "Read the MCP connection guide" : "查看 MCP 接入说明"}</span><span aria-hidden="true">→</span></a>
+    </section>
+    <StudioAdmin lang={lang} />
   </div>
-
+  <style>
+    .loading-state, .service-note { padding: 32px; border: 1px solid #17233d; color: #656e7f; font-size: 14px; }
+    .auth-tabs { display: flex; gap: 24px; border-bottom: 1px solid #17233d; }
+    .auth-tabs button { min-height: 44px; padding: 0 0 10px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #656e7f; cursor: pointer; }
+    .auth-tabs button[aria-selected="true"] { border-bottom-color: #17233d; color: #17233d; font-weight: 600; }
+    .auth-alert { margin: 16px 0 0; padding: 10px 12px; border-left: 2px solid #a44a3f; background: #f4e9e4; color: #823c34; font-size: 12px; }
+    .auth-form { margin-top: 20px; }
+    .auth-form label { display: block; margin-top: 14px; color: #465168; font-size: 12px; }
+    .auth-form input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 8px 0; border: 0; border-bottom: 1px solid #9b9b96; border-radius: 0; background: transparent; color: #17233d; font-size: 15px; }
+    .auth-form input:focus { border-bottom-color: #06786c; outline: 0; }
+    .auth-form input:focus-visible { outline: 2px solid #06786c; outline-offset: 3px; }
+    .auth-form small { display: block; margin-top: 4px; color: #656e7f; }
+    .auth-form > button { width: 100%; margin-top: 24px; }
+    .access-grid { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #17233d; }
+    .access-grid > div { padding: 28px 32px; }
+    .access-grid > div + div { border-left: 1px solid #17233d; }
+    .access-grid span { color: #656e7f; font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .08em; }
+    .access-grid strong { display: block; margin-top: 16px; font-size: 20px; font-weight: 500; }
+    .access-grid p { margin: 12px 0 0; color: #586174; font-size: 13px; }
+    .connect-link { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 32px; color: #17233d; font-size: 14px; font-weight: 500; text-decoration: none; }
+    .connect-link:hover { background: #17233d; color: #fff; }
+    @media (max-width: 760px) {
+      .access-grid { grid-template-columns: 1fr; }
+      .access-grid > div { padding: 24px 22px; }
+      .access-grid > div + div { border-top: 1px solid #17233d; border-left: 0; }
+      .connect-link { padding: 18px 22px; }
+    }
+  </style>
   <script>
-    import { ApiError, getMe, login, register, uploadAvatar, formatDate, initialAvatar, notifyAuthChanged } from "../lib/account-client";
-    import { initAvatarPicker } from "../lib/avatar-picker";
-    import { getActivity } from "../lib/community-client";
-    import { dict } from "../lib/i18n";
-
-    // 注意：不能用 define:vars 传文案——带 define:vars 的脚本会被 Astro 内联成经典脚本，无法使用 import。
-    // 文案直接从 i18n 字典取，语言跟 <html lang>（与 SearchPage 同一做法）。
-    const LANG = document.documentElement.lang === "en" ? "en" : "zh";
-    const STR = dict(LANG).account;
-
-    const $ = (id) => document.getElementById(id);
-    const loadingEl = $("account-loading");
-    const authEl = $("account-auth");
-    const profileEl = $("account-profile");
-    const alertEl = $("auth-alert");
-
-    const tabLoginBtn = $("tab-login");
-    const tabRegisterBtn = $("tab-register");
-    const loginForm = $("form-login");
-    const registerForm = $("form-register");
-
-    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    function showAlert(msg) {
-      alertEl.textContent = msg;
-      alertEl.classList.remove("hidden");
+    import { ApiError, getMe, login, register, logout, type User } from "../lib/account-client";
+    const en = document.documentElement.lang === "en";
+    const $ = (id: string) => document.getElementById(id)!;
+    const loading = $("account-loading"); const auth = $("account-auth"); const profile = $("account-profile"); const alert = $("auth-alert");
+    const loginForm = $("form-login") as HTMLFormElement; const registerForm = $("form-register") as HTMLFormElement;
+    const loginTab = $("tab-login") as HTMLButtonElement; const registerTab = $("tab-register") as HTMLButtonElement;
+    function showAlert(message: string) { alert.textContent = message; alert.hidden = !message; }
+    function showAuth() { loading.hidden = true; profile.hidden = true; auth.hidden = false; }
+    function showProfile(user: User) { $("profile-nickname").textContent = user.nickname; $("profile-email").textContent = user.email; loading.hidden = true; auth.hidden = true; profile.hidden = false; }
+    function switchTab(registerMode: boolean) {
+      loginTab.setAttribute("aria-selected", String(!registerMode)); registerTab.setAttribute("aria-selected", String(registerMode));
+      loginForm.hidden = registerMode; registerForm.hidden = !registerMode; showAlert("");
+      const url = new URL(location.href); url.searchParams.set("tab", registerMode ? "register" : "login"); history.replaceState(null, "", url);
     }
-    function hideAlert() { alertEl.classList.add("hidden"); alertEl.textContent = ""; }
-
-    function setErr(id, msg) {
-      const el = $(id);
-      if (!el) return;
-      const input = $(id.replace(/-err$/, ""));
-      if (msg) { el.textContent = msg; el.classList.remove("hidden"); input?.setAttribute("aria-invalid", "true"); }
-      else { el.textContent = ""; el.classList.add("hidden"); input?.removeAttribute("aria-invalid"); }
+    loginTab.addEventListener("click", () => switchTab(false)); registerTab.addEventListener("click", () => switchTab(true));
+    if (new URLSearchParams(location.search).get("tab") === "register") switchTab(true);
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    function validEmail(value: string) { return value.length <= 254 && emailPattern.test(value); }
+    function errorText(error: unknown) {
+      if (error instanceof ApiError && error.status === 401) return en ? "Incorrect email or password." : "邮箱或密码不对。";
+      if (error instanceof ApiError && error.status === 409) return en ? "This email is already registered." : "这个邮箱已经注册过了。";
+      if (error instanceof ApiError && error.message) return error.message;
+      return en ? "The account service is unavailable. Please try again later." : "账号服务暂不可用，请稍后再试。";
     }
-
-    function switchTab(tab) {
-      const isLogin = tab === "login";
-      tabLoginBtn.classList.toggle("border-ink", isLogin);
-      tabLoginBtn.classList.toggle("font-semibold", isLogin);
-      tabLoginBtn.classList.toggle("border-transparent", !isLogin);
-      tabLoginBtn.classList.toggle("text-ink2", !isLogin);
-      tabRegisterBtn.classList.toggle("border-ink", !isLogin);
-      tabRegisterBtn.classList.toggle("font-semibold", !isLogin);
-      tabRegisterBtn.classList.toggle("border-transparent", isLogin);
-      tabRegisterBtn.classList.toggle("text-ink2", isLogin);
-      loginForm.classList.toggle("hidden", !isLogin);
-      registerForm.classList.toggle("hidden", isLogin);
-      hideAlert();
-      try {
-        const u = new URL(location.href);
-        u.searchParams.set("tab", tab);
-        history.replaceState(null, "", u);
-      } catch {}
-    }
-    tabLoginBtn?.addEventListener("click", () => switchTab("login"));
-    tabRegisterBtn?.addEventListener("click", () => switchTab("register"));
-    $("reg-password")?.addEventListener("input", (event) => {
-      const value = event.target.value;
-      let score = Math.min(3, Math.floor(value.length / 6));
-      if (/[a-zA-Z]/.test(value) && /\d/.test(value)) score++;
-      if (/[^a-zA-Z0-9]/.test(value)) score++;
-      const label = !value ? (LANG === "en" ? "Use at least 8 characters; a mix of letters, numbers and symbols is stronger." : "至少 8 位；混合字母、数字和符号会更安全。")
-        : value.length < 8 ? (LANG === "en" ? "Too short — at least 8 characters." : "还不够长——至少需要 8 位。")
-        : score >= 4 ? (LANG === "en" ? "Strong password" : "密码强度：强")
-        : score >= 2 ? (LANG === "en" ? "Good — adding a symbol makes it stronger." : "密码强度：中；加入符号会更安全。")
-        : (LANG === "en" ? "Weak — mix letters and numbers." : "密码强度：弱；建议混合字母和数字。");
-      $("reg-password-strength").textContent = label;
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault(); showAlert("");
+      const email = ($("login-email") as HTMLInputElement).value.trim(); const password = ($("login-password") as HTMLInputElement).value;
+      if (!validEmail(email) || !password) { showAlert(en ? "Enter a valid email and password." : "请输入有效邮箱和密码。"); return; }
+      const button = loginForm.querySelector("button")!; button.disabled = true;
+      try { showProfile(await login(email, password)); } catch (error) { showAlert(errorText(error)); } finally { button.disabled = false; }
     });
-    document.querySelectorAll("#form-login input, #form-register input").forEach((input) => {
-      input.addEventListener("input", () => setErr(`${input.id}-err`, ""));
+    registerForm.addEventListener("submit", async (event) => {
+      event.preventDefault(); showAlert("");
+      const nickname = ($("reg-nickname") as HTMLInputElement).value.trim(); const email = ($("reg-email") as HTMLInputElement).value.trim();
+      const password = ($("reg-password") as HTMLInputElement).value; const confirm = ($("reg-password-confirm") as HTMLInputElement).value;
+      if (!nickname || [...nickname].length > 20 || !validEmail(email)) { showAlert(en ? "Check your nickname and email." : "请检查昵称和邮箱。"); return; }
+      if (password.length < 8 || password.length > 128) { showAlert(en ? "Password must be 8–128 characters." : "密码需为 8–128 位。"); return; }
+      if (password !== confirm) { showAlert(en ? "The passwords do not match." : "两次输入的密码不一致。"); return; }
+      const button = registerForm.querySelector("button")!; button.disabled = true;
+      try { showProfile(await register({ nickname, email, password, password_confirm: confirm })); } catch (error) { showAlert(errorText(error)); } finally { button.disabled = false; }
     });
-
-    const picker = initAvatarPicker(document.querySelector("[data-avatar-picker]"), {
-      onError: (kind) => setErr("reg-avatar-err", kind === "size" ? STR.errAvatarSize : STR.errAvatarType),
-    });
-
-    function showAuth() {
-      loadingEl.classList.add("hidden");
-      profileEl.classList.add("hidden");
-      authEl.classList.remove("hidden");
-    }
-
-    function showProfile(user) {
-      const avatar = $("profile-avatar");
-      avatar.src = user.avatar_url || initialAvatar(user.nickname);
-      avatar.alt = user.nickname;
-      avatar.onerror = () => { avatar.onerror = null; avatar.src = initialAvatar(user.nickname); };
-      $("profile-nickname").textContent = user.nickname;
-      $("profile-joined").textContent = formatDate(user.created_at, LANG);
-      $("profile-bio").textContent = (user.bio || "").trim() || STR.noBio;
-      loadingEl.classList.add("hidden");
-      authEl.classList.add("hidden");
-      profileEl.classList.remove("hidden");
-      document.title = `${user.nickname} · Aglaia ${LANG === "en" ? "" : "阿格莱亚"}`.trim();
-      loadActivity();
-    }
-
-    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    function activityPost(post) {
-      return `<article class="border-b border-line py-5"><div class="flex flex-wrap items-center gap-2 text-xs text-muted"><span>${post.kind === "work" ? (LANG === "en" ? "Work" : "作品") : (LANG === "en" ? "Discussion" : "讨论")}</span><span>·</span><time>${escapeHtml(formatDate(post.created_at, LANG))}</time></div><h3 class="mt-2 text-lg font-semibold">${escapeHtml(post.title)}</h3><p class="mt-2 line-clamp-3 text-sm leading-relaxed text-ink2">${escapeHtml(post.body)}</p>${post.image_url ? `<img src="${escapeHtml(post.image_url)}" alt="${escapeHtml(post.title)}" class="mt-4 max-h-80 rounded-md border border-line object-contain" loading="lazy" />` : ""}<p class="mt-3 text-xs text-muted">${post.like_count} ${LANG === "en" ? "likes" : "喜欢"} · ${post.comments.length} ${LANG === "en" ? "comments" : "评论"}</p></article>`;
-    }
-    function activityPerson(person) {
-      return `<article class="flex items-center gap-3 border-b border-line py-4"><img src="${escapeHtml(person.avatar_url || initialAvatar(person.nickname))}" alt="" class="h-11 w-11 rounded-full border border-line object-cover" loading="lazy" /><div class="min-w-0 flex-1"><h3 class="font-semibold">${escapeHtml(person.nickname)}</h3><p class="mt-1 line-clamp-2 text-sm text-muted">${escapeHtml(person.bio)}</p></div><a href="${LANG === "en" ? "/en/community?tab=people" : "/community?tab=people"}" class="inline-flex min-h-11 items-center rounded-md border border-linestrong px-3 py-1.5 text-xs hover:bg-subtle">${LANG === "en" ? "View" : "查看"}</a></article>`;
-    }
-    async function loadActivity() {
-      try {
-        const activity = await getActivity();
-        for (const key of ["posts", "likes", "favorites", "following", "followers"]) {
-          const panel = document.querySelector(`[data-profile-panel='${key}']`);
-          const list = document.querySelector(`[data-activity-list='${key}']`);
-          const values = activity[key] || [];
-          if (list) list.innerHTML = values.length
-            ? (key === "following" || key === "followers" ? values.map(activityPerson).join("") : values.map(activityPost).join(""))
-            : `<div class="py-12 text-center"><p class="text-muted">${escapeHtml(panel?.getAttribute("data-empty") || "")}</p><a href="${LANG === "en" ? "/en/community" : "/community"}" class="mt-5 inline-flex min-h-11 items-center rounded-md border border-linestrong px-4 py-2 text-sm hover:bg-subtle">${LANG === "en" ? "Explore the community" : "去社区看看"}</a></div>`;
-          const count = document.querySelector(`[data-activity-count='${key}']`);
-          if (count) count.textContent = String(values.length);
-        }
-      } catch (error) {
-        document.querySelectorAll("[data-activity-list]").forEach((list) => { list.innerHTML = `<p class="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700">${escapeHtml(error.message || STR.errGeneric)}</p>`; });
-      }
-    }
-
-    // 个人页 tab 切换
-    const profileTabs = Array.from(document.querySelectorAll("[data-profile-tab]"));
-    const profilePanels = Array.from(document.querySelectorAll("[data-profile-panel]"));
-    for (const btn of profileTabs) {
-      btn.addEventListener("click", () => {
-        for (const b of profileTabs) {
-          const on = b === btn;
-          b.classList.toggle("border-ink", on);
-          b.classList.toggle("font-semibold", on);
-          b.classList.toggle("border-transparent", !on);
-          b.classList.toggle("text-ink2", !on);
-          b.setAttribute("aria-selected", String(on));
-        }
-        for (const p of profilePanels) p.classList.toggle("hidden", p.dataset.profilePanel !== btn.dataset.profileTab);
-        for (const b of profileTabs) b.tabIndex = b === btn ? 0 : -1;
-      });
-    }
-    document.querySelector("[data-profile-tab]")?.parentElement?.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-      const current = profileTabs.findIndex((b) => b.getAttribute("aria-selected") === "true");
-      const next = event.key === "Home" ? 0 : event.key === "End" ? profileTabs.length - 1 : (current + (event.key === "ArrowRight" ? 1 : -1) + profileTabs.length) % profileTabs.length;
-      event.preventDefault();
-      profileTabs[next].click();
-      profileTabs[next].focus();
-    });
-
-    function unavailableText(err) {
-      // 401 是「未登录」；其它状态（404/500/502…）与网络错误都是「服务暂不可用」
-      if (err instanceof ApiError && err.status === 401) return null;
-      return STR.errServiceUnavailable;
-    }
-
-    // 初始状态：?tab=register 时默认打开注册 tab
-    if (new URLSearchParams(location.search).get("tab") === "register") switchTab("register");
-
-    let settled = false;
-    const settleTimer = setTimeout(() => {
-      if (!settled) { settled = true; showAuth(); showAlert(STR.errServiceUnavailable); }
-    }, 10000);
-    getMe()
-      .then((user) => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(settleTimer);
-        showProfile(user);
-      })
-      .catch((err) => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(settleTimer);
-        showAuth();
-        const msg = unavailableText(err);
-        if (msg) showAlert(msg);
-      });
-
-    // 登录
-    loginForm?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      hideAlert();
-      const email = $("login-email").value.trim();
-      const password = $("login-password").value;
-      let ok = true;
-      if (!email) { setErr("login-email-err", STR.errRequired); ok = false; }
-      else if (!EMAIL_RE.test(email)) { setErr("login-email-err", STR.errEmail); ok = false; }
-      else setErr("login-email-err", "");
-      if (!password) { setErr("login-password-err", STR.errRequired); ok = false; }
-      else setErr("login-password-err", "");
-      if (!ok) return;
-      const btn = $("login-submit");
-      btn.disabled = true;
-      btn.textContent = STR.loggingIn;
-      try {
-        const user = await login(email, password);
-        notifyAuthChanged();
-        showProfile(user);
-      } catch (err) {
-        if (err instanceof ApiError && err.status === 401) showAlert(STR.errInvalidCredentials);
-        else showAlert(unavailableText(err) || STR.errGeneric);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = STR.loginBtn;
-      }
-    });
-
-    // 注册
-    registerForm?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      hideAlert();
-      const nickname = $("reg-nickname").value.trim();
-      const email = $("reg-email").value.trim();
-      const password = $("reg-password").value;
-      const confirm = $("reg-password-confirm").value;
-      let ok = true;
-      if (!nickname || nickname.length > 20) { setErr("reg-nickname-err", STR.errNickname); ok = false; }
-      else setErr("reg-nickname-err", "");
-      if (!email) { setErr("reg-email-err", STR.errRequired); ok = false; }
-      else if (!EMAIL_RE.test(email)) { setErr("reg-email-err", STR.errEmail); ok = false; }
-      else setErr("reg-email-err", "");
-      if (password.length < 8) { setErr("reg-password-err", STR.errPasswordShort); ok = false; }
-      else setErr("reg-password-err", "");
-      if (confirm !== password) { setErr("reg-password-confirm-err", STR.errPasswordMismatch); ok = false; }
-      else setErr("reg-password-confirm-err", "");
-      setErr("reg-avatar-err", "");
-      if (!ok) return;
-      const btn = $("register-submit");
-      btn.disabled = true;
-      btn.textContent = STR.signingUp;
-      try {
-        const sel = picker.getSelection();
-        const payload = { nickname, email, password, password_confirm: confirm };
-        if (sel.presetId) payload.avatar_preset_id = sel.presetId;
-        let user = await register(payload);
-        // 自定义头像文件：注册接口只收预设 id，文件走头像上传接口补传
-        if (sel.file) {
-          try {
-            user = await uploadAvatar(sel.file);
-          } catch {
-            showAlert(STR.errAvatarUpload);
-          }
-        }
-        notifyAuthChanged();
-        showProfile(user);
-      } catch (err) {
-        if (err instanceof ApiError && err.status === 409) {
-          setErr("reg-email-err", STR.errEmailTaken);
-          showAlert(STR.errEmailTaken);
-        } else if (err instanceof ApiError && err.status === 400) {
-          const msg = err.message || STR.errGeneric;
-          if (err.field === "nickname") setErr("reg-nickname-err", msg);
-          else if (err.field === "email") setErr("reg-email-err", msg);
-          else if (err.field === "password" || err.field === "password_confirm") setErr("reg-password-err", msg);
-          showAlert(msg);
-        } else {
-          showAlert(unavailableText(err) || STR.errGeneric);
-        }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = STR.signupBtn;
-      }
-    });
+    $("profile-logout").addEventListener("click", async () => { try { await logout(); } catch {} location.reload(); });
+    getMe().then(showProfile).catch(() => showAuth());
   </script>
 </Base>

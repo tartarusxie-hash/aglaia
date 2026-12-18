@@ -1,0 +1,242 @@
+---
+import type { Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+---
+<section class="asset-manager" data-asset-manager aria-label={en ? "Website source files" : "网站素材文件"}>
+  <div class="asset-column">
+    <div class="asset-heading">
+      <span class="table-label">09 / {en ? "IMAGE ASSETS" : "图片素材"}</span>
+      <h3>{en ? "Your real imagery" : "你的产品与品牌图片"}</h3>
+      <p>{en ? "Up to 20 images, 25 MB each. Add a purpose or note so the generator uses them correctly." : "最多 20 张，每张不超过 25 MB。可指定用途并补充说明，让生成结果正确使用图片。"}</p>
+      <label class="asset-upload" data-dropzone="image">
+        <input data-file-input="image" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.avif,.svg,.bmp,.tif,.tiff,.heic,.heif,image/*" />
+        <span>{en ? "Choose images or drop them here" : "选择图片，或拖拽到这里"}</span><b aria-hidden="true">＋</b>
+      </label>
+    </div>
+    <ul class="asset-list" data-asset-list="image"><li class="asset-empty">{en ? "No images uploaded." : "尚未上传图片。"}</li></ul>
+  </div>
+  <div class="asset-column">
+    <div class="asset-heading">
+      <span class="table-label">10 / {en ? "DOCUMENTS" : "文档素材"}</span>
+      <h3>{en ? "Briefs, decks and source copy" : "需求文档、演示文稿与正文"}</h3>
+      <p>{en ? "Up to 10 documents, 100 MB each. Review extracted text before generation; unsupported formats are never presented as read." : "最多 10 份，每份不超过 100 MB。生成前可查看提取内容；未支持的格式会明确标记。"}</p>
+      <label class="asset-upload" data-dropzone="document">
+        <input data-file-input="document" type="file" multiple accept=".docx,.pptx,.xlsx,.pdf,.txt,.md,.markdown,.csv,.tsv,.json,.html,.htm,.xml,.rtf,.odt,.ods,.odp,.epub,.doc,.ppt,.xls,.pages,.key,.numbers" />
+        <span>{en ? "Choose documents or drop them here" : "选择文档，或拖拽到这里"}</span><b aria-hidden="true">＋</b>
+      </label>
+    </div>
+    <ul class="asset-list" data-asset-list="document"><li class="asset-empty">{en ? "No documents uploaded." : "尚未上传文档。"}</li></ul>
+  </div>
+  <div class="asset-summary">
+    <p id="asset-status" class="table-status" role="status" aria-live="polite">{en ? "Log in to upload and manage source files." : "登录后可上传和管理素材文件。"}</p>
+    <p>{en ? "Private storage · Unattached uploads expire after 24 hours · Files referenced by a saved draft are retained with that draft" : "私有存储 · 未关联草稿的临时上传保留 24 小时 · 已保存草稿引用的素材随草稿保留"}</p>
+  </div>
+</section>
+<dialog id="document-viewer" class="document-viewer" aria-labelledby="document-viewer-title">
+  <div class="document-viewer-bar"><h3 id="document-viewer-title">{en ? "Extracted document text" : "文档提取内容"}</h3><button type="button" data-close-document aria-label={en ? "Close" : "关闭"}>×</button></div>
+  <pre id="document-viewer-content"></pre>
+</dialog>
+<style is:global>
+  .asset-manager { display: grid; grid-template-columns: 1fr 1fr; grid-column: 1 / -1; border-bottom: 1px solid #17233d; }
+  .asset-manager .asset-column { min-width: 0; }
+  .asset-manager .asset-column:first-child { border-right: 1px solid #17233d; }
+  .asset-manager .asset-heading { padding: 28px 32px 24px; }
+  .asset-manager .asset-heading h3 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.035em; }
+  .asset-manager .asset-heading p { min-height: 48px; margin: 10px 0 20px; color: #586174; font-size: 12px; line-height: 1.7; }
+  .asset-manager .asset-upload { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border: 1px dashed #737a87; cursor: pointer; transition: background-color 160ms ease-out, color 160ms ease-out; }
+  .asset-manager .asset-upload:hover, .asset-manager .asset-upload.dragging { background: #17233d; color: #fff; }
+  .asset-manager .asset-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .asset-manager .asset-upload:focus-within { outline: 2px solid #06786c; outline-offset: 3px; }
+  .asset-manager .asset-upload b { font-size: 22px; font-weight: 400; }
+  .asset-manager .asset-upload.disabled { cursor: not-allowed; opacity: .45; }
+  .asset-manager .asset-list { margin: 0; padding: 0; list-style: none; }
+  .asset-manager .asset-empty { padding: 24px 32px; border-top: 1px solid #dcd9d1; color: #656e7f; font-size: 12px; }
+  .asset-manager .asset-item { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 20px 24px; border-top: 1px solid #17233d; }
+  .asset-manager .asset-thumb { display: flex; width: 72px; height: 72px; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #dcd9d1; background: #e7e3da; color: #586174; font-family: "JetBrains Mono", monospace; font-size: 10px; text-transform: uppercase; }
+  .asset-manager .asset-thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .asset-manager .asset-info { min-width: 0; }
+  .asset-manager .asset-name { overflow: hidden; margin: 0; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+  .asset-manager .asset-meta { margin: 5px 0 10px; color: #656e7f; font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.6; }
+  .asset-manager .asset-warning { margin: 6px 0; color: #8a5b19; font-size: 11px; line-height: 1.5; }
+  .asset-manager .asset-warning.failed { color: #913b32; }
+  .asset-manager .asset-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .asset-manager .asset-controls select, .asset-manager .asset-controls input { width: 100%; min-width: 0; min-height: 44px; padding: 6px 0; border: 0; border-bottom: 1px solid #9b9b96; background: transparent; color: #17233d; font-size: 12px; }
+  .asset-manager .asset-item-actions { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 8px; }
+  .asset-manager .asset-item-actions button { min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid currentColor; background: transparent; color: #17233d; font-size: 12px; cursor: pointer; }
+  .asset-manager .asset-item-actions button:hover { color: #06786c; }
+  .asset-manager .asset-summary { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 32px; border-top: 1px solid #17233d; }
+  .asset-manager .asset-summary p { margin: 0; color: #656e7f; font-size: 10px; line-height: 1.6; }
+  .asset-manager .asset-summary #asset-status { font-size: 12px; }
+  #document-viewer.document-viewer { width: min(900px, calc(100% - 32px)); max-height: 82vh; padding: 0; border: 1px solid #17233d; border-radius: 0; background: #f7f4ed; color: #17233d; }
+  #document-viewer.document-viewer::backdrop { background: rgb(23 35 61 / 45%); }
+  #document-viewer .document-viewer-bar { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid #17233d; }
+  #document-viewer .document-viewer-bar h3 { margin: 0; font-size: 20px; font-weight: 500; }
+  #document-viewer .document-viewer-bar button { width: 44px; height: 44px; border: 1px solid #17233d; background: transparent; color: #17233d; font-size: 24px; cursor: pointer; }
+  #document-viewer.document-viewer pre { max-height: calc(82vh - 82px); margin: 0; padding: 24px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.8 "JetBrains Mono", monospace; }
+  @media (max-width: 760px) {
+    .asset-manager { grid-template-columns: 1fr; }
+    .asset-manager .asset-column:first-child { border-right: 0; border-bottom: 1px solid #17233d; }
+    .asset-manager .asset-heading { padding: 24px 22px; }
+    .asset-manager .asset-heading p { min-height: 0; }
+    .asset-manager .asset-empty { padding: 22px; }
+    .asset-manager .asset-item { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 18px 16px; }
+    .asset-manager .asset-thumb { width: 64px; height: 64px; }
+    .asset-manager .asset-summary { align-items: flex-start; flex-direction: column; padding: 16px 22px; }
+  }
+</style>
+<script>
+  import { apiRequest, getMe } from "../lib/account-client";
+  type Asset = { id: string; kind: "image" | "document"; filename: string; extension: string; size: number; status: string; parse_status: string; text_chars: number; page_count: number; note: string; purpose: string; position: number; error: string; url: string };
+  const en = document.documentElement.lang === "en";
+  const root = document.querySelector<HTMLElement>("[data-asset-manager]")!;
+  const status = document.getElementById("asset-status")!;
+  const viewer = document.getElementById("document-viewer") as HTMLDialogElement;
+  let assets: Asset[] = [];
+  let signedIn = false;
+  let storageAvailable = true;
+  let uploading = 0;
+  const labels: Record<string, string> = en
+    ? { auto: "Choose automatically", logo: "Logo", product: "Product", team: "Team", case: "Case study", background: "Background", reference: "Style reference only" }
+    : { auto: "自动判断", logo: "Logo", product: "产品图", team: "团队图", case: "案例图", background: "背景图", reference: "仅作风格参考" };
+
+  function message(text: string, kind = "") { status.textContent = text; status.className = `table-status ${kind}`; }
+  function formatSize(bytes: number) { return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`; }
+  function stateLabel(asset: Asset) {
+    if (asset.status === "failed") return en ? "Processing failed" : "处理失败";
+    if (asset.status === "processing" || asset.parse_status === "pending") return en ? "Processing…" : "正在处理…";
+    if (asset.parse_status === "unsupported") return en ? "Original saved · text not extracted" : "原件已保存 · 未提取正文";
+    if (asset.parse_status === "partial") return en ? "Partially extracted" : "部分提取";
+    return en ? "Ready" : "已就绪";
+  }
+  function notify() {
+    const pending = uploading > 0 || assets.some((asset) => asset.status === "processing" || asset.parse_status === "pending");
+    const invalid = assets.some((asset) => asset.status === "failed" || asset.parse_status === "failed");
+    root.dispatchEvent(new CustomEvent("aglaia:assets-change", { bubbles: true, detail: { ids: assets.filter((asset) => asset.status === "ready").map((asset) => asset.id), pending, invalid, count: assets.length } }));
+  }
+  function action(label: string, handler: () => void) {
+    const button = document.createElement("button"); button.type = "button"; button.textContent = label; button.addEventListener("click", handler); return button;
+  }
+  async function updateAsset(asset: Asset, updates: object) {
+    try {
+      const result = await apiRequest<{ asset: Asset }>(`/api/studio/assets/${asset.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(updates) });
+      Object.assign(asset, result.asset); notify();
+    } catch (error) { message(error instanceof Error ? error.message : (en ? "Unable to update asset." : "素材更新失败。"), "error"); }
+  }
+  async function removeAsset(asset: Asset) {
+    try {
+      await apiRequest(`/api/studio/assets/${asset.id}`, { method: "DELETE" });
+      assets = assets.filter((item) => item.id !== asset.id); render(); message(en ? "Asset removed." : "素材已删除。", "success");
+    } catch (error) { message(error instanceof Error ? error.message : (en ? "Unable to remove asset." : "素材删除失败。"), "error"); }
+  }
+  async function viewDocument(asset: Asset) {
+    try {
+      const result = await apiRequest<{ filename: string; text: string }>(`/api/studio/assets/${asset.id}/content`);
+      document.getElementById("document-viewer-title")!.textContent = result.filename;
+      document.getElementById("document-viewer-content")!.textContent = result.text || (en ? "No text was extracted from this file. The original remains private." : "这份文件没有提取到文字，原件仍保存在私有存储中。");
+      viewer.showModal();
+    } catch (error) { message(error instanceof Error ? error.message : (en ? "Unable to read extracted text." : "无法读取提取内容。"), "error"); }
+  }
+  async function reparse(asset: Asset) {
+    asset.status = "processing"; asset.parse_status = "pending"; render();
+    try {
+      const result = await apiRequest<{ asset: Asset }>(`/api/studio/assets/${asset.id}/reparse`, { method: "POST" });
+      Object.assign(asset, result.asset); message(en ? "Document processed again." : "文档已重新解析。", "success");
+    } catch (error) { asset.status = "failed"; asset.parse_status = "failed"; message(error instanceof Error ? error.message : (en ? "Unable to parse document." : "文档解析失败。"), "error"); }
+    render();
+  }
+  function renderAsset(asset: Asset) {
+    const item = document.createElement("li"); item.className = "asset-item"; item.dataset.assetId = asset.id;
+    const thumb = document.createElement("div"); thumb.className = "asset-thumb";
+    if (asset.kind === "image" && asset.url && asset.status === "ready") {
+      const image = document.createElement("img"); image.src = asset.url; image.alt = ""; image.loading = "lazy";
+      image.addEventListener("error", () => { image.remove(); thumb.textContent = asset.extension; }); thumb.append(image);
+    } else thumb.textContent = asset.extension || "FILE";
+    const info = document.createElement("div"); info.className = "asset-info";
+    const name = document.createElement("p"); name.className = "asset-name"; name.title = asset.filename; name.textContent = asset.filename;
+    const meta = document.createElement("p"); meta.className = "asset-meta";
+    meta.textContent = `${formatSize(asset.size)} · ${stateLabel(asset)}${asset.page_count ? ` · ${asset.page_count} ${en ? "sections/pages" : "页/节"}` : ""}${asset.text_chars ? ` · ${asset.text_chars} ${en ? "characters" : "字"}` : ""}`;
+    info.append(name, meta);
+    if (asset.error) { const warning = document.createElement("p"); warning.className = `asset-warning ${asset.status === "failed" ? "failed" : ""}`; warning.textContent = asset.error; info.append(warning); }
+    if (asset.status === "ready") {
+      const controls = document.createElement("div"); controls.className = "asset-controls";
+      if (asset.kind === "image") {
+        const select = document.createElement("select"); select.setAttribute("aria-label", en ? "Image purpose" : "图片用途");
+        for (const [value, label] of Object.entries(labels)) { const option = document.createElement("option"); option.value = value; option.textContent = label; select.append(option); }
+        select.value = asset.purpose || "auto"; select.addEventListener("change", () => updateAsset(asset, { purpose: select.value })); controls.append(select);
+      }
+      const note = document.createElement("input"); note.type = "text"; note.maxLength = 500; note.value = asset.note || ""; note.placeholder = en ? "Optional note for the generator" : "可选：告诉 AI 如何使用这份素材"; note.setAttribute("aria-label", en ? "Asset note" : "素材说明");
+      note.addEventListener("change", () => updateAsset(asset, { note: note.value })); controls.append(note); info.append(controls);
+    }
+    const actions = document.createElement("div"); actions.className = "asset-item-actions";
+    if (asset.kind === "document" && asset.status === "ready") {
+      actions.append(action(en ? "View extracted text" : "查看提取内容", () => viewDocument(asset)));
+      actions.append(action(en ? "Parse again" : "重新解析", () => reparse(asset)));
+    }
+    if (asset.kind === "image" && assets.filter((item) => item.kind === "image").length > 1) {
+      actions.append(action(en ? "Move earlier" : "前移", async () => { asset.position = Math.max(0, asset.position - 1); await updateAsset(asset, { position: asset.position }); assets.sort((a, b) => a.position - b.position); render(); }));
+    }
+    actions.append(action(en ? "Remove" : "删除", () => removeAsset(asset))); info.append(actions);
+    item.append(thumb, info); return item;
+  }
+  function render() {
+    for (const kind of ["image", "document"] as const) {
+      const list = document.querySelector<HTMLUListElement>(`[data-asset-list='${kind}']`)!; list.replaceChildren();
+      const filtered = assets.filter((asset) => asset.kind === kind).sort((a, b) => a.position - b.position);
+      if (!filtered.length) { const empty = document.createElement("li"); empty.className = "asset-empty"; empty.textContent = en ? `No ${kind === "image" ? "images" : "documents"} uploaded.` : kind === "image" ? "尚未上传图片。" : "尚未上传文档。"; list.append(empty); }
+      else filtered.forEach((asset) => list.append(renderAsset(asset)));
+    }
+    notify();
+  }
+  async function load() {
+    try {
+      const [result, studio] = await Promise.all([
+        apiRequest<{ assets: Asset[] }>("/api/studio/assets"),
+        apiRequest<{ storage_available: boolean }>("/api/studio/status"),
+      ]);
+      assets = result.assets;
+      storageAvailable = studio.storage_available !== false;
+      for (const kind of ["image", "document"]) {
+        const input = document.querySelector<HTMLInputElement>(`[data-file-input='${kind}']`)!;
+        const zone = document.querySelector<HTMLElement>(`[data-dropzone='${kind}']`)!;
+        input.disabled = !storageAvailable;
+        zone.classList.toggle("disabled", !storageAvailable);
+      }
+      render();
+      const issues = assets.filter((asset) => asset.status === "failed").length;
+      if (!storageAvailable) message(en ? "Private storage is not enabled yet. Uploads are temporarily unavailable." : "站长尚未开通私有存储，上传暂不可用；文字需求仍可正常填写。", "error");
+      else message(issues ? (en ? `${issues} file(s) need attention before generation.` : `${issues} 份文件需要处理，完成后才能生成。`) : assets.length ? (en ? `${assets.length} source file(s) ready in this brief.` : `当前需求已关联 ${assets.length} 份素材。`) : (en ? "You can generate with text only, or add real images and documents." : "可以只用文字生成，也可以添加真实图片和文档。"), issues ? "error" : assets.length ? "success" : "");
+    } catch (error) { message(error instanceof Error ? error.message : (en ? "Asset storage is unavailable." : "素材存储暂不可用。"), "error"); notify(); }
+  }
+  async function uploadOne(file: File, kind: "image" | "document") {
+    uploading++; notify(); message(en ? `Uploading ${file.name}…` : `正在上传并处理「${file.name}」…`);
+    try {
+      const response = await fetch(`/api/studio/assets/upload?kind=${kind}`, { method: "POST", credentials: "same-origin", headers: { "Content-Type": file.type || "application/octet-stream", "X-Aglaia-Filename": encodeURIComponent(file.name) }, body: file });
+      const data = await response.json();
+      if (!response.ok && !data.asset) throw new Error(data.message || (en ? "Upload failed." : "上传失败。"));
+      if (data.asset) {
+        assets = assets.filter((asset) => asset.id !== data.asset.id); assets.push(data.asset);
+        if (data.asset.status === "failed") message(`${data.asset.filename}：${data.asset.error}`, "error");
+        else message(en ? `${data.asset.filename} is ready.` : `「${data.asset.filename}」已上传并处理完成。`, "success");
+      }
+    } catch (error) { message(error instanceof Error ? error.message : (en ? "Upload failed." : "上传失败。"), "error"); }
+    finally { uploading--; render(); }
+  }
+  async function uploadFiles(files: File[], kind: "image" | "document") {
+    if (!signedIn) { message(en ? "Log in before uploading." : "请先登录再上传素材。", "error"); return; }
+    if (!storageAvailable) { message(en ? "Private storage is not enabled yet." : "私有存储尚未开通，暂时不能上传。", "error"); return; }
+    for (const file of files) await uploadOne(file, kind);
+  }
+  for (const kind of ["image", "document"] as const) {
+    const input = document.querySelector<HTMLInputElement>(`[data-file-input='${kind}']`)!;
+    const zone = document.querySelector<HTMLElement>(`[data-dropzone='${kind}']`)!;
+    input.addEventListener("change", () => { uploadFiles(Array.from(input.files || []), kind); input.value = ""; });
+    zone.addEventListener("dragover", (event) => { event.preventDefault(); zone.classList.add("dragging"); });
+    zone.addEventListener("dragleave", () => zone.classList.remove("dragging"));
+    zone.addEventListener("drop", (event) => { event.preventDefault(); zone.classList.remove("dragging"); uploadFiles(Array.from(event.dataTransfer?.files || []), kind); });
+  }
+  document.querySelector("[data-close-document]")!.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => { if (event.target === viewer) viewer.close(); });
+  getMe().then((user) => { signedIn = Boolean(user); load(); }).catch(() => { signedIn = false; message(en ? "Log in to upload and manage source files." : "登录后可上传和管理素材文件。"); notify(); });
+</script>

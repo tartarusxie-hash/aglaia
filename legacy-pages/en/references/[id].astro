@@ -1,0 +1,9 @@
+---
+import ReferencePage from "../../../views/ReferencePage.astro";
+import { REFERENCES } from "../../../lib/references";
+export function getStaticPaths() {
+  return REFERENCES.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+<ReferencePage lang="en" item={item} />

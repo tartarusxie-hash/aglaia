@@ -1,0 +1,3396 @@
+{
+ "url": "http://localhost:7103/",
+ "at": "2026-12-17T09:30:49.508Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 10,
+   "filled": [
+    0.42,
+    0.93,
+    0.72,
+    0.66,
+    0.64,
+    0.55,
+    0.53,
+    0.65,
+    0.51,
+    0.59
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 8999,
+     "screens": 10,
+     "words": 317,
+     "img": 44,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 11,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 42,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "mascot-standing.webp",
+      "impressionism-card.webp",
+      "post-impressionism-card.webp",
+      "arts-and-crafts-card.webp",
+      "art-nouveau-card.webp",
+      "fauvism-card.webp",
+      "expressionism-card.webp",
+      "cubism-card.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "看懂好设计， 做出自己的网站。",
+     "words": 2,
+     "chars": 15,
+     "lines": 2,
+     "size": 80,
+     "vw": 5.6,
+     "font": "Iowan Old Style",
+     "weight": 400,
+     "tracking": -0.045,
+     "leading": 1.08,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.48,
+     "top": 229,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "看懂好设计， 做出自己的网站。",
+     "words": 2,
+     "lines": 2,
+     "size": 80,
+     "font": "Iowan Old Style"
+    },
+    "headings": [
+     {
+      "text": "看懂好设计， 做出自己的网站。",
+      "words": 2,
+      "chars": 15,
+      "lines": 2,
+      "size": 80,
+      "vw": 5.6,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.045,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.48,
+      "top": 229,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "305",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 46,
+      "vw": 3.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 918,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "155",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 46,
+      "vw": 3.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 918,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "136 · 63",
+      "words": 3,
+      "chars": 8,
+      "lines": 1,
+      "size": 46,
+      "vw": 3.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.18,
+      "top": 918,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "56",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 46,
+      "vw": 3.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.18,
+      "top": 918,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "读设计规律，而不是复制表面。",
+      "words": 1,
+      "chars": 14,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.52,
+      "top": 1167,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "三条路，进入设计档案。",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.52,
+      "top": 2579,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "从网站开始",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.26,
+      "top": 2781,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从风格开始",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.24,
+      "top": 2781,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从组件开始",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.24,
+      "top": 2781,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从参考，到你自己的方案。",
+      "words": 1,
+      "chars": 12,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.76,
+      "top": 3249,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "同一只猫，三十九种视觉语言。",
+      "words": 1,
+      "chars": 14,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.52,
+      "top": 3989,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "把设计规律，接入你的 AI。",
+      "words": 2,
+      "chars": 14,
+      "lines": 2,
+      "size": 56,
+      "vw": 3.9,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 6959,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "把边界写清楚，才能把设计做好。",
+      "words": 1,
+      "chars": 15,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.49,
+      "top": 7664,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "发现一个值得拆解的网站？",
+      "words": 1,
+      "chars": 12,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.31,
+      "top": 8111,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "从一条设计规律开始， 做出你自己的方案。",
+      "words": 2,
+      "chars": 20,
+      "lines": 2,
+      "size": 68,
+      "vw": 4.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 8362,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 190,
+      "vw": 13.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.065,
+      "leading": 0.85,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.32,
+      "top": 8733,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 17,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.77,
+       "mono": false
+      },
+      {
+       "family": "Iowan Old Style",
+       "share": 0.12,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.11,
+       "mono": true
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21,
+      23,
+      25,
+      26,
+      30,
+      44,
+      46,
+      56,
+      68,
+      80,
+      190
+     ],
+     "sizeCount": 19,
+     "notLoaded": [
+      "Inter",
+      "Iowan Old Style"
+     ],
+     "body": {
+      "font": "Inter",
+      "size": 17,
+      "leading": 1.7,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 14.2
+     },
+     "measureChars": 71,
+     "max": {
+      "size": 190,
+      "vw": 13.2,
+      "font": "Iowan Old Style",
+      "text": "Aglaia"
+     },
+     "monoShare": 0.11,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 4,
+     "microLabelShare": 0.017,
+     "microSamples": [
+      "AGLAIA",
+      "高奢与生活方式",
+      "科技与系统设计",
+      "MCP + WEB WORKBENCH"
+     ],
+     "upperShare": 0.04,
+     "centerShare": 0.01,
+     "smallText": 1
+    },
+    "eyebrows": [
+     {
+      "text": "参考站已拆解",
+      "above": "305",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 890
+     },
+     {
+      "text": "核心站默认推荐",
+      "above": "155",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 890
+     },
+     {
+      "text": "组件标准 · 动效标准",
+      "above": "136 · 63",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 890
+     },
+     {
+      "text": "种风格有站验证",
+      "above": "56",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 890
+     },
+     {
+      "text": "01",
+      "above": "从网站开始",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 2721
+     },
+     {
+      "text": "02",
+      "above": "从风格开始",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 2721
+     },
+     {
+      "text": "03",
+      "above": "从组件开始",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 2721
+     },
+     {
+      "text": "MCP + WEB WORKBENCH",
+      "above": "把设计规律，接入你的 AI。",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 6919
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 15,
+      "top": 2721
+     },
+     {
+      "text": "02",
+      "size": 15,
+      "top": 2721
+     },
+     {
+      "text": "03",
+      "size": 15,
+      "top": 2721
+     },
+     {
+      "text": "01",
+      "size": 14,
+      "top": 3452
+     },
+     {
+      "text": "02",
+      "size": 14,
+      "top": 3452
+     },
+     {
+      "text": "03",
+      "size": 14,
+      "top": 3452
+     },
+     {
+      "text": "04",
+      "size": 14,
+      "top": 3452
+     }
+    ],
+    "color": {
+     "bodyBg": "#fbf7ee",
+     "bodyBgHsl": {
+      "h": 42,
+      "s": 0.62,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ffffff",
+       "top": 1047,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#fbf7ee",
+       "top": 2459,
+       "hsl": {
+        "h": 42,
+        "s": 0.62,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#16263f",
+       "top": 6807,
+       "hsl": {
+        "h": 217,
+        "s": 0.48,
+        "l": 0.17
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#16263f",
+       "share": 0.4
+      },
+      {
+       "color": "#5a6b80",
+       "share": 0.37
+      },
+      {
+       "color": "#fbf7ee",
+       "share": 0.18
+      },
+      {
+       "color": "#0e7c7b",
+       "share": 0.03
+      },
+      {
+       "color": "#2fb3a8",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#16263f",
+      "hsl": {
+       "h": 217,
+       "s": 0.48,
+       "l": 0.17
+      },
+      "fg": "#fbf7ee"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文",
+      "浏览参考站"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 35,
+     "hairlineSamples": [
+      "header.site-header.sticky 1440px",
+      "section.home-hero 1440px",
+      "section.number-band 1440px",
+      "div.filter-status 1248px",
+      "div.reference-grid 1248px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 41,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 7765
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.25
+     }
+    ],
+    "nav": {
+     "links": 10,
+     "fixed": true,
+     "height": 69,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "jetbrains mono"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 8999,
+    "margins": {
+     "left": 96,
+     "right": 96
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.flex-1.w-full",
+      "tag": "main",
+      "top": 69,
+      "height": 8585,
+      "words": 302,
+      "media": 41,
+      "middle": 0,
+      "heading": {
+       "text": "看懂好设计，",
+       "size": 80,
+       "tag": "h1"
+      },
+      "left": 96,
+      "right": 96,
+      "textLeft": 96,
+      "textRight": 101,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 8654,
+      "height": 345,
+      "words": 13,
+      "media": 1,
+      "middle": 211,
+      "heading": {
+       "text": "Aglaia",
+       "size": 190,
+       "tag": "a"
+      },
+      "left": 96,
+      "right": 96,
+      "textLeft": 96,
+      "textRight": 96,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "看懂好设计， 做出自己的网站。",
+      "size": 80,
+      "top": 229,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 96,
+      "n": 15
+     },
+     {
+      "x": 955,
+      "n": 2
+     },
+     {
+      "x": 525,
+      "n": 1
+     },
+     {
+      "x": 549,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 19,
+    "bodySize": 13,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.09,
+    "voidBox": {
+     "x": 360,
+     "y": 600,
+     "w": 480,
+     "h": 240
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.56,
+    0.64,
+    0.93,
+    0.94,
+    0.17,
+    0.84,
+    0.65,
+    0.69,
+    0.67,
+    0.69,
+    0.62,
+    0.48
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 14656,
+     "screens": 14.3,
+     "words": 310,
+     "img": 44,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 11,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 41,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "mascot-standing.webp",
+      "impressionism-card.webp",
+      "post-impressionism-card.webp",
+      "arts-and-crafts-card.webp",
+      "art-nouveau-card.webp",
+      "fauvism-card.webp",
+      "expressionism-card.webp",
+      "cubism-card.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "看懂好设计， 做出自己的网站。",
+     "words": 2,
+     "chars": 15,
+     "lines": 2,
+     "size": 52,
+     "vw": 6.8,
+     "font": "Iowan Old Style",
+     "weight": 400,
+     "tracking": -0.035,
+     "leading": 1.12,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.92,
+     "top": 148,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "看懂好设计， 做出自己的网站。",
+     "words": 2,
+     "lines": 2,
+     "size": 52,
+     "font": "Iowan Old Style"
+    },
+    "headings": [
+     {
+      "text": "看懂好设计， 做出自己的网站。",
+      "words": 2,
+      "chars": 15,
+      "lines": 2,
+      "size": 52,
+      "vw": 6.8,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 148,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "305",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1272,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "155",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.41,
+      "top": 1272,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "136 · 63",
+      "words": 3,
+      "chars": 8,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1382,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "56",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.41,
+      "top": 1382,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "读设计规律，而不是复制表面。",
+      "words": 1,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1571,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aesop",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 1880,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "SSENSE",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.13,
+      "top": 2061,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Bang & Olufsen",
+      "words": 3,
+      "chars": 14,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.24,
+      "top": 2243,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "The Row",
+      "words": 2,
+      "chars": 7,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.13,
+      "top": 2425,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Lemaire",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.12,
+      "top": 2607,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Bottega Veneta",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.23,
+      "top": 2789,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Apple",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 3050,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Pentagram",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.16,
+      "top": 3232,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Linear",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.1,
+      "top": 3414,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Notion",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.11,
+      "top": 3595,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Stripe",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 3777,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Airbnb",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.11,
+      "top": 3959,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "三条路，进入设计档案。",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 4260,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "从网站开始",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 4459,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从风格开始",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 4760,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从组件开始",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 5061,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从参考，到你自己的方案。",
+      "words": 1,
+      "chars": 12,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.8,
+      "top": 5437,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "同一只猫，三十九种视觉语言。",
+      "words": 1,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 6516,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "把设计规律，接入你的 AI。",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 40,
+      "vw": 5.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 12361,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "把边界写清楚，才能把设计做好。",
+      "words": 1,
+      "chars": 15,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 13173,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "发现一个值得拆解的网站？",
+      "words": 1,
+      "chars": 12,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.59,
+      "top": 13758,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "从一条设计规律开始， 做出你自己的方案。",
+      "words": 2,
+      "chars": 20,
+      "lines": 2,
+      "size": 40,
+      "vw": 5.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.51,
+      "top": 14035,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 110,
+      "vw": 14.3,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.065,
+      "leading": 0.85,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 14380,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 29,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.77,
+       "mono": false
+      },
+      {
+       "family": "Iowan Old Style",
+       "share": 0.12,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.11,
+       "mono": true
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21,
+      23,
+      26,
+      30,
+      32,
+      34,
+      40,
+      52,
+      110
+     ],
+     "sizeCount": 17,
+     "notLoaded": [
+      "Inter",
+      "Iowan Old Style"
+     ],
+     "body": {
+      "font": "Inter",
+      "size": 16,
+      "leading": 1.7,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 14.2
+     },
+     "measureChars": 84,
+     "max": {
+      "size": 110,
+      "vw": 14.3,
+      "font": "Iowan Old Style",
+      "text": "Aglaia"
+     },
+     "monoShare": 0.11,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 4,
+     "microLabelShare": 0.017,
+     "microSamples": [
+      "AGLAIA",
+      "高奢与生活方式",
+      "科技与系统设计",
+      "MCP + WEB WORKBENCH"
+     ],
+     "upperShare": 0.04,
+     "centerShare": 0.01,
+     "smallText": 1
+    },
+    "eyebrows": [
+     {
+      "text": "参考站已拆解",
+      "above": "305",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1224
+     },
+     {
+      "text": "核心站默认推荐",
+      "above": "155",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1224
+     },
+     {
+      "text": "组件标准 · 动效标准",
+      "above": "136 · 63",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1334
+     },
+     {
+      "text": "种风格有站验证",
+      "above": "56",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1334
+     },
+     {
+      "text": "高奢与生活方式",
+      "above": "Aesop",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1816
+     },
+     {
+      "text": "科技与系统设计",
+      "above": "Apple",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 2986
+     },
+     {
+      "text": "01",
+      "above": "从网站开始",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 4415
+     },
+     {
+      "text": "02",
+      "above": "从风格开始",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 4716
+     },
+     {
+      "text": "03",
+      "above": "从组件开始",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 5016
+     },
+     {
+      "text": "MCP + WEB WORKBENCH",
+      "above": "把设计规律，接入你的 AI。",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 12321
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 15,
+      "top": 4415
+     },
+     {
+      "text": "02",
+      "size": 15,
+      "top": 4716
+     },
+     {
+      "text": "03",
+      "size": 15,
+      "top": 5016
+     },
+     {
+      "text": "01",
+      "size": 14,
+      "top": 5598
+     },
+     {
+      "text": "02",
+      "size": 14,
+      "top": 5760
+     },
+     {
+      "text": "03",
+      "size": 14,
+      "top": 5922
+     },
+     {
+      "text": "04",
+      "size": 14,
+      "top": 6084
+     }
+    ],
+    "color": {
+     "bodyBg": "#fbf7ee",
+     "bodyBgHsl": {
+      "h": 42,
+      "s": 0.62,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f8eee5",
+       "top": 623,
+       "hsl": {
+        "h": 28,
+        "s": 0.58,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#fbf7ee",
+       "top": 1184,
+       "hsl": {
+        "h": 42,
+        "s": 0.62,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 1499,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#16263f",
+       "top": 12249,
+       "hsl": {
+        "h": 217,
+        "s": 0.48,
+        "l": 0.17
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#16263f",
+       "share": 0.4
+      },
+      {
+       "color": "#5a6b80",
+       "share": 0.37
+      },
+      {
+       "color": "#fbf7ee",
+       "share": 0.18
+      },
+      {
+       "color": "#0e7c7b",
+       "share": 0.03
+      },
+      {
+       "color": "#2fb3a8",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#16263f",
+      "hsl": {
+       "h": 217,
+       "s": 0.48,
+       "l": 0.17
+      },
+      "fg": "#fbf7ee"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文",
+      "浏览参考站"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 39,
+     "hairlineSamples": [
+      "header.site-header.sticky 768px",
+      "nav.mobile-quick-nav 707px",
+      "section.home-hero 768px",
+      "section.number-band 768px",
+      "div.filter-status 707px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 41,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.36
+     }
+    ],
+    "nav": {
+     "links": 5,
+     "fixed": true,
+     "height": 100,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "jetbrains mono"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 14656,
+    "margins": {
+     "left": 31,
+     "right": 31
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.flex-1.w-full",
+      "tag": "main",
+      "top": 100,
+      "height": 14183,
+      "words": 302,
+      "media": 41,
+      "middle": 0,
+      "heading": {
+       "text": "看懂好设计，",
+       "size": 52,
+       "tag": "h1"
+      },
+      "left": 31,
+      "right": 31,
+      "textLeft": 31,
+      "textRight": 51,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 14283,
+      "height": 373,
+      "words": 13,
+      "media": 0,
+      "middle": 240,
+      "heading": {
+       "text": "Aglaia",
+       "size": 110,
+       "tag": "a"
+      },
+      "left": 31,
+      "right": 31,
+      "textLeft": 31,
+      "textRight": 356,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "看懂好设计， 做出自己的网站。",
+      "size": 52,
+      "top": 148,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 31,
+      "n": 19
+     }
+    ],
+    "leftBlocks": 19,
+    "bodySize": 12,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.48,
+    0.72,
+    0.88,
+    0.92,
+    0.88,
+    0.38,
+    0.43,
+    0.9,
+    0.61,
+    0.54,
+    0.62,
+    0.48
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 13588,
+     "screens": 16.1,
+     "words": 310,
+     "img": 44,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 11,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 1,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "mascot-standing.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "看懂好设计， 做出自己的网站。",
+     "words": 2,
+     "chars": 15,
+     "lines": 2,
+     "size": 44.9,
+     "vw": 11.5,
+     "font": "Iowan Old Style",
+     "weight": 400,
+     "tracking": -0.035,
+     "leading": 1.12,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 148,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "看懂好设计， 做出自己的网站。",
+     "words": 2,
+     "lines": 2,
+     "size": 44.9,
+     "font": "Iowan Old Style"
+    },
+    "headings": [
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 23,
+      "vw": 5.9,
+      "font": "Iowan Old Style",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 7,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "看懂好设计， 做出自己的网站。",
+      "words": 2,
+      "chars": 15,
+      "lines": 2,
+      "size": 44.9,
+      "vw": 11.5,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 148,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "305",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 1198,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "155",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.34,
+      "top": 1198,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "136 · 63",
+      "words": 3,
+      "chars": 8,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 1308,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "56",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.34,
+      "top": 1308,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "读设计规律，而不是复制表面。",
+      "words": 1,
+      "chars": 14,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1497,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aesop",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 1871,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "SSENSE",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.25,
+      "top": 2080,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Bang & Olufsen",
+      "words": 3,
+      "chars": 14,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 2289,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "The Row",
+      "words": 2,
+      "chars": 7,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.27,
+      "top": 2498,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Lemaire",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.24,
+      "top": 2680,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Bottega Veneta",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 2862,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Apple",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 3150,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Pentagram",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.31,
+      "top": 3359,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Linear",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 3568,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Notion",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.21,
+      "top": 3777,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Stripe",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 3986,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Airbnb",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.21,
+      "top": 4195,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "三条路，进入设计档案。",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4524,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "从网站开始",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4750,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从风格开始",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5078,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从组件开始",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5406,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从参考，到你自己的方案。",
+      "words": 1,
+      "chars": 12,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.66,
+      "top": 5804,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "同一只猫，三十九种视觉语言。",
+      "words": 1,
+      "chars": 14,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 7020,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "把设计规律，接入你的 AI。",
+      "words": 2,
+      "chars": 14,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 10898,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "把边界写清楚，才能把设计做好。",
+      "words": 1,
+      "chars": 15,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 11785,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "发现一个值得拆解的网站？",
+      "words": 1,
+      "chars": 12,
+      "lines": 2,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 12484,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "从一条设计规律开始， 做出你自己的方案。",
+      "words": 2,
+      "chars": 20,
+      "lines": 4,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 12823,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 89.7,
+      "vw": 23,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.065,
+      "leading": 0.85,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 13281,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 30,
+     "maxLines": 4,
+     "over2Lines": 1,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.77,
+       "mono": false
+      },
+      {
+       "family": "Iowan Old Style",
+       "share": 0.12,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.11,
+       "mono": true
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21,
+      23,
+      26,
+      30,
+      32,
+      34,
+      40,
+      45,
+      90
+     ],
+     "sizeCount": 17,
+     "notLoaded": [
+      "Inter",
+      "Iowan Old Style"
+     ],
+     "body": {
+      "font": "Inter",
+      "size": 16,
+      "leading": 1.7,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 14.2
+     },
+     "measureChars": 44,
+     "max": {
+      "size": 89.7,
+      "vw": 23,
+      "font": "Iowan Old Style",
+      "text": "Aglaia"
+     },
+     "monoShare": 0.11,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 4,
+     "microLabelShare": 0.017,
+     "microSamples": [
+      "AGLAIA",
+      "高奢与生活方式",
+      "科技与系统设计",
+      "MCP + WEB WORKBENCH"
+     ],
+     "upperShare": 0.04,
+     "centerShare": 0.01,
+     "smallText": 1
+    },
+    "eyebrows": [
+     {
+      "text": "参考站已拆解",
+      "above": "305",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1150
+     },
+     {
+      "text": "核心站默认推荐",
+      "above": "155",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1150
+     },
+     {
+      "text": "组件标准 · 动效标准",
+      "above": "136 · 63",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1260
+     },
+     {
+      "text": "种风格有站验证",
+      "above": "56",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1260
+     },
+     {
+      "text": "高奢与生活方式",
+      "above": "Aesop",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1807
+     },
+     {
+      "text": "科技与系统设计",
+      "above": "Apple",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 3086
+     },
+     {
+      "text": "01",
+      "above": "从网站开始",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 4706
+     },
+     {
+      "text": "02",
+      "above": "从风格开始",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 5034
+     },
+     {
+      "text": "03",
+      "above": "从组件开始",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 5361
+     },
+     {
+      "text": "MCP + WEB WORKBENCH",
+      "above": "把设计规律，接入你的 AI。",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 10858
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 15,
+      "top": 4706
+     },
+     {
+      "text": "02",
+      "size": 15,
+      "top": 5034
+     },
+     {
+      "text": "03",
+      "size": 15,
+      "top": 5361
+     },
+     {
+      "text": "01",
+      "size": 14,
+      "top": 6029
+     },
+     {
+      "text": "02",
+      "size": 14,
+      "top": 6191
+     },
+     {
+      "text": "03",
+      "size": 14,
+      "top": 6353
+     },
+     {
+      "text": "04",
+      "size": 14,
+      "top": 6540
+     }
+    ],
+    "color": {
+     "bodyBg": "#fbf7ee",
+     "bodyBgHsl": {
+      "h": 42,
+      "s": 0.62,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f8eee5",
+       "top": 689,
+       "hsl": {
+        "h": 28,
+        "s": 0.58,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#fbf7ee",
+       "top": 1110,
+       "hsl": {
+        "h": 42,
+        "s": 0.62,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 1425,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#16263f",
+       "top": 10786,
+       "hsl": {
+        "h": 217,
+        "s": 0.48,
+        "l": 0.17
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#16263f",
+       "share": 0.4
+      },
+      {
+       "color": "#5a6b80",
+       "share": 0.37
+      },
+      {
+       "color": "#fbf7ee",
+       "share": 0.18
+      },
+      {
+       "color": "#0e7c7b",
+       "share": 0.03
+      },
+      {
+       "color": "#2fb3a8",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#16263f",
+      "hsl": {
+       "h": 217,
+       "s": 0.48,
+       "l": 0.17
+      },
+      "fg": "#fbf7ee"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文",
+      "浏览参考站"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 34,
+     "hairlineSamples": [
+      "header.site-header.sticky 390px",
+      "nav.mobile-quick-nav 350px",
+      "section.home-hero 390px",
+      "section.number-band 390px",
+      "div.filter-status 350px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 2,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 6161
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 11898
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.17
+     }
+    ],
+    "nav": {
+     "links": 5,
+     "fixed": true,
+     "height": 100,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "jetbrains mono"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 13588,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.flex-1.w-full",
+      "tag": "main",
+      "top": 100,
+      "height": 13067,
+      "words": 302,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "看懂好设计，",
+       "size": 45,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 13167,
+      "height": 421,
+      "words": 13,
+      "media": 0,
+      "middle": 18,
+      "heading": {
+       "text": "Aglaia",
+       "size": 90,
+       "tag": "a"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 59,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "看懂好设计， 做出自己的网站。",
+      "size": 45,
+      "top": 148,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 19
+     }
+    ],
+    "leftBlocks": 19,
+    "bodySize": 12,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "8 eyebrow/kicker label(s) above headings: \"参考站已拆解\" above \"305\"; \"核心站默认推荐\" above \"155\"; \"组件标准 · 动效标准\" above \"136 · 63\"; \"种风格有站验证\" above \"56\"; \"01\" above \"从网站开始\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01\", \"02\", \"03\", \"01\", \"02\", \"03\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "4 tiny uppercase letter-spaced labels (e.g. \"AGLAIA\", \"高奢与生活方式\", \"科技与系统设计\", \"MCP + WEB WORKBENCH\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "35 thin rule(s)/divider line(s): header.site-header.sticky 1440px | section.home-hero 1440px | section.number-band 1440px | div.filter-status 1248px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (page background #fbf7ee, section #fbf7ee, text #fbf7ee).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-count",
+   "width": 1440,
+   "message": "3 typefaces in use (Inter, Iowan Old Style, JetBrains Mono).",
+   "fix": "Two at most.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-fallback",
+   "width": 1440,
+   "message": "Typeface(s) declared but not loaded, so a fallback is rendering: Inter, Iowan Old Style",
+   "fix": "Fix the font URL / family name, or the screenshots you are judging are not the design.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "19 different font sizes (11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 25, 26, 30, 44, 46, 56, 68, 80, 190).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "small-text",
+   "width": 1440,
+   "message": "1 text block(s) under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Only 0 element(s) moved while the page loaded and scrolled.",
+   "fix": "Build the motion layer (SKILL.md step 9, references/motion.md): the signature move, an entrance for the parts of every section, feedback on every control, and one moving picture. Transform and opacity only, with a reduced-motion fallback."
+  },
+  {
+   "level": "WARN",
+   "id": "name-only-title",
+   "width": 768,
+   "message": "The h1 is a bare name (\"看懂好设计， 做出自己的网站。\") and nothing else on the first screen says what this is.",
+   "fix": "Keep the name if it leads, and give the line under it (18px or more) the plain words: what it is, for whom, where or when. In the study of 97 Sites of the Day, first screens that named nothing lost usability and content points.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"从一条设计规律开始， 做出你自己的方案。\" → 4 lines (2 words, 40px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "card-rows",
+   "width": 390,
+   "message": "2 rows of identical boxed cards.",
+   "fix": "Vary the composition; not every section is a card grid."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/before/desktop-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/before/desktop-page-01.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/before/desktop-page-02.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/before/desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/before/tablet-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/before/tablet-page-01.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/before/tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/before/mobile-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/before/mobile-page-01.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/before/mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

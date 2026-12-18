@@ -1,0 +1,5078 @@
+{
+ "url": "http://localhost:7103/",
+ "at": "2026-12-17T10:17:43.595Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 11,
+   "filled": [
+    0.94,
+    0.7,
+    0.78,
+    0.7,
+    0.96,
+    0.67,
+    0.63,
+    0.88,
+    0.86,
+    0.77,
+    0.83
+   ],
+   "motion": {
+    "elements": 30,
+    "css": 7,
+    "transitions": 23,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 9103,
+     "screens": 10.1,
+     "words": 910,
+     "img": 7,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 9,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 5,
+     "uiAbuse": false,
+     "realPictures": 5,
+     "videoCount": 0,
+     "uiPictures": 5,
+     "pictureSamples": [
+      "swiss-style-card.webp",
+      "art-nouveau-card.webp",
+      "wabi-sabi-card.webp",
+      "memphis-card.webp",
+      "preface-bg.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Aglaia",
+     "words": 1,
+     "chars": 6,
+     "lines": 1,
+     "size": 244.8,
+     "vw": 17,
+     "font": "Stack Sans Headline",
+     "weight": 500,
+     "tracking": -0.075,
+     "leading": 0.75,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.98,
+     "top": 80,
+     "tag": "div",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "把一个网站， 拆成设计方法",
+     "words": 2,
+     "lines": 4,
+     "size": 61.9,
+     "font": "Stack Sans Headline"
+    },
+    "headings": [
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 244.8,
+      "vw": 17,
+      "font": "Stack Sans Headline",
+      "weight": 500,
+      "tracking": -0.075,
+      "leading": 0.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.98,
+      "top": 80,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "把一个网站， 拆成设计方法",
+      "words": 2,
+      "chars": 13,
+      "lines": 4,
+      "size": 61.9,
+      "vw": 4.3,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.045,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 386,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "305",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.14,
+      "top": 397,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "155",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.14,
+      "top": 519,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "12",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.14,
+      "top": 641,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "用材质、留白与克制的文案，让极简不等于冷漠。",
+      "words": 1,
+      "chars": 22,
+      "lines": 2,
+      "size": 34,
+      "vw": 2.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.3,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.39,
+      "top": 641,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "39",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.14,
+      "top": 764,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "参考站索引",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 63.4,
+      "vw": 4.4,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 1027,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aesop",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 49,
+      "vw": 3.4,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 1226,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从规律到方案",
+      "words": 1,
+      "chars": 6,
+      "lines": 2,
+      "size": 37.4,
+      "vw": 2.6,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.12,
+      "top": 3693,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4038,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4038,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4038,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4038,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4038,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4046,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4046,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4046,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4046,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4046,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4054,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4054,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4054,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4054,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4054,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4062,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4062,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4062,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 79.5,
+      "vw": 5.5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 4062,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 33.1,
+      "vw": 2.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 4224,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 33.1,
+      "vw": 2.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 4224,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 33.1,
+      "vw": 2.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 4224,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 33.1,
+      "vw": 2.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 4224,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 33.1,
+      "vw": 2.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 4225,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 33.1,
+      "vw": 2.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 4233,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 33.1,
+      "vw": 2.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 4233,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 33.1,
+      "vw": 2.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 4233,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 33.1,
+      "vw": 2.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 4233,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 33.1,
+      "vw": 2.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 4233,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 33.1,
+      "vw": 2.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 4241,
+      "tag": "b",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 67,
+     "maxLines": 4,
+     "over2Lines": 1,
+     "statements": 4,
+     "centered": 8,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Stack Sans Text",
+       "share": 0.96,
+       "mono": false
+      },
+      {
+       "family": "Stack Sans Headline",
+       "share": 0.03,
+       "mono": false
+      },
+      {
+       "family": "Inter Variable",
+       "share": 0.01,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0,
+       "mono": true
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      23,
+      24,
+      25,
+      33,
+      37,
+      43,
+      49,
+      58,
+      62,
+      63,
+      72,
+      80,
+      144,
+      220,
+      245
+     ],
+     "sizeCount": 23,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 244.8,
+      "vw": 17,
+      "font": "Stack Sans Headline",
+      "text": "Aglaia"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.03,
+     "centerShare": 0.04,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "研究库",
+      "above": "305",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 362
+     },
+     {
+      "text": "核心参考",
+      "above": "155",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 484
+     },
+     {
+      "text": "首页策展",
+      "above": "12",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 606
+     },
+     {
+      "text": "已发布风格",
+      "above": "39",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 729
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14.9,
+      "top": 3996
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4224
+     },
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4224
+     },
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4225
+     },
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4224
+     },
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4224
+     },
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4233
+     },
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4233
+     },
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4233
+     },
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4233
+     },
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4233
+     },
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4241
+     },
+     {
+      "text": "01",
+      "size": 33.1,
+      "top": 4241
+     }
+    ],
+    "color": {
+     "bodyBg": "#ebe5e3",
+     "bodyBgHsl": {
+      "h": 15,
+      "s": 0.17,
+      "l": 0.91
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ebe5e3",
+       "top": 68,
+       "hsl": {
+        "h": 15,
+        "s": 0.17,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#171716",
+       "top": 344,
+       "hsl": {
+        "h": 60,
+        "s": 0.02,
+        "l": 0.09
+       }
+      },
+      {
+       "color": "#e1dad7",
+       "top": 1145,
+       "hsl": {
+        "h": 18,
+        "s": 0.14,
+        "l": 0.86
+       }
+      },
+      {
+       "color": "#f2eeeb",
+       "top": 3665,
+       "hsl": {
+        "h": 26,
+        "s": 0.21,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#2b2622",
+       "top": 4989,
+       "hsl": {
+        "h": 27,
+        "s": 0.12,
+        "l": 0.15
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 7213,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#25332b",
+       "share": 0.51
+      },
+      {
+       "color": "#f2eeeb",
+       "share": 0.22
+      },
+      {
+       "color": "#2b2622",
+       "share": 0.14
+      },
+      {
+       "color": "#6a615d",
+       "share": 0.05
+      },
+      {
+       "color": "#f4efed",
+       "share": 0.03
+      }
+     ],
+     "button": {
+      "bg": "#e1dad7",
+      "hsl": {
+       "h": 18,
+       "s": 0.14,
+       "l": 0.86
+      },
+      "fg": "#2b2622"
+     },
+     "lowContrast": [
+      {
+       "text": "浏览参考站索引",
+       "ratio": 3.8,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#0f7d45",
+       "bg": "#e1dad7"
+      },
+      {
+       "text": "查看已发布提示词",
+       "ratio": 3.8,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#0f7d45",
+       "bg": "#e1dad7"
+      },
+      {
+       "text": "核心参考",
+       "ratio": 3.9,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#6a615d",
+       "bg": "#d7ceca"
+      },
+      {
+       "text": "首页策展",
+       "ratio": 3.9,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#6a615d",
+       "bg": "#d7ceca"
+      },
+      {
+       "text": "已发布风格",
+       "ratio": 3.9,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#6a615d",
+       "bg": "#d7ceca"
+      },
+      {
+       "text": "研究库 305 站 · 首页公开策展 12 站。策展摘要不冒充完整深拆。",
+       "ratio": 4.4,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#6a615d",
+       "bg": "#e1dad7"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 7,
+     "inHero": 5,
+     "radius": 0,
+     "height": 58,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文",
+      "参考站 12",
+      "艺术风格 39",
+      "组件 37",
+      "效果 30"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 1,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 2,
+     "boxRadius": 9,
+     "squareMedia": 5,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 24,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 3665
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 6721
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 7313
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 10,
+     "fixed": true,
+     "height": 68,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter variable",
+     "jetbrains mono",
+     "stack sans headline",
+     "stack sans text"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 9103,
+    "margins": {
+     "left": 12,
+     "right": 12
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.flex-1.w-full",
+      "tag": "main",
+      "top": 68,
+      "height": 8689,
+      "words": 880,
+      "media": 5,
+      "middle": 0,
+      "heading": {
+       "text": "参考站索引",
+       "size": 63,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": -736,
+      "textRight": -1820,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": true
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 8757,
+      "height": 346,
+      "words": 13,
+      "media": 0,
+      "middle": 297,
+      "heading": {
+       "text": "Aglaia",
+       "size": 220,
+       "tag": "a"
+      },
+      "left": 12,
+      "right": 12,
+      "textLeft": 12,
+      "textRight": 12,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "把一个网站， 拆成设计方法",
+      "size": 62,
+      "top": 386,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "Aglaia",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "显示 12 / 12 个策展条目",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "完整 305 站研究库不等于 305 个已公开详情页；这里只展示当前真实可用的策展内容。",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "看懂好设计，做出自己的网站。",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "© 2026 Aglaia 阿格莱亚",
+      "side": "right",
+      "px": 12
+     }
+    ],
+    "edges": [
+     {
+      "x": 36,
+      "n": 4
+     },
+     {
+      "x": 12,
+      "n": 3
+     },
+     {
+      "x": 54,
+      "n": 3
+     },
+     {
+      "x": 301,
+      "n": 1
+     },
+     {
+      "x": 1264,
+      "n": 1
+     },
+     {
+      "x": 1336,
+      "n": 1
+     },
+     {
+      "x": 1408,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 14,
+    "bodySize": 17,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.1,
+    "voidBox": {
+     "x": 600,
+     "y": 360,
+     "w": 420,
+     "h": 300
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 11,
+   "filled": [
+    0.96,
+    0.59,
+    0.88,
+    0.88,
+    0.68,
+    0.71,
+    0.76,
+    0.74,
+    0.88,
+    0.8,
+    0.74
+   ],
+   "motion": {
+    "elements": 30,
+    "css": 7,
+    "transitions": 23,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 10289,
+     "screens": 10,
+     "words": 866,
+     "img": 7,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 9,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 5,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 0,
+     "uiPictures": 5,
+     "pictureSamples": [
+      "swiss-style-card.webp",
+      "art-nouveau-card.webp",
+      "wabi-sabi-card.webp",
+      "memphis-card.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Aglaia",
+     "words": 1,
+     "chars": 6,
+     "lines": 1,
+     "size": 207.4,
+     "vw": 27,
+     "font": "Stack Sans Headline",
+     "weight": 500,
+     "tracking": -0.075,
+     "leading": 0.75,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.98,
+     "top": 114,
+     "tag": "div",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "把一个网站， 拆成设计方法",
+     "words": 2,
+     "lines": 2,
+     "size": 61.4,
+     "font": "Stack Sans Headline"
+    },
+    "headings": [
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 207.4,
+      "vw": 27,
+      "font": "Stack Sans Headline",
+      "weight": 500,
+      "tracking": -0.075,
+      "leading": 0.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.98,
+      "top": 114,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "把一个网站， 拆成设计方法",
+      "words": 2,
+      "chars": 13,
+      "lines": 2,
+      "size": 61.4,
+      "vw": 8,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.045,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 324,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "305",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 1320,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "155",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 1320,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "12",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.19,
+      "top": 1320,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "39",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.19,
+      "top": 1320,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "参考站索引",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.97,
+      "top": 1586,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aesop",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1926,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从规律到方案",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.27,
+      "top": 4483,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4652,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4652,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4652,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4652,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4785,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4785,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4785,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4785,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4785,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4793,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4793,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4793,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4793,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4793,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4801,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4801,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4801,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4801,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "拆解方法",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.97,
+      "top": 5328,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "逐站研究",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.78,
+      "top": 5591,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "提炼规律",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.78,
+      "top": 5959,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Prompt 变量化",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.78,
+      "top": 6027,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "结构 · 组件 · 风格 · 动效 · 变量 · 边界 · 结构 · 组件 · 风格 · 动效 · 变量 · 边界 ·",
+      "words": 24,
+      "chars": 59,
+      "lines": 1,
+      "size": 76.8,
+      "vw": 10,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.05,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 6059,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "交给 AI",
+      "words": 2,
+      "chars": 5,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.78,
+      "top": 6095,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "风格样本",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.97,
+      "top": 6300,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bauhaus",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.19,
+      "top": 6571,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "极简",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.09,
+      "top": 6571,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "浮世绘",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.14,
+      "top": 6821,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "粗野",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 7072,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "扁平",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.09,
+      "top": 7072,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Material",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 7323,
+      "tag": "strong",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 45,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 4,
+     "centered": 8,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Stack Sans Text",
+       "share": 0.95,
+       "mono": false
+      },
+      {
+       "family": "Stack Sans Headline",
+       "share": 0.03,
+       "mono": false
+      },
+      {
+       "family": "Inter Variable",
+       "share": 0.01,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0,
+       "mono": true
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      23,
+      24,
+      28,
+      30,
+      34,
+      36,
+      38,
+      48,
+      61,
+      77,
+      110,
+      207
+     ],
+     "sizeCount": 22,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 207.4,
+      "vw": 27,
+      "font": "Stack Sans Headline",
+      "text": "Aglaia"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.03,
+     "centerShare": 0.04,
+     "smallText": 90
+    },
+    "eyebrows": [
+     {
+      "text": "研究库",
+      "above": "305",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 1284
+     },
+     {
+      "text": "核心参考",
+      "above": "155",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 1284
+     },
+     {
+      "text": "首页策展",
+      "above": "12",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 1284
+     },
+     {
+      "text": "已发布风格",
+      "above": "39",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 1284
+     },
+     {
+      "text": "核心参考站",
+      "above": "Aesop",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1879
+     },
+     {
+      "text": "Morrow",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 11.9,
+      "top": 4634
+     },
+     {
+      "text": "Morrow",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 11.9,
+      "top": 4634
+     },
+     {
+      "text": "Morrow",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 11.9,
+      "top": 4634
+     },
+     {
+      "text": "Morrow",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 11.9,
+      "top": 4634
+     },
+     {
+      "text": "根据自己的内容生成原创版面，而不是参考站的复制品。",
+      "above": "风格样本",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 18,
+      "top": 6274
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4751
+     },
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4751
+     },
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4751
+     },
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4751
+     },
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4884
+     },
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4884
+     },
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4884
+     },
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4884
+     },
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4884
+     },
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4892
+     },
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4892
+     },
+     {
+      "text": "01",
+      "size": 20,
+      "top": 4892
+     }
+    ],
+    "color": {
+     "bodyBg": "#ebe5e3",
+     "bodyBgHsl": {
+      "h": 15,
+      "s": 0.17,
+      "l": 0.91
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ebe5e3",
+       "top": 106,
+       "hsl": {
+        "h": 15,
+        "s": 0.17,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#e1dad7",
+       "top": 300,
+       "hsl": {
+        "h": 18,
+        "s": 0.14,
+        "l": 0.86
+       }
+      },
+      {
+       "color": "#171716",
+       "top": 758,
+       "hsl": {
+        "h": 60,
+        "s": 0.02,
+        "l": 0.09
+       }
+      },
+      {
+       "color": "#f2eeeb",
+       "top": 4467,
+       "hsl": {
+        "h": 26,
+        "s": 0.21,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#2b2622",
+       "top": 5475,
+       "hsl": {
+        "h": 27,
+        "s": 0.12,
+        "l": 0.15
+       }
+      },
+      {
+       "color": "#f4efed",
+       "top": 7858,
+       "hsl": {
+        "h": 17,
+        "s": 0.24,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 7758,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#0f7d45",
+       "top": 9530,
+       "hsl": {
+        "h": 149,
+        "s": 0.79,
+        "l": 0.27
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#25332b",
+       "share": 0.5
+      },
+      {
+       "color": "#f2eeeb",
+       "share": 0.21
+      },
+      {
+       "color": "#2b2622",
+       "share": 0.15
+      },
+      {
+       "color": "#6a615d",
+       "share": 0.04
+      },
+      {
+       "color": "#f4efed",
+       "share": 0.03
+      }
+     ],
+     "button": {
+      "bg": "#e1dad7",
+      "hsl": {
+       "h": 18,
+       "s": 0.14,
+       "l": 0.86
+      },
+      "fg": "#2b2622"
+     },
+     "lowContrast": [
+      {
+       "text": "浏览参考站索引",
+       "ratio": 3.8,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#0f7d45",
+       "bg": "#e1dad7"
+      },
+      {
+       "text": "查看已发布提示词",
+       "ratio": 3.8,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#0f7d45",
+       "bg": "#e1dad7"
+      },
+      {
+       "text": "核心参考",
+       "ratio": 3.9,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#6a615d",
+       "bg": "#d7ceca"
+      },
+      {
+       "text": "首页策展",
+       "ratio": 3.9,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#6a615d",
+       "bg": "#d7ceca"
+      },
+      {
+       "text": "已发布风格",
+       "ratio": 3.9,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#6a615d",
+       "bg": "#d7ceca"
+      },
+      {
+       "text": "研究库 305 站 · 首页公开策展 12 站。策展摘要不冒充完整深拆。",
+       "ratio": 4.4,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#6a615d",
+       "bg": "#e1dad7"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 9,
+     "inHero": 7,
+     "radius": 0,
+     "height": 58,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文",
+      "参考站",
+      "工作台",
+      "参考站 12",
+      "艺术风格 39"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 1,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 2,
+     "boxRadius": 9,
+     "squareMedia": 4,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 1859
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 7220
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": true,
+     "height": 106,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter variable",
+     "jetbrains mono",
+     "stack sans headline",
+     "stack sans text"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 10289,
+    "margins": {
+     "left": 12,
+     "right": 12
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.flex-1.w-full",
+      "tag": "main",
+      "top": 106,
+      "height": 9796,
+      "words": 844,
+      "media": 5,
+      "middle": 24,
+      "heading": {
+       "text": "把一个网站，",
+       "size": 61,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 12,
+      "textLeft": -388,
+      "textRight": -975,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 9902,
+      "height": 387,
+      "words": 13,
+      "media": 0,
+      "middle": 256,
+      "heading": {
+       "text": "Aglaia",
+       "size": 110,
+       "tag": "a"
+      },
+      "left": 12,
+      "right": 12,
+      "textLeft": 12,
+      "textRight": 354,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "把一个网站， 拆成设计方法",
+      "size": 61,
+      "top": 324,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "Aglaia",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "参考站索引",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "十二条公开策展摘要。打开条目，查看真实研究范围与可迁移 Prompt。",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "显示 12 / 12 个策展条目",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "完整 305 站研究库不等于 305 个已公开详情页；这里只展示当前真实可用的策展内容。",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "拆解方法",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "只有把证据、变量和边界一起交付，观察才会变成可复用的方法。",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "风格样本",
+      "side": "left",
+      "px": 12
+     }
+    ],
+    "edges": [
+     {
+      "x": 28,
+      "n": 6
+     },
+     {
+      "x": 43,
+      "n": 4
+     },
+     {
+      "x": 12,
+      "n": 3
+     },
+     {
+      "x": 129,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 14,
+    "bodySize": 10,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.85,
+    0.79,
+    0.79,
+    0.89,
+    0.89,
+    0.89,
+    0.89,
+    0.89,
+    0.67,
+    0.83,
+    0.79,
+    0.71
+   ],
+   "motion": {
+    "elements": 22,
+    "css": 7,
+    "transitions": 15,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 13853,
+     "screens": 16.4,
+     "words": 807,
+     "img": 7,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 9,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 5,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 0,
+     "uiPictures": 3,
+     "pictureSamples": [
+      "swiss-style-card.webp",
+      "art-nouveau-card.webp",
+      "wabi-sabi-card.webp",
+      "memphis-card.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Aglaia",
+     "words": 1,
+     "chars": 6,
+     "lines": 1,
+     "size": 113.1,
+     "vw": 29,
+     "font": "Stack Sans Headline",
+     "weight": 500,
+     "tracking": -0.075,
+     "leading": 0.75,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.97,
+     "top": 112,
+     "tag": "div",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "把一个网站， 拆成设计方法",
+     "words": 2,
+     "lines": 2,
+     "size": 45,
+     "font": "Stack Sans Headline"
+    },
+    "headings": [
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 23,
+      "vw": 5.9,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": -0.035,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 7,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 113.1,
+      "vw": 29,
+      "font": "Stack Sans Headline",
+      "weight": 500,
+      "tracking": -0.075,
+      "leading": 0.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.97,
+      "top": 112,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "把一个网站， 拆成设计方法",
+      "words": 2,
+      "chars": 13,
+      "lines": 2,
+      "size": 45,
+      "vw": 11.5,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.045,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 358,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Aesop",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Stack Sans Text",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.2,
+      "top": 818,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "用材质、留白与克制的文案，让极简不等于冷漠。",
+      "words": 1,
+      "chars": 22,
+      "lines": 2,
+      "size": 25,
+      "vw": 6.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.3,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.78,
+      "top": 996,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "305",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 1312,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "155",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.38,
+      "top": 1312,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "12",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 1414,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "39",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.38,
+      "top": 1414,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "参考站索引",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 38,
+      "vw": 9.7,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.97,
+      "top": 1676,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aesop",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 2065,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "从规律到方案",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 29,
+      "vw": 7.4,
+      "font": "Stack Sans Headline",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.57,
+      "top": 7035,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7371,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7505,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7505,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7505,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7511,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7511,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7517,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7517,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7517,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7523,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7523,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7529,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7529,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7529,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7535,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7535,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7541,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Scent, in its quiet form.",
+      "words": 5,
+      "chars": 25,
+      "lines": 4,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 7541,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23.4,
+      "vw": 6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 7661,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23.4,
+      "vw": 6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 7795,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23.4,
+      "vw": 6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 7795,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23.4,
+      "vw": 6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 7795,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23.4,
+      "vw": 6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 7801,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23.4,
+      "vw": 6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 7801,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23.4,
+      "vw": 6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 7807,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23.4,
+      "vw": 6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 7807,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23.4,
+      "vw": 6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 7807,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23.4,
+      "vw": 6,
+      "font": "Stack Sans Text",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 7813,
+      "tag": "b",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 69,
+     "maxLines": 4,
+     "over2Lines": 18,
+     "statements": 4,
+     "centered": 8,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Stack Sans Text",
+       "share": 0.95,
+       "mono": false
+      },
+      {
+       "family": "Stack Sans Headline",
+       "share": 0.03,
+       "mono": false
+      },
+      {
+       "family": "Inter Variable",
+       "share": 0.01,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0,
+       "mono": true
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      23,
+      24,
+      28,
+      29,
+      36,
+      38,
+      45,
+      47,
+      56,
+      68,
+      90,
+      113
+     ],
+     "sizeCount": 22,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 113.1,
+      "vw": 29,
+      "font": "Stack Sans Headline",
+      "text": "Aglaia"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.04,
+     "smallText": 72
+    },
+    "eyebrows": [
+     {
+      "text": "研究库",
+      "above": "305",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 1280
+     },
+     {
+      "text": "核心参考",
+      "above": "155",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 1280
+     },
+     {
+      "text": "首页策展",
+      "above": "12",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 1382
+     },
+     {
+      "text": "已发布风格",
+      "above": "39",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 1382
+     },
+     {
+      "text": "核心参考站",
+      "above": "Aesop",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 2019
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7325
+     },
+     {
+      "text": "保留规律：用材质、节奏与克制文案建立温度。",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 7419
+     },
+     {
+      "text": "保留规律：用材质、节奏与克制文案建立温度。",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 7419
+     },
+     {
+      "text": "保留规律：用材质、节奏与克制文案建立温度。",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 7419
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "Botanical fragrance",
+      "above": "Scent, in its quiet form.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10.5,
+      "top": 7495
+     },
+     {
+      "text": "孟菲斯",
+      "above": "Material",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 10258
+     },
+     {
+      "text": "到社区推荐",
+      "above": "A",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 13158
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7661
+     },
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7795
+     },
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7795
+     },
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7795
+     },
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7801
+     },
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7801
+     },
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7807
+     },
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7807
+     },
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7807
+     },
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7813
+     },
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7813
+     },
+     {
+      "text": "01",
+      "size": 23.4,
+      "top": 7819
+     }
+    ],
+    "color": {
+     "bodyBg": "#ebe5e3",
+     "bodyBgHsl": {
+      "h": 15,
+      "s": 0.17,
+      "l": 0.91
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ebe5e3",
+       "top": 106,
+       "hsl": {
+        "h": 15,
+        "s": 0.17,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#e1dad7",
+       "top": 334,
+       "hsl": {
+        "h": 18,
+        "s": 0.14,
+        "l": 0.86
+       }
+      },
+      {
+       "color": "#171716",
+       "top": 746,
+       "hsl": {
+        "h": 60,
+        "s": 0.02,
+        "l": 0.09
+       }
+      },
+      {
+       "color": "#d2e0d4",
+       "top": 2307,
+       "hsl": {
+        "h": 129,
+        "s": 0.18,
+        "l": 0.85
+       }
+      },
+      {
+       "color": "#c1cfc4",
+       "top": 2715,
+       "hsl": {
+        "h": 133,
+        "s": 0.13,
+        "l": 0.78
+       }
+      },
+      {
+       "color": "#f2eeeb",
+       "top": 7021,
+       "hsl": {
+        "h": 26,
+        "s": 0.21,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#2b2622",
+       "top": 8594,
+       "hsl": {
+        "h": 27,
+        "s": 0.12,
+        "l": 0.15
+       }
+      },
+      {
+       "color": "#f4efed",
+       "top": 11109,
+       "hsl": {
+        "h": 17,
+        "s": 0.24,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 11074,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#0f7d45",
+       "top": 12921,
+       "hsl": {
+        "h": 149,
+        "s": 0.79,
+        "l": 0.27
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#25332b",
+       "share": 0.48
+      },
+      {
+       "color": "#f2eeeb",
+       "share": 0.23
+      },
+      {
+       "color": "#2b2622",
+       "share": 0.15
+      },
+      {
+       "color": "#6a615d",
+       "share": 0.05
+      },
+      {
+       "color": "#f4efed",
+       "share": 0.03
+      }
+     ],
+     "button": {
+      "bg": "#e1dad7",
+      "hsl": {
+       "h": 18,
+       "s": 0.14,
+       "l": 0.86
+      },
+      "fg": "#2b2622"
+     },
+     "lowContrast": [
+      {
+       "text": "浏览参考站索引",
+       "ratio": 3.8,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#0f7d45",
+       "bg": "#e1dad7"
+      },
+      {
+       "text": "核心参考",
+       "ratio": 3.9,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#6a615d",
+       "bg": "#d7ceca"
+      },
+      {
+       "text": "首页策展",
+       "ratio": 3.9,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#6a615d",
+       "bg": "#d7ceca"
+      },
+      {
+       "text": "已发布风格",
+       "ratio": 3.9,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#6a615d",
+       "bg": "#d7ceca"
+      },
+      {
+       "text": "研究库 305 站 · 首页公开策展 12 站。策展摘要不冒充完整深拆。",
+       "ratio": 4.4,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#6a615d",
+       "bg": "#e1dad7"
+      },
+      {
+       "text": "核心参考站",
+       "ratio": 4.4,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#6a615d",
+       "bg": "#e1dad7"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 8,
+     "inHero": 7,
+     "radius": 0,
+     "height": 52,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "跳到正文",
+      "参考站",
+      "工作台",
+      "参考站 12",
+      "艺术风格 39"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 1,
+     "boxRadius": 10,
+     "squareMedia": 1,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 10310
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": true,
+     "height": 106,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter variable",
+     "jetbrains mono",
+     "stack sans headline",
+     "stack sans text"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 13853,
+    "margins": {
+     "left": 6,
+     "right": 6
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.flex-1.w-full",
+      "tag": "main",
+      "top": 106,
+      "height": 13312,
+      "words": 748,
+      "media": 5,
+      "middle": 0,
+      "heading": {
+       "text": "把一个网站，",
+       "size": 45,
+       "tag": "h1"
+      },
+      "left": 6,
+      "right": 6,
+      "textLeft": -362,
+      "textRight": -1135,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 13418,
+      "height": 435,
+      "words": 13,
+      "media": 0,
+      "middle": 18,
+      "heading": {
+       "text": "Aglaia",
+       "size": 90,
+       "tag": "a"
+      },
+      "left": 12,
+      "right": 12,
+      "textLeft": 12,
+      "textRight": 50,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "把一个网站， 拆成设计方法",
+      "size": 45,
+      "top": 358,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "Aglaia",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "参考站索引",
+      "side": "left",
+      "px": 6
+     },
+     {
+      "text": "十二条公开策展摘要。打开条目，查看真实研究范围与可迁移 Prompt。",
+      "side": "left",
+      "px": 6
+     },
+     {
+      "text": "显示 12 / 12 个策展条目",
+      "side": "left",
+      "px": 6
+     },
+     {
+      "text": "完整 305 站研究库不等于 305 个已公开详情页；这里只展示当前真实可用的策展内容。",
+      "side": "left",
+      "px": 6
+     },
+     {
+      "text": "风格样本",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "从 39 个已发布风格页中选取十二个样本，每个都通向真实风格研究与配套 Prompt。",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "看懂好设计，做出自己的网站。",
+      "side": "left",
+      "px": 12
+     }
+    ],
+    "edges": [
+     {
+      "x": 30,
+      "n": 7
+     },
+     {
+      "x": 6,
+      "n": 2
+     },
+     {
+      "x": 18,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 11,
+    "bodySize": 12,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "1 headline(s) wrap past two lines at 1440px: \"把一个网站， 拆成设计方法\" → 4 lines (2 words, 61.9px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "23 eyebrow/kicker label(s) above headings: \"研究库\" above \"305\"; \"核心参考\" above \"155\"; \"首页策展\" above \"12\"; \"已发布风格\" above \"39\"; \"Botanical fragrance\" above \"Scent, in its quiet form.\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01\", \"01\", \"01\", \"01\", \"01\", \"01\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "card-rows",
+   "width": 1440,
+   "message": "3 rows of identical boxed cards.",
+   "fix": "Vary the composition; not every section is a card grid.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (section #f2eeeb, text #f2eeeb).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "contrast",
+   "width": 1440,
+   "message": "Low-contrast text: \"浏览参考站索引\" 3.8:1 needs 4.5:1; \"查看已发布提示词\" 3.8:1 needs 4.5:1; \"核心参考\" 3.9:1 needs 4.5:1; \"首页策展\" 3.9:1 needs 4.5:1",
+   "fix": "Darken or lighten the text colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "23 different font sizes (13, 14, 15, 16, 17, 18, 20, 21, 23, 24, 25, 33, 37, 43, 49, 58, 62, 63, 72, 80, 144, 220, 245).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "edge-text",
+   "width": 1440,
+   "message": "5 text block(s) sit within 16px of the screen edge: \"Aglaia\" (12px from the left); \"显示 12 / 12 个策展条目\" (12px from the left); \"完整 305 站研究库不等于 305 个已公开详情页；这里只\" (12px from the left); \"看懂好设计，做出自己的网站。\" (12px from the left)",
+   "fix": "Keep text inside the page margin (16–32px or more). Only display type deliberately bled past the edge may touch it.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 1440,
+   "message": "Large text lies under another element at some scroll position: \"提炼规律\" (screen 7, 25% hidden); \"Prompt 变量化\" (screen 7, 25% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "long-pin",
+   "width": 1440,
+   "message": "The same large text stays on screen for 3 screens in a row: \"参考站索引\"",
+   "fix": "A pinned element earns two screens, and something must change at each. Shorten the run or give every screen its own content."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 768,
+   "message": "90 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "18 headline(s) wrap past two lines at 390px: \"Scent, in its quiet form.\" → 4 lines (5 words, 56.2px); \"Scent, in its quiet form.\" → 4 lines (5 words, 56.2px); \"Scent, in its quiet form.\" → 4 lines (5 words, 56.2px); \"Scent, in its quiet form.\" → 4 lines (5 words, 56.2px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "name-only-title",
+   "width": 390,
+   "message": "The h1 is a bare name (\"把一个网站， 拆成设计方法\") and nothing else on the first screen says what this is.",
+   "fix": "Keep the name if it leads, and give the line under it (18px or more) the plain words: what it is, for whom, where or when. In the study of 97 Sites of the Day, first screens that named nothing lost usability and content points."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/after/desktop-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/after/desktop-page-01.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/after/desktop-page-02.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/after/desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/after/tablet-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/after/tablet-page-01.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/after/tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/after/mobile-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/after/mobile-page-01.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/after/mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

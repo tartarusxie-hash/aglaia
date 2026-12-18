@@ -1,0 +1,22 @@
+{
+  "name": "aglaia-generation-consumer",
+  "main": "src/queue-consumer.js",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": false,
+  "vars": {
+    "STUDIO_EXECUTION_URL": "https://aglaia.design/api/studio/internal/executions"
+  },
+  "queues": {
+    "consumers": [
+      {
+        "queue": "aglaia-generation-queue",
+        "max_batch_size": 3,
+        "max_batch_timeout": 5,
+        "max_retries": 100,
+        "dead_letter_queue": "aglaia-generation-dlq",
+        "max_concurrency": 10
+      }
+    ]
+  },
+  "observability": { "enabled": true }
+}

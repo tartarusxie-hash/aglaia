@@ -31,8 +31,18 @@ export class MockD1 {
     this.messageReads = new Map(); // `${message_id}:${user_id}` -> row
     this.blocks = new Map(); // `${blocker_id}:${blocked_id}` -> row
     this.reports = new Map();
+    this.siteSettings = new Map();
+    this.generationRuns = new Map();
+    this.studioAssets = new Map();
+    this.generationAssets = new Map(); // `${generation_id}:${asset_id}` -> row
+    this.studioDrafts = new Map();
+    this.draftAssets = new Map(); // `${draft_id}:${asset_id}` -> row
+    this.generationDownloads = new Map();
+    this.schemaMigrations = new Map();
+    this.generationRunColumns = new Set(["id", "user_id", "status", "input_json", "html", "model", "prompt_tokens", "completion_tokens", "error_message", "created_at", "completed_at"]);
     this.execCalls = [];
     this.ddlCalls = []; // ensureDb 逐条跑的迁移 DDL（CREATE TABLE / CREATE INDEX）
+    this.alterCalls = [];
   }
 
   async exec(sql) {
@@ -90,6 +100,7 @@ export class MockD1 {
   }
 
   _first(q, p) {
+    if (q.startsWith("update generation_runs set stage = 'preparing'") && q.includes("returning id")) return this._run(q, p);
     if (q.startsWith("insert into rate_limits") && q.includes("returning count")) {
       const current = this.rateLimits.get(p[0]);
       const row = current && current.expires_at > Math.floor(Date.now() / 1000)
@@ -115,6 +126,117 @@ export class MockD1 {
     if (q.startsWith("select password_hash from users where id = ?")) {
       const u = this._userById(p[0]);
       return u ? { password_hash: u.password_hash } : null;
+    }
+    if (q.startsWith("select value_json from site_settings where key = 'llm'")) {
+      const row = this.siteSettings.get("llm");
+      return row ? { value_json: row.value_json } : null;
+    }
+    if (q.startsWith("select value_json from site_settings where key = 'generation_queue'")) {
+      const row = this.siteSettings.get("generation_queue");
+      return row ? { value_json: row.value_json } : null;
+    }
+    if (q.startsWith("select id, kind, filename, mime, r2_key, preview_key from studio_assets where id = ?")) {
+      const row = this.studioAssets.get(p[0]);
+      return row ? { id: row.id, kind: row.kind, filename: row.filename, mime: row.mime, r2_key: row.r2_key, preview_key: row.preview_key } : null;
+    }
+    if (q.startsWith("select * from studio_assets where id = ? and user_id = ?")) {
+      const row = this.studioAssets.get(p[0]);
+      return row && row.user_id === p[1] ? { ...row } : null;
+    }
+    if (q.startsWith("select a.* from studio_assets a join generation_assets g") && q.includes("and a.id = ?")) {
+      const linked = [...this.generationAssets.values()].some((row) => row.generation_id === p[0] && row.asset_id === p[1]);
+      const row = linked ? this.studioAssets.get(p[1]) : null;
+      return row && row.kind === "image" ? { ...row } : null;
+    }
+    if (q.startsWith("select * from studio_assets where id = ?")) {
+      const row = this.studioAssets.get(p[0]);
+      return row ? { ...row } : null;
+    }
+    if (q.startsWith("select count(*) as total from generation_assets where asset_id = ?")) {
+      return { total: [...this.generationAssets.values()].filter((row) => row.asset_id === p[0]).length };
+    }
+    if (q.startsWith("select id, user_id, status, stage from generation_runs where id = ?")) {
+      const row = this.generationRuns.get(p[0]);
+      return row ? { id: row.id, user_id: row.user_id, status: row.status, stage: row.stage } : null;
+    }
+    if (q.startsWith("select id, user_id from generation_runs where id = ?")) {
+      const row = this.generationRuns.get(p[0]);
+      return row ? { id: row.id, user_id: row.user_id } : null;
+    }
+    if (q.startsWith("select count(*) as total, coalesce(sum(size_bytes), 0) as bytes")) {
+      const rows = [...this.studioAssets.values()];
+      return {
+        total: rows.length,
+        bytes: rows.reduce((sum, row) => sum + Number(row.size_bytes || 0), 0),
+        parsed: rows.filter((row) => ["parsed", "partial"].includes(row.parse_status)).length,
+        issues: rows.filter((row) => ["failed", "unsupported"].includes(row.parse_status)).length,
+      };
+    }
+    if (q.startsWith("select id from studio_assets where id = ? and user_id = ?")) {
+      const row = this.studioAssets.get(p[0]);
+      return row && row.user_id === p[1] ? { id: row.id } : null;
+    }
+    if (q.startsWith("select id from studio_drafts where id = ? and user_id = ?")) {
+      const row = this.studioDrafts.get(p[0]);
+      return row && row.user_id === p[1] ? { id: row.id } : null;
+    }
+    if (q.startsWith("select * from studio_drafts where id = ? and user_id = ?")) {
+      const row = this.studioDrafts.get(p[0]);
+      return row && row.user_id === p[1] ? { ...row } : null;
+    }
+    if (q.startsWith("select (select count(*) from generation_assets where asset_id = ?)")) {
+      return {
+        generations: [...this.generationAssets.values()].filter((row) => row.asset_id === p[0]).length,
+        drafts: [...this.draftAssets.values()].filter((row) => row.asset_id === p[1]).length,
+      };
+    }
+    if (q.startsWith("select * from generation_runs where id = ? and user_id = ?")) {
+      const row = this.generationRuns.get(p[0]);
+      return row && row.user_id === p[1] ? { ...row } : null;
+    }
+    if (q.startsWith("select * from generation_runs where user_id = ? and idempotency_key_hash = ?")) {
+      const row = [...this.generationRuns.values()].find((item) => item.user_id === p[0] && item.idempotency_key_hash === p[1]);
+      return row ? { ...row } : null;
+    }
+    if (q.startsWith("select sum(case when stage = 'queued'")) {
+      const rows = [...this.generationRuns.values()].filter((row) => row.user_id === p[0] && row.status === "pending");
+      return { queued: rows.filter((row) => row.stage === "queued").length, running: rows.filter((row) => row.stage !== "queued").length };
+    }
+    if (q.startsWith("select coalesce(max(version), 0) as version from generation_runs")) {
+      const rows = [...this.generationRuns.values()].filter((row) => row.root_id === p[0] && row.user_id === p[1]);
+      return { version: rows.reduce((max, row) => Math.max(max, Number(row.version) || 0), 0) };
+    }
+    if (q.startsWith("select * from generation_runs where id = ?")) {
+      const row = this.generationRuns.get(p[0]);
+      return row ? { ...row } : null;
+    }
+    if (q.startsWith("select count(*) as total, sum(case when status = 'pending' and stage = 'queued'")) {
+      const rows = [...this.generationRuns.values()];
+      const durations = (rows, start, end) => rows.filter((row) => row[start] != null && row[end] != null).map((row) => row[end] - row[start]);
+      const waits = durations(rows, "queued_at", "started_at");
+      const generations = durations(rows, "started_at", "completed_at");
+      return {
+        total: rows.length,
+        queued: rows.filter((row) => row.status === "pending" && row.stage === "queued").length,
+        running: rows.filter((row) => row.status === "pending" && row.stage !== "queued").length,
+        failed: rows.filter((row) => row.status === "failed").length,
+        succeeded: rows.filter((row) => row.status === "succeeded").length,
+        average_wait_seconds: waits.length ? waits.reduce((sum, value) => sum + value, 0) / waits.length : null,
+        average_generation_seconds: generations.length ? generations.reduce((sum, value) => sum + value, 0) / generations.length : null,
+        rate_limit_errors: rows.filter((row) => String(row.error_message || "").includes("频繁")).length,
+        timeout_errors: rows.filter((row) => String(row.error_message || "").includes("超时")).length,
+        truncation_errors: rows.filter((row) => String(row.error_message || "").includes("长度上限")).length,
+      };
+    }
+    if (q.startsWith("select count(*) as total, sum(case when status = 'succeeded'")) {
+      const rows = [...this.generationRuns.values()];
+      return {
+        total: rows.length,
+        succeeded: rows.filter((row) => row.status === "succeeded").length,
+        failed: rows.filter((row) => row.status === "failed").length,
+        prompt_tokens: rows.reduce((sum, row) => sum + row.prompt_tokens, 0),
+        completion_tokens: rows.reduce((sum, row) => sum + row.completion_tokens, 0),
+      };
     }
     if (q.startsWith("select user_id, expires_at from sessions where id = ?")) {
       const s = this.sessions.get(p[0]);
@@ -204,6 +326,47 @@ export class MockD1 {
   }
 
   _all(q, p) {
+    if (q.startsWith("pragma table_info(generation_runs)")) {
+      return [...this.generationRunColumns].map((name) => ({ name }));
+    }
+    if (q.startsWith("select * from studio_drafts where user_id = ? order by updated_at desc")) {
+      return [...this.studioDrafts.values()].filter((row) => row.user_id === p[0]).sort((a, b) => b.updated_at - a.updated_at).slice(0, 100).map((row) => ({ ...row }));
+    }
+    if (q.startsWith("select * from generation_runs where user_id = ? order by updated_at desc")) {
+      return [...this.generationRuns.values()].filter((row) => row.user_id === p[0]).sort((a, b) => (b.updated_at || b.created_at) - (a.updated_at || a.created_at)).slice(0, 100).map((row) => ({ ...row }));
+    }
+    if (q.startsWith("select a.* from studio_assets a join draft_assets d")) {
+      const ids = [...this.draftAssets.values()].filter((row) => row.draft_id === p[0]).map((row) => row.asset_id);
+      return ids.map((id) => this.studioAssets.get(id)).filter(Boolean).map((row) => ({ ...row }));
+    }
+    if (q.startsWith("select * from studio_assets where user_id = ? and in_draft = 1 order by")) {
+      return [...this.studioAssets.values()].filter((row) => row.user_id === p[0] && row.in_draft === 1).sort((a, b) => a.position - b.position || a.created_at - b.created_at).map((row) => ({ ...row }));
+    }
+    if (q.startsWith("select kind, size_bytes from studio_assets where user_id = ? and in_draft = 1")) {
+      return [...this.studioAssets.values()].filter((row) => row.user_id === p[0] && row.in_draft === 1).map((row) => ({ kind: row.kind, size_bytes: row.size_bytes }));
+    }
+    if (q.startsWith("select a.* from studio_assets a join generation_assets g")) {
+      const ids = [...this.generationAssets.values()].filter((row) => row.generation_id === p[0]).map((row) => row.asset_id);
+      return ids.map((id) => this.studioAssets.get(id)).filter(Boolean).sort((a, b) => a.position - b.position || a.created_at - b.created_at).map((row) => ({ ...row }));
+    }
+    if (q.startsWith("select asset_id from generation_assets where generation_id = ?")) {
+      return [...this.generationAssets.values()].filter((row) => row.generation_id === p[0]).map((row) => ({ asset_id: row.asset_id }));
+    }
+    if (q.startsWith("select * from studio_assets where (in_draft = 1") || q.startsWith("select * from studio_assets where ((in_draft = 1")) {
+      return [...this.studioAssets.values()].filter((row) => {
+        const expired = row.in_draft === 1 && row.expires_at > 0 && row.expires_at < p[0];
+        const orphan = row.in_draft === 0 && ![...this.generationAssets.values()].some((reference) => reference.asset_id === row.id);
+        const draftReferenced = [...this.draftAssets.values()].some((reference) => reference.asset_id === row.id);
+        return (expired || orphan) && !draftReferenced;
+      }).map((row) => ({ ...row }));
+    }
+    if ((q.startsWith("select g.id, g.user_id, g.status, g.input_json") || q.startsWith("select g.*, u.email")) && q.includes("from generation_runs g join users u")) {
+      return [...this.generationRuns.values()].sort((a, b) => b.created_at - a.created_at).slice(0, 12).map((row) => ({
+        ...row,
+        email: this.users.get(row.user_id)?.email,
+        nickname: this.users.get(row.user_id)?.nickname,
+      }));
+    }
     if (q.startsWith("select id, nickname, email, avatar_type") && q.includes("order by created_at desc")) {
       const [limit, offset] = p;
       const rows = [...this.users.values()]
@@ -304,10 +467,214 @@ export class MockD1 {
   }
 
   _run(q, p) {
+    if (q.startsWith("alter table generation_runs add column ")) {
+      const match = q.match(/^alter table generation_runs add column ([a-z_]+)/);
+      if (!match) throw new Error(`Unsupported ALTER: ${q}`);
+      if (this.generationRunColumns.has(match[1])) throw new Error(`duplicate column: ${match[1]}`);
+      this.generationRunColumns.add(match[1]);
+      this.alterCalls.push(q);
+      return { success: true, meta: { changes: 0 } };
+    }
+    if (q.startsWith("update generation_runs set root_id = id")) {
+      for (const row of this.generationRuns.values()) if (!row.root_id) row.root_id = row.id;
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("update generation_runs set queued_at = coalesce")) {
+      for (const row of this.generationRuns.values()) {
+        if (!row.queued_at) row.queued_at = row.created_at;
+        if (!row.updated_at) row.updated_at = row.created_at;
+        if (!row.version) row.version = 1;
+        row.stage = row.status === "pending" ? (row.stage || "queued") : "completed";
+      }
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("update generation_runs set status = 'queued' where status = 'pending'")) {
+      for (const row of this.generationRuns.values()) if (row.status === "pending") row.status = "queued";
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("insert into schema_migrations")) {
+      this.schemaMigrations.set(p[0], { version: p[0], applied_at: p[1] });
+      return { success: true, meta: { changes: 1 } };
+    }
     // 迁移 DDL：CREATE TABLE / CREATE INDEX（mock 不建真实表，只记调用）
-    if (q.startsWith("create table if not exists") || q.startsWith("create index if not exists")) {
+    if (q.startsWith("create table if not exists") || q.startsWith("create index if not exists") || q.startsWith("create unique index if not exists")) {
       this.ddlCalls.push(q);
       return { success: true, meta: { changes: 0 } };
+    }
+    if (q.startsWith("insert into site_settings")) {
+      const key = q.includes("values ('generation_queue'") ? "generation_queue" : "llm";
+      this.siteSettings.set(key, { key, value_json: p[0], updated_at: p[1] });
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("insert into studio_assets")) {
+      const fields = ["id", "user_id", "kind", "filename", "extension", "mime", "size_bytes", "r2_key", "preview_key", "status", "parse_status", "text_key", "text_chars", "page_count", "note", "purpose", "position", "in_draft", "error_message", "created_at", "expires_at"];
+      const row = Object.fromEntries(fields.map((field, index) => [field, p[index]]));
+      this.studioAssets.set(row.id, row);
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("update studio_assets set mime = ?, status = ?, parse_status = ?")) {
+      const row = this.studioAssets.get(p[7]);
+      if (row) Object.assign(row, { mime: p[0], status: p[1], parse_status: p[2], text_key: p[3], text_chars: p[4], page_count: p[5], error_message: p[6] });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update studio_assets set note = ?, purpose = ?, position = ?")) {
+      const row = this.studioAssets.get(p[3]);
+      if (row) Object.assign(row, { note: p[0], purpose: p[1], position: p[2] });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update studio_assets set status = 'processing'")) {
+      const row = this.studioAssets.get(p[0]);
+      if (row) Object.assign(row, { status: "processing", parse_status: "pending", text_key: "", text_chars: 0, page_count: 0, error_message: "" });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update studio_assets set status = 'ready', parse_status = ?")) {
+      const row = this.studioAssets.get(p[5]);
+      if (row) Object.assign(row, { status: "ready", parse_status: p[0], text_key: p[1], text_chars: p[2], page_count: p[3], error_message: p[4] });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update studio_assets set in_draft = case when exists")) {
+      const row = this.studioAssets.get(p[1]);
+      const referenced = [...this.draftAssets.values()].some((reference) => reference.asset_id === p[0]);
+      if (row) Object.assign(row, { in_draft: referenced ? 1 : 0, expires_at: 0 });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update studio_assets set in_draft = 1, expires_at = 0")) {
+      const row = this.studioAssets.get(p[0]);
+      if (row && row.user_id === p[1]) Object.assign(row, { in_draft: 1, expires_at: 0 });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update studio_assets set in_draft = 0, expires_at = 0")) {
+      const row = this.studioAssets.get(p[0]);
+      if (row) Object.assign(row, { in_draft: 0, expires_at: 0 });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("insert into generation_assets")) {
+      const row = { generation_id: p[0], asset_id: p[1] };
+      this.generationAssets.set(`${p[0]}:${p[1]}`, row);
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("delete from generation_assets where asset_id = ?")) {
+      let changes = 0;
+      for (const [key, row] of this.generationAssets) if (row.asset_id === p[0]) { this.generationAssets.delete(key); changes++; }
+      return { success: true, meta: { changes } };
+    }
+    if (q.startsWith("delete from generation_assets where generation_id = ?")) {
+      let changes = 0;
+      for (const [key, row] of this.generationAssets) if (row.generation_id === p[0]) { this.generationAssets.delete(key); changes++; }
+      return { success: true, meta: { changes } };
+    }
+    if (q.startsWith("delete from studio_assets where id = ?")) {
+      const deleted = this.studioAssets.delete(p[0]);
+      return { success: true, meta: { changes: deleted ? 1 : 0 } };
+    }
+    if (q.startsWith("delete from generation_runs where id = ?")) {
+      const deleted = this.generationRuns.delete(p[0]);
+      return { success: true, meta: { changes: deleted ? 1 : 0 } };
+    }
+    if (q.startsWith("insert into studio_drafts")) {
+      const fields = ["id", "user_id", "title", "input_json", "direction_json", "parent_generation_id", "created_at", "updated_at"];
+      const row = Object.fromEntries(fields.map((field, index) => [field, p[index]]));
+      row.submitted_generation_id = null;
+      this.studioDrafts.set(row.id, row);
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("update studio_drafts set title = ?")) {
+      const row = this.studioDrafts.get(p[5]);
+      if (row && row.user_id === p[6]) Object.assign(row, { title: p[0], input_json: p[1], direction_json: p[2], parent_generation_id: p[3], updated_at: p[4] });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update studio_drafts set submitted_generation_id = ?")) {
+      const row = this.studioDrafts.get(p[2]);
+      if (row && row.user_id === p[3]) { row.submitted_generation_id = p[0]; row.updated_at = p[1]; }
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("insert into draft_assets")) {
+      const row = { draft_id: p[0], asset_id: p[1] };
+      this.draftAssets.set(`${p[0]}:${p[1]}`, row);
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("delete from draft_assets where draft_id = ?")) {
+      let changes = 0;
+      for (const [key, row] of this.draftAssets) if (row.draft_id === p[0]) { this.draftAssets.delete(key); changes++; }
+      return { success: true, meta: { changes } };
+    }
+    if (q.startsWith("delete from draft_assets where asset_id = ?")) {
+      let changes = 0;
+      for (const [key, row] of this.draftAssets) if (row.asset_id === p[0]) { this.draftAssets.delete(key); changes++; }
+      return { success: true, meta: { changes } };
+    }
+    if (q.startsWith("delete from studio_drafts where id = ?")) {
+      const row = this.studioDrafts.get(p[0]);
+      const deleted = row && row.user_id === p[1] ? this.studioDrafts.delete(p[0]) : false;
+      return { success: true, meta: { changes: deleted ? 1 : 0 } };
+    }
+    if (q.startsWith("insert into generation_downloads")) {
+      const row = { id: p[0], generation_id: p[1], user_id: p[2], created_at: p[3] };
+      this.generationDownloads.set(row.id, row);
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("insert into generation_runs")) {
+      if (q.includes("idempotency_key_hash")) {
+        const fields = ["id", "user_id", "input_json", "model", "created_at", "parent_id", "root_id", "version", "revision_instruction", "direction_json", "idempotency_key_hash", "draft_id", "queued_at", "updated_at"];
+        const row = Object.fromEntries(fields.map((field, index) => [field, p[index]]));
+        Object.assign(row, { status: "pending", html: "", prompt_tokens: 0, completion_tokens: 0, error_message: "", completed_at: null, stage: "queued", attempts: 0, started_at: null });
+        if (row.idempotency_key_hash && [...this.generationRuns.values()].some((item) => item.user_id === row.user_id && item.idempotency_key_hash === row.idempotency_key_hash)) throw new Error("UNIQUE constraint failed: generation_runs.idempotency_key_hash");
+        this.generationRuns.set(row.id, row);
+      } else {
+        const [id, userId, inputJson, model, createdAt] = p;
+        this.generationRuns.set(id, { id, user_id: userId, status: "pending", input_json: inputJson, html: "", model, prompt_tokens: 0, completion_tokens: 0, error_message: "", created_at: createdAt, completed_at: null, stage: "queued", version: 1, attempts: 0, root_id: id, direction_json: "{}", revision_instruction: "" });
+      }
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("update generation_runs set stage = 'preparing'") && q.includes("returning id")) {
+      const row = this.generationRuns.get(p[2]);
+      if (!row || row.status !== "pending" || row.stage !== "queued") return null;
+      const running = [...this.generationRuns.values()].filter((item) => item.status === "pending" && item.stage !== "queued");
+      if (running.length >= p[3]) return null;
+      if (running.some((item) => item.user_id === p[4] && item.id !== p[5])) return null;
+      if (!row.started_at) row.started_at = p[0];
+      row.updated_at = p[1]; row.stage = "preparing"; row.attempts = Number(row.attempts || 0) + 1;
+      return { id: row.id };
+    }
+    if (q.startsWith("update generation_runs set status = 'pending', stage = 'queued', error_message = ''")) {
+      const row = this.generationRuns.get(p[2]);
+      if (row?.status === "failed") Object.assign(row, { status: "pending", stage: "queued", error_message: "", completed_at: null, started_at: null, queued_at: p[0], updated_at: p[1], attempts: 0 });
+      return { success: true, meta: { changes: row?.status === "pending" ? 1 : 0 } };
+    }
+    if (q.startsWith("update generation_runs set stage = ?, updated_at = ?")) {
+      const row = this.generationRuns.get(p[2]);
+      if (row && row.status === "pending") { row.stage = p[0]; row.updated_at = p[1]; }
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update generation_runs set stage = 'queued', started_at = null")) {
+      const row = this.generationRuns.get(p[2]);
+      if (row && row.status === "pending") Object.assign(row, { stage: "queued", started_at: null, error_message: p[0], updated_at: p[1] });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update generation_runs set status = 'failed', stage = 'completed', error_message = '任务入队失败")) {
+      const row = this.generationRuns.get(p[2]);
+      if (row) Object.assign(row, { status: "failed", stage: "completed", error_message: "任务入队失败，请重新提交", completed_at: p[0], updated_at: p[1] });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update generation_runs set status = 'succeeded', stage = 'completed'")) {
+      const row = this.generationRuns.get(p[5]);
+      if (row) Object.assign(row, { status: "succeeded", stage: "completed", html: p[0], prompt_tokens: p[1], completion_tokens: p[2], error_message: "", completed_at: p[3], updated_at: p[4] });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update generation_runs set status = 'failed', stage = 'completed'")) {
+      const row = this.generationRuns.get(p[5]);
+      if (row) Object.assign(row, { status: "failed", stage: "completed", error_message: p[0], prompt_tokens: p[1], completion_tokens: p[2], completed_at: p[3], updated_at: p[4] });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update generation_runs set status = 'succeeded'")) {
+      const row = this.generationRuns.get(p[4]);
+      if (row) Object.assign(row, { status: "succeeded", html: p[0], prompt_tokens: p[1], completion_tokens: p[2], completed_at: p[3] });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update generation_runs set status = 'failed'")) {
+      const row = this.generationRuns.get(p[4]);
+      if (row) Object.assign(row, { status: "failed", error_message: p[0], prompt_tokens: p[1], completion_tokens: p[2], completed_at: p[3] });
+      return { success: true, meta: { changes: row ? 1 : 0 } };
     }
     // 官方账号种子：INSERT ... SELECT ... WHERE NOT EXISTS
     if (q.startsWith("insert into users") && q.includes("where not exists")) {

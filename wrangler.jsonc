@@ -1,0 +1,20 @@
+{
+  "name": "aglaia",
+  "pages_build_output_dir": "dist",
+  "compatibility_date": "2026-12-18",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aglaia-db",
+      "database_id": "1455921e-8cf8-41e2-b7b3-25d62f7957a5"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "GENERATION_QUEUE",
+        "queue": "aglaia-generation-queue"
+      }
+    ]
+  }
+}

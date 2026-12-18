@@ -1,0 +1,151 @@
+---
+import type { Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+---
+<section id="generation-progress" class="generation-progress" hidden aria-labelledby="generation-progress-title" data-generation-progress>
+  <div class="progress-copy">
+    <span class="table-label">QUEUE / {en ? "REAL SERVER STATUS" : "真实服务端状态"}</span>
+    <h2 id="generation-progress-title" data-progress-title>{en ? "Your website is entering the queue" : "网站任务正在进入队列"}</h2>
+    <p data-progress-copy>{en ? "You can leave or refresh this page. The task will continue on the server." : "可以离开或刷新页面，任务会在服务端继续执行。"}</p>
+    <p class="progress-error" data-progress-error role="alert" hidden></p>
+  </div>
+  <div class="progress-visual" data-progress-visual="queued" aria-hidden="true">
+    <svg viewBox="0 0 640 300" role="presentation">
+      <path class="wire wire-page" d="M36 30H604V270H36Z M36 70H604 M250 70V270" />
+      <path class="wire wire-nav" d="M58 51H180 M490 51H574" />
+      <path class="wire wire-hero" d="M282 104H510 M282 130H456 M282 171H350" />
+      <path class="wire wire-side" d="M62 104H214 M62 130H190 M62 170H214V238H62Z" />
+      <path class="wire wire-content" d="M282 205H376V242H282Z M398 205H492V242H398Z M514 205H574V242H514Z" />
+      <path class="scan-line" d="M36 78H604" />
+    </svg>
+  </div>
+  <ol class="progress-stages" aria-label={en ? "Generation stages" : "生成阶段"}>
+    <li data-stage="queued"><span>01</span>{en ? "Queued" : "等待排队"}</li>
+    <li data-stage="preparing"><span>02</span>{en ? "Preparing brief" : "整理需求"}</li>
+    <li data-stage="generating"><span>03</span>{en ? "Generating" : "模型生成"}</li>
+    <li data-stage="validating"><span>04</span>{en ? "Validating" : "完整性校验"}</li>
+    <li data-stage="finalizing"><span>05</span>{en ? "Saving version" : "保存版本"}</li>
+  </ol>
+</section>
+<style>
+  .generation-progress { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #17233d; }
+  .generation-progress[hidden] { display: none; }
+  .progress-copy { padding: 36px 32px; }
+  .progress-copy h2 { margin: 0; font-size: clamp(28px, 4vw, 44px); font-weight: 500; letter-spacing: -.045em; }
+  .progress-copy p { max-width: 480px; margin: 16px 0 0; color: #586174; font-size: 14px; line-height: 1.75; }
+  .progress-copy .progress-error { color: #913b32; }
+  .progress-visual { display: flex; min-height: 300px; align-items: center; border-left: 1px solid #17233d; background: #eeeae1; }
+  .progress-visual svg { display: block; width: 100%; height: auto; }
+  .wire { fill: none; stroke: #7a8190; stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: stroke 240ms ease-out; }
+  .wire-nav, .wire-hero, .wire-side, .wire-content { opacity: .24; transition: opacity 240ms ease-out; }
+  .progress-visual[data-progress-visual="preparing"] .wire-nav, .progress-visual[data-progress-visual="preparing"] .wire-side,
+  .progress-visual[data-progress-visual="generating"] .wire, .progress-visual[data-progress-visual="validating"] .wire,
+  .progress-visual[data-progress-visual="finalizing"] .wire { opacity: 1; stroke: #17233d; }
+  .progress-visual[data-progress-visual="generating"] .wire-hero { stroke-dasharray: 12 7; animation: drafting 1.8s linear infinite; }
+  .scan-line { fill: none; stroke: #06786c; stroke-width: 2; opacity: 0; }
+  .progress-visual[data-progress-visual="generating"] .scan-line, .progress-visual[data-progress-visual="validating"] .scan-line { opacity: .7; animation: scanning 2.4s ease-in-out infinite alternate; }
+  .progress-stages { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; border-top: 1px solid #17233d; list-style: none; }
+  .progress-stages li { padding: 18px 20px; border-right: 1px solid #17233d; color: #656e7f; font-size: 12px; }
+  .progress-stages li:last-child { border-right: 0; }
+  .progress-stages li span { display: block; margin-bottom: 5px; font-family: "JetBrains Mono", monospace; font-size: 10px; }
+  .progress-stages li.active { background: #17233d; color: #fff; }
+  .progress-stages li.done { color: #06786c; }
+  @keyframes drafting { to { stroke-dashoffset: -38; } }
+  @keyframes scanning { from { transform: translateY(0); } to { transform: translateY(180px); } }
+  @media (prefers-reduced-motion: reduce) { .wire, .scan-line { animation: none !important; transition: none !important; } }
+  @media (max-width: 760px) {
+    .generation-progress { grid-template-columns: 1fr; }
+    .progress-copy { padding: 28px 22px; }
+    .progress-visual { min-height: 210px; border-top: 1px solid #17233d; border-left: 0; }
+    .progress-stages { grid-template-columns: 1fr; }
+    .progress-stages li { display: flex; gap: 16px; padding: 13px 22px; border-right: 0; border-bottom: 1px solid #17233d; }
+    .progress-stages li:last-child { border-bottom: 0; }
+    .progress-stages li span { margin: 0; }
+  }
+</style>
+<script>
+  import { studioClient, announce, type Generation } from "../lib/studio-client";
+  const en = document.documentElement.lang === "en";
+  const root = document.querySelector<HTMLElement>("[data-generation-progress]")!;
+  const visual = document.querySelector<HTMLElement>("[data-progress-visual]")!;
+  const title = document.querySelector<HTMLElement>("[data-progress-title]")!;
+  const copy = document.querySelector<HTMLElement>("[data-progress-copy]")!;
+  const errorCopy = document.querySelector<HTMLElement>("[data-progress-error]")!;
+  const order = ["queued", "preparing", "generating", "validating", "finalizing"];
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  let currentId = "";
+  let requestSerial = 0;
+  const labels: Record<string, [string, string, string, string]> = {
+    queued: [en ? "Waiting for a generation slot" : "任务已入队，等待执行", en ? "Queued on the server" : "服务端已接收任务", en ? "Other tasks may be running. This page can be safely refreshed." : "其他任务可能正在执行，你可以安全刷新此页面。", ""],
+    preparing: [en ? "Preparing your brief and source files" : "正在整理需求与素材", en ? "Preparing" : "整理需求", en ? "The server is validating your brief and reading the submitted materials." : "服务端正在校验简报并读取已提交素材。", ""],
+    generating: [en ? "The model is building your website" : "模型正在生成网站", en ? "Generating" : "模型生成", en ? "Layout, content and interactions are being written as a complete HTML document." : "模型正在把版式、内容和交互写成完整 HTML 文档。", ""],
+    validating: [en ? "Checking the generated document" : "正在检查生成文档", en ? "Validating" : "完整性校验", en ? "Checking document completeness and whether the model output was truncated." : "正在检查文档完整性，以及模型输出是否被截断。", ""],
+    finalizing: [en ? "Saving your website and version" : "正在保存网站与版本", en ? "Finalizing" : "保存版本", en ? "The completed document is being attached to your history and download endpoints." : "完整文档正在写入历史记录，并准备离线下载文件。", ""],
+  };
+  function render(generation: Generation) {
+    root.hidden = false;
+    errorCopy.hidden = true;
+    if (generation.status === "failed") {
+      visual.dataset.progressVisual = "queued";
+      title.textContent = en ? "This version could not be generated" : "这个版本未能完成生成";
+      copy.textContent = en ? "Your earlier versions and draft remain available. You can adjust the brief and submit again." : "旧版本与草稿仍然保留，可以调整需求后重新提交。";
+      errorCopy.textContent = generation.error || (en ? "Generation failed. Please try again." : "生成失败，请稍后重试。");
+      errorCopy.hidden = false;
+      announce("aglaia:generation-failed", { generation });
+      return true;
+    }
+    if (generation.status === "succeeded") {
+      root.hidden = true;
+      announce("aglaia:generation-ready", { generation });
+      return true;
+    }
+    const stage = order.includes(generation.stage) ? generation.stage : "queued";
+    const activeIndex = order.indexOf(stage);
+    visual.dataset.progressVisual = stage;
+    title.textContent = labels[stage][0];
+    copy.textContent = labels[stage][2];
+    document.querySelectorAll<HTMLElement>("[data-stage]").forEach((item) => {
+      const index = order.indexOf(item.dataset.stage!);
+      item.classList.toggle("active", index === activeIndex);
+      item.classList.toggle("done", index < activeIndex);
+      item.setAttribute("aria-current", index === activeIndex ? "step" : "false");
+    });
+    announce("aglaia:generation-progress", { generation });
+    return false;
+  }
+  async function refresh() {
+    if (!currentId) return;
+    const serial = ++requestSerial;
+    try {
+      const { generation } = await studioClient.getGeneration(currentId);
+      if (serial !== requestSerial || generation.id !== currentId) return;
+      const terminal = render(generation);
+      announce("aglaia:history-refresh");
+      if (terminal) { currentId = ""; return; }
+    } catch (error) {
+      copy.textContent = error instanceof Error ? error.message : (en ? "Status temporarily unavailable. Retrying automatically." : "状态暂时无法读取，将自动重试。");
+    }
+    schedule();
+  }
+  function schedule() {
+    if (timer) clearTimeout(timer);
+    if (!currentId) return;
+    timer = setTimeout(refresh, document.hidden ? 8_000 : 2_500);
+  }
+  function open(generation: Generation) {
+    currentId = generation.id;
+    requestSerial++;
+    if (timer) clearTimeout(timer);
+    const terminal = render(generation);
+    if (terminal) currentId = "";
+    else schedule();
+  }
+  document.addEventListener("aglaia:job-created", (event) => open((event as CustomEvent<{ generation: Generation }>).detail.generation));
+  document.addEventListener("aglaia:generation-open", (event) => {
+    const generation = (event as CustomEvent<{ generation: Generation }>).detail.generation;
+    if (["queued", "running", "failed"].includes(generation.status)) open(generation);
+  });
+  document.addEventListener("visibilitychange", () => { if (currentId && !document.hidden) refresh(); else schedule(); });
+</script>

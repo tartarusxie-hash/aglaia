@@ -1,0 +1,133 @@
+---
+import { INDUSTRIES, STYLES, optionLabel } from "../lib/recipe-options";
+import type { Lang } from "../lib/i18n";
+
+interface Props { lang: Lang; full?: boolean }
+const { lang, full = false } = Astro.props;
+const en = lang === "en";
+const initialIndustry = INDUSTRIES[0];
+const initialStyle = STYLES[0];
+const defaultNeed = en ? "A clear marketing site with a focused hero, product explanation and conversion path." : "一个重点清晰的营销官网，包含聚焦的首屏、产品说明与转化路径。";
+const promptFor = (industry: string, style: string, need: string) => en
+  ? `Use Aglaia MCP to create an original website for me.\n\nIndustry: ${industry}\nDesign direction: ${style}\nProduct need: ${need}\n\n1. Call search_recipes with the industry, style and need. Search the core collection by default and compare the returned summaries.\n2. Choose one primary recipe and, only when useful, up to two auxiliary recipes with named parts to borrow.\n3. Call mix_recipes with my brand and content variables. Follow its conflict_rules, generation_prompt and acceptance criteria.\n4. Keep do_not_copy attached. Do not reproduce source-site copy, images, logos, screenshots or code.\n\nIf Aglaia MCP is not connected yet, tell me before proceeding.`
+  : `请使用 Aglaia MCP 为我生成一个原创网站。\n\n行业：${industry}\n设计方向：${style}\n产品需求：${need}\n\n1. 调用 search_recipes，传入以上行业、风格与需求；默认检索核心层，并比较返回的摘要。\n2. 选择一个主配方；确有需要时，再加入最多两个辅配方，并明确各自只借哪一部分。\n3. 调用 mix_recipes，带入我的品牌与内容变量；遵守返回的 conflict_rules、generation_prompt 和验收标准。\n4. 始终保留 do_not_copy，不复制来源网站的文案、图片、Logo、截图或代码。\n\n如果尚未接入 Aglaia MCP，请先告诉我，不要假装已经调用。`;
+const initialPrompt = promptFor(optionLabel(initialIndustry, lang), optionLabel(initialStyle, lang), defaultNeed);
+---
+<div class="recipe-picker" data-recipe-picker data-use-query={full ? "true" : "false"}>
+  <form class="picker-controls" data-recipe-form>
+    <div class="control-heading"><span>{en ? "YOUR DIRECTION" : "你的方向"}</span><i aria-hidden="true">01—03</i></div>
+    <label>
+      <span><b>01</b>{en ? "Industry" : "行业"}</span>
+      <select name="industry" aria-label={en ? "Choose an industry" : "选择行业"}>
+        {INDUSTRIES.map((option) => <option value={option.value} selected={option.value === initialIndustry.value}>{optionLabel(option, lang)}</option>)}
+      </select>
+    </label>
+    <label>
+      <span><b>02</b>{en ? "Design direction" : "设计方向"}</span>
+      <select name="style" aria-label={en ? "Choose a design direction" : "选择设计方向"}>
+        {STYLES.map((option) => <option value={option.value} selected={option.value === initialStyle.value}>{optionLabel(option, lang)}</option>)}
+      </select>
+    </label>
+    <label>
+      <span><b>03</b>{en ? "What are you making?" : "你要做什么？"}</span>
+      <textarea name="need" rows="4" aria-label={en ? "Describe your product need" : "描述产品需求"}>{defaultNeed}</textarea>
+    </label>
+    <p class="local-note">{en ? "The instruction is composed locally in your browser. Nothing is uploaded." : "指令在你的浏览器本地生成，不会上传填写内容。"}</p>
+  </form>
+  <div class="picker-output">
+    <div class="output-heading"><span>{en ? "WEBSITE DESIGN PROMPT" : "网站设计prompt"}</span><span class="output-state"><i aria-hidden="true"></i>{en ? "Ready to copy" : "可以复制"}</span></div>
+    <pre tabindex="0"><code data-recipe-output>{initialPrompt}</code></pre>
+    <div class="output-actions">
+      <button type="submit" form={full ? "pick-recipe-form" : "home-recipe-form"} data-copy-recipe hidden>{en ? "Copy for your AI" : "复制给 AI"}<span aria-hidden="true">↗</span></button>
+      <span data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+<style>
+  .recipe-picker { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); border: 1px solid #17233d; background: #fffdf8; }
+  .picker-controls { padding: 26px 28px; }
+  .control-heading, .output-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; color: #656e7f; font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .08em; }
+  .control-heading i { font-style: normal; }
+  .picker-controls label { display: block; margin-top: 20px; }
+  .picker-controls label > span { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: #465168; font-size: 12px; font-weight: 500; }
+  .picker-controls label b { color: #7a6125; font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 400; }
+  .picker-controls select, .picker-controls textarea { width: 100%; border: 0; border-bottom: 1px solid #b8b8b2; border-radius: 0; background: transparent; color: #17233d; font-size: 15px; }
+  .picker-controls select { min-height: 44px; padding: 6px 28px 8px 0; cursor: pointer; }
+  .picker-controls textarea { min-height: 96px; padding: 8px 0; line-height: 1.7; resize: vertical; }
+  .picker-controls select:focus, .picker-controls textarea:focus { border-bottom-color: #06786c; outline: 0; }
+  .picker-controls select:focus-visible, .picker-controls textarea:focus-visible { outline: 2px solid #06786c; outline-offset: 4px; }
+  .local-note { margin: 20px 0 0; color: #656e7f; font-size: 11px; }
+  .picker-output { display: flex; min-width: 0; flex-direction: column; padding: 26px 28px; background: #17233d; color: #f7f4ed; }
+  .output-heading { margin-bottom: 14px; color: #aeb6c4; }
+  .output-state { display: inline-flex; align-items: center; gap: 7px; letter-spacing: 0; }
+  .output-state i { width: 6px; height: 6px; border-radius: 50%; background: #54b8a7; }
+  .picker-output pre { min-height: 330px; flex: 1; margin: 0; padding: 12px 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .picker-output code { color: #e5e8ed; font-family: "JetBrains Mono", "PingFang SC", monospace; font-size: 12px; line-height: 1.85; }
+  .output-actions { display: flex; min-height: 50px; align-items: center; gap: 16px; padding-top: 16px; border-top: 1px solid #354159; }
+  .output-actions button { display: inline-flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 36px; padding: 10px 16px; border: 1px solid #54b8a7; border-radius: 4px; background: #54b8a7; color: #102d2a; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .output-actions button:hover { background: #76cbbb; }
+  .output-actions > span { color: #b8c0cc; font-size: 11px; }
+  @media (max-width: 760px) {
+    .recipe-picker { grid-template-columns: 1fr; }
+    .picker-controls, .picker-output { padding: 22px 20px; }
+    .picker-output pre { min-height: 300px; }
+    .output-actions { align-items: flex-start; flex-direction: column; }
+    .output-actions button { width: 100%; }
+  }
+</style>
+<script>
+  const picker = document.querySelector<HTMLElement>("[data-recipe-picker]");
+  if (picker) {
+    const form = picker.querySelector<HTMLFormElement>("[data-recipe-form]")!;
+    const output = picker.querySelector<HTMLElement>("[data-recipe-output]")!;
+    const copyButton = picker.querySelector<HTMLButtonElement>("[data-copy-recipe]")!;
+    const status = picker.querySelector<HTMLElement>("[data-copy-status]")!;
+    const industry = form.elements.namedItem("industry") as HTMLSelectElement;
+    const style = form.elements.namedItem("style") as HTMLSelectElement;
+    const need = form.elements.namedItem("need") as HTMLTextAreaElement;
+    const en = document.documentElement.lang === "en";
+    const formId = picker.dataset.useQuery === "true" ? "pick-recipe-form" : "home-recipe-form";
+    form.id = formId;
+    copyButton.setAttribute("form", formId);
+    copyButton.hidden = false;
+
+    function selectedLabel(select: HTMLSelectElement) {
+      return select.options[select.selectedIndex]?.textContent?.trim() || select.value;
+    }
+    function compose() {
+      const industryLabel = selectedLabel(industry);
+      const styleLabel = selectedLabel(style);
+      const productNeed = need.value.trim() || (en ? "An original, focused website." : "一个重点清晰的原创网站。");
+      output.textContent = en
+        ? `Use Aglaia MCP to create an original website for me.\n\nIndustry: ${industryLabel}\nDesign direction: ${styleLabel}\nProduct need: ${productNeed}\n\n1. Call search_recipes with the industry, style and need. Search the core collection by default and compare the returned summaries.\n2. Choose one primary recipe and, only when useful, up to two auxiliary recipes with named parts to borrow.\n3. Call mix_recipes with my brand and content variables. Follow its conflict_rules, generation_prompt and acceptance criteria.\n4. Keep do_not_copy attached. Do not reproduce source-site copy, images, logos, screenshots or code.\n\nIf Aglaia MCP is not connected yet, tell me before proceeding.`
+        : `请使用 Aglaia MCP 为我生成一个原创网站。\n\n行业：${industryLabel}\n设计方向：${styleLabel}\n产品需求：${productNeed}\n\n1. 调用 search_recipes，传入以上行业、风格与需求；默认检索核心层，并比较返回的摘要。\n2. 选择一个主配方；确有需要时，再加入最多两个辅配方，并明确各自只借哪一部分。\n3. 调用 mix_recipes，带入我的品牌与内容变量；遵守返回的 conflict_rules、generation_prompt 和验收标准。\n4. 始终保留 do_not_copy，不复制来源网站的文案、图片、Logo、截图或代码。\n\n如果尚未接入 Aglaia MCP，请先告诉我，不要假装已经调用。`;
+      status.textContent = "";
+    }
+
+    if (picker.dataset.useQuery === "true") {
+      const params = new URLSearchParams(location.search);
+      const requestedIndustry = params.get("industry") || "";
+      const requestedStyle = params.get("style") || "";
+      if (Array.from(industry.options).some((option) => option.value === requestedIndustry)) industry.value = requestedIndustry;
+      if (Array.from(style.options).some((option) => option.value === requestedStyle)) style.value = requestedStyle;
+    }
+    form.addEventListener("input", compose);
+    form.addEventListener("change", compose);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      compose();
+      try {
+        await navigator.clipboard.writeText(output.textContent || "");
+        status.textContent = en ? "Copied. Paste it into your AI." : "已复制，粘贴给你的 AI 即可。";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(output);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.textContent = en ? "Selected — press ⌘/Ctrl+C." : "已选中，请按 ⌘/Ctrl+C。";
+      }
+    });
+    compose();
+  }
+</script>

@@ -9,7 +9,7 @@ const zh = {
   tagline: "让 AI 帮你做设计，先从查到名字开始",
   taglineSub:
     "不用会 Figma，不用懂术语。查到每个组成部分叫什么，拿一条能直接用的提示词，点开效果亲眼看它动起来——然后让你的 AI 照着做。",
-  nav: { home: "首页", library: "资源库", docs: "设计文档", skills: "设计 skills", contact: "联系我们", components: "组件", prompts: "提示词", effects: "效果", learn: "学设计", styles: "艺术风格", resources: "资源", fonts: "字体", workbench: "工作台", about: "关于", search: "搜索", community: "社区", account: "账号", signup: "注册", login: "登录" },
+  nav: { home: "首页", references: "参考站", library: "资源库", docs: "设计文档", skills: "设计 skills", contact: "联系我们", components: "组件", prompts: "提示词", effects: "效果", learn: "学设计", styles: "艺术风格", resources: "资源", fonts: "字体", workbench: "工作台", about: "关于", search: "搜索", community: "社区", account: "账号", signup: "注册", login: "登录" },
   tasks: {
     title: "你想做什么？",
     app: { t: "做一个 App", d: "从登录页到个人中心，整套界面组成部分都在这" },
@@ -198,7 +198,7 @@ const en: Dict = {
   tagline: "Let AI design for you — start by finding the right name",
   taglineSub:
     "No Figma skills, no jargon needed. Find what each building block is called, grab a ready-to-use prompt, open an effect and watch it move — then let your AI build it.",
-  nav: { home: "Home", library: "Library", docs: "Docs", skills: "Design skills", contact: "Contact", components: "Components", prompts: "Prompts", effects: "Effects", learn: "Learn", styles: "Art Styles", resources: "Resources", fonts: "Fonts", workbench: "Workbench", about: "About", search: "Search", community: "Community", account: "Account", signup: "Sign up", login: "Log in" },
+  nav: { home: "Home", references: "References", library: "Library", docs: "Docs", skills: "Design skills", contact: "Contact", components: "Components", prompts: "Prompts", effects: "Effects", learn: "Learn", styles: "Art Styles", resources: "Resources", fonts: "Fonts", workbench: "Workbench", about: "About", search: "Search", community: "Community", account: "Account", signup: "Sign up", login: "Log in" },
   tasks: {
     title: "What do you want to make?",
     app: { t: "Build an app", d: "From login to profile — every building block of an app interface" },

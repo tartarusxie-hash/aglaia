@@ -5,10 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/gen-tokens-css.mjs && astro build && node scripts/build-registry.mjs && node scripts/finalize.mjs && node scripts/generate-sitemap.mjs && pagefind --site dist && npm run build:worker",
+    "build": "astro build && node scripts/generate-sitemap.mjs && npm run build:worker",
     "build:worker": "node worker/scripts/build-worker.mjs",
     "test:worker": "node --test worker/test/api.test.mjs",
     "test:production": "node --test test/production.test.mjs",
+    "test:gate": "node --test test/deploy-gate.test.mjs",
+    "qa:launch": "node scripts/qa-launch-audit.mjs",
+    "deploy": "npm run deploy:production",
+    "deploy:production": "node scripts/deploy-production.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -16,8 +20,10 @@
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "astro": "^5.18.2",
+    "fflate": "^0.8.2",
     "marked": "^14.1.4",
-    "tailwindcss": "^3.4.19"
+    "tailwindcss": "^3.4.19",
+    "unpdf": "^1.4.0"
   },
   "devDependencies": {
     "pagefind": "^1.6.0"

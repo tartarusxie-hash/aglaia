@@ -1,79 +1,60 @@
 ---
 import Base from "../layouts/Base.astro";
 import { lp, type Lang } from "../lib/i18n";
-
 interface Props { lang: Lang; kind: "privacy" | "terms" }
 const { lang, kind } = Astro.props;
 const en = lang === "en";
-
 const privacyZh = [
-  { title: "1. 我们处理哪些信息", paragraphs: ["你浏览公开资源库时，无需提供账号信息。注册、上传作品或参与社区时，我们会处理你主动提交的邮箱、昵称、密码哈希、头像、简介、作品、帖子、评论、关注关系与私信。密码只以加盐哈希保存，我们不会存储或展示明文密码。", "为维护服务安全，Cloudflare 与我们的 Worker 可能处理 IP 地址、请求时间、浏览器提供的设备信息、会话标识和安全限流记录。限流键经过哈希处理，不在公开页面展示。"] },
-  { title: "2. 信息如何使用", paragraphs: ["这些信息用于创建和保护账号、展示你公开发布的社区内容、完成喜欢与收藏、建立关注与私信关系、保存工作台项目，以及排查滥用、故障和安全事件。我们不会出售你的个人信息，也不会把私信正文用于广告画像。"] },
-  { title: "3. Cookie 与本地存储", paragraphs: ["登录会话使用必要的 HttpOnly、Secure、SameSite=Lax Cookie，用于识别登录状态和保护账号。编辑器草稿、界面偏好等可能保存在浏览器本地存储中；清除浏览器数据会删除尚未同步到账号的本地内容。", "当前未启用广告 Cookie。若未来加入网站统计或其他非必要 Cookie，我们会在适用法律要求时先提供同意管理，再加载相应工具，并提供拒绝与撤回方式。"] },
-  { title: "4. 社区内容的可见性", paragraphs: ["昵称、头像、简介、公开作品、帖子、评论、喜欢与关注关系可能对其他访问者可见。私信仅向会话参与者展示，但平台在安全调查、依法响应请求或处理举报时，可能会在必要范围内访问相关记录。请不要在公开内容或私信中提交敏感个人信息、密码或密钥。"] },
-  { title: "5. 存储、基础设施与保留", paragraphs: ["服务使用 Cloudflare 的基础设施，数据可能在 Cloudflare 或其服务提供商可用的区域处理。账号与社区内容通常在账号存续期间保留；会话在到期后失效；安全记录只在防护所需期限内保留。你也可以通过设置或联系页面请求删除账号、导出数据或删除特定内容。备份中的副本会按系统轮换周期自然清除。"] },
-  { title: "6. 你的选择与权利", paragraphs: ["你可以修改昵称、头像和简介，管理公开内容，并请求访问、更正、导出或删除个人数据。根据不同地区的适用法律，你还可能享有限制处理、反对处理或撤回同意的权利。撤回非必要处理的同意不影响此前基于同意进行处理的合法性。"] },
-  { title: "7. 版权与移除请求", paragraphs: ["如果你认为社区内容侵犯你的权利，请通过联系页面提供具体链接、权利说明和必要的证明材料。我们会在核实后采取适当措施，包括限制展示或移除内容。恶意或明知不实的移除请求可能被拒绝。"] },
-  { title: "8. 政策更新与联系", paragraphs: ["本政策更新时会在本页公布新的生效日期；涉及重要变化时，我们会在合理范围内提供额外提示。关于隐私、数据权利或本政策的问题，请通过 aglaia.design/contact/ 与我们联系。"] },
+  { title: "1. 我们处理哪些信息", paragraphs: ["浏览公开页面无需账号。注册或登录时，我们处理你主动提交的邮箱、昵称、密码哈希与会话信息。密码只以加盐哈希保存，我们不会存储或展示明文密码。", "使用工作台生成网站时，我们处理你提交的品牌、行业、用户、语言、风格、配色、需求、文字，以及你主动上传的图片和文档；同时记录文件类型、大小、解析状态、生成状态、HTML 结果、模型名称、Token 用量、时间和安全限流记录。生成时，所选模型服务商会处理实际发送给它的需求、文档提取正文与图片素材引用信息。默认不把图片字节发送给文本模型，也不表示模型已经理解图片内容。请不要提交密码、密钥或不必要的敏感信息。", "MCP 服务处理匿名安全限流记录，包括经哈希处理的限流键、时间窗口与请求次数，用于保护公开只读配方服务。MCP 不要求账号或个人 Token，不返回工作台生成、上传素材或其他私密数据。"] },
+  { title: "2. 信息如何使用", paragraphs: ["这些信息用于创建和保护账号、提供匿名 MCP 安全限流、返回配方服务、记录工作台真实用量以及排查滥用、故障和安全事件。我们不会出售个人信息，也不会把私密配置用于广告画像。"] },
+  { title: "3. Cookie、本地存储与访问统计", paragraphs: ["登录会话使用必要的 HttpOnly、Secure、SameSite=Lax Cookie。首页案例演示在浏览器本地展开，不会上传内容；工作台只有在你点击“生成网站”后，才会把完整需求提交到服务端并转发给所选模型服务商。", "公开页面使用 Cloudflare Web Analytics 了解总体访问与性能表现。Cloudflare 说明该服务不使用 Cookie 或 localStorage 等客户端状态收集使用指标；当前配置未设置非必要 Cookie，因此不显示 Cookie 同意弹窗。若未来加入需要同意的非必要统计或广告 Cookie，我们会在适用法律要求时提供同意管理。"] },
+  { title: "4. 配方与第三方权利", paragraphs: ["阿格莱亚只交付自写规律、参数、变量化 Prompt 和验收标准，不交付来源网站的文案、截图、Logo、图片或代码。站名和域名仅作来源标注，不表示合作或授权。"] },
+  { title: "5. 存储与保留", paragraphs: ["网站请求与数据库使用 Cloudflare 基础设施。上传原件与提取正文保存在位于美国硅谷的阿里云轻量服务器上，由自托管 Garage 提供私有 S3 兼容存储，数据库只保存素材元数据；上传与读取通过 HTTPS 传输。图片通过短期签名地址供本人和已关联的生成预览读取。当前为单机存储，不提供异地冗余备份。未用于生成的上传草稿在 24 小时后到期，可由站长清理；已生成素材随生成记录保留，删除生成记录时会清理未被其他记录引用的素材。大文件、扫描件或暂不支持的专有格式可能只保留原件而未提取正文，页面会标明实际状态。账号信息通常在账号存续期间保留，会话到期后失效，安全记录只在防护所需期限内保留。"] },
+  { title: "6. 你的选择与政策更新", paragraphs: ["你可以请求访问、更正、导出或删除个人数据。政策更新时会在本页公布新的生效日期；涉及重要变化时，我们会在合理范围内提供额外提示。"] },
 ];
 const privacyEn = [
-  { title: "1. Information we process", paragraphs: ["You can browse the public library without an account. When you register, upload work or join the community, we process information you submit, including your email, nickname, password hash, avatar, bio, work, posts, comments, follows and private messages. Passwords are stored only as salted hashes; we do not store or display plaintext passwords.", "To protect the service, Cloudflare and our Worker may process IP addresses, request times, browser-supplied device information, session identifiers and security rate-limit records. Rate-limit keys are hashed and are never shown publicly."] },
-  { title: "2. How information is used", paragraphs: ["We use this information to create and secure accounts, display community content you publish, provide reactions and saved items, maintain follows and conversations, save workbench projects, and investigate abuse, faults and security incidents. We do not sell personal information or use the content of private messages for advertising profiles."] },
-  { title: "3. Cookies and local storage", paragraphs: ["The login session uses a necessary HttpOnly, Secure, SameSite=Lax cookie to authenticate you and protect your account. Editor drafts and interface preferences may be stored in your browser's local storage. Clearing browser data removes local content that has not been synced to an account.", "No advertising cookies are currently enabled. If we introduce analytics or other non-essential cookies, we will provide consent controls where required before loading them and offer ways to refuse or withdraw consent."] },
-  { title: "4. Community visibility", paragraphs: ["Your nickname, avatar, bio, public work, posts, comments, likes and follows may be visible to other visitors. Private messages are shown only to conversation participants, although the platform may access relevant records when necessary for safety investigations, legal requests or reports. Never submit sensitive personal information, passwords or secrets in public content or private messages."] },
-  { title: "5. Storage, infrastructure and retention", paragraphs: ["Aglaia uses Cloudflare infrastructure, and data may be processed in regions made available by Cloudflare or its providers. Account and community content is generally retained while the account remains active. Sessions expire, and security records are kept only as long as needed for protection. You may request account deletion, data export or removal of specific content through Settings or the contact page. Backup copies age out through the normal backup cycle."] },
-  { title: "6. Your choices and rights", paragraphs: ["You can edit your nickname, avatar and bio, manage public content, and request access, correction, export or deletion of personal data. Depending on local law, you may also have rights to restrict or object to processing or withdraw consent. Withdrawal does not affect processing lawfully performed before withdrawal."] },
-  { title: "7. Copyright and removal requests", paragraphs: ["If you believe community content infringes your rights, use the contact page to provide the exact link, an explanation of your rights and supporting evidence. We may limit visibility or remove content after review. Malicious or knowingly false requests may be rejected."] },
-  { title: "8. Updates and contact", paragraphs: ["When this policy changes, we will publish a new effective date here and provide additional notice where appropriate. For privacy, data-rights or policy questions, contact us through aglaia.design/contact/."] },
+  { title: "1. Information we process", paragraphs: ["You can browse public pages without an account. When you register or log in, we process the email, nickname, password hash and session information you submit. Passwords are stored only as salted hashes and are never displayed in plaintext.", "When you generate a website in the workspace, we process the brand, industry, audience, language, style, colour, requirements and text you submit, together with images and documents you choose to upload. We also record file type, size, parsing status, generation status, HTML output, model name, token usage, timestamps and security or rate-limit records. During generation, the selected model provider processes the brief, extracted document text and image asset references actually sent to it. Image bytes are not sent to a text model by default, and this does not mean the model has visually understood an image. Do not submit passwords, keys or unnecessary sensitive information.", "The public read-only MCP processes anonymous security and rate-limit records, including hashed rate-limit keys, time windows and request counts. It requires no account or personal token and never returns workspace generations, uploaded assets or other private data."] },
+  { title: "2. How information is used", paragraphs: ["We use this information to create and secure accounts, apply anonymous MCP security rate limits, deliver recipe services, record actual workspace usage and investigate abuse, faults and security events. We do not sell personal information or use private configuration for advertising profiles."] },
+  { title: "3. Cookies, local storage and analytics", paragraphs: ["The login session uses a necessary HttpOnly, Secure, SameSite=Lax cookie. The homepage case demonstration opens locally in your browser and uploads nothing. The workspace submits your complete brief to our server and the selected model provider only after you select Generate website.", "Public pages use Cloudflare Web Analytics to understand aggregate visits and performance. Cloudflare states that this service does not use client-side state such as cookies or localStorage to collect usage metrics. The current configuration sets no non-essential cookies, so a cookie-consent banner is not shown. If we introduce non-essential analytics or advertising cookies that require consent, controls will be provided where legally required."] },
+  { title: "4. Recipes and third-party rights", paragraphs: ["Aglaia delivers original written principles, parameters, variable prompts and acceptance criteria. It does not deliver source-site copy, screenshots, logos, images or code. Names and domains are source labels only and do not imply partnership or endorsement."] },
+  { title: "5. Storage and retention", paragraphs: ["Cloudflare infrastructure handles website requests and the database. Uploaded originals and extracted text are stored on an Alibaba Cloud lightweight server in Silicon Valley, USA, using self-hosted Garage private S3-compatible storage; the database stores asset metadata only. Uploads and reads use HTTPS. Images are available to their owner and associated generation previews only through short-lived signed URLs. Storage currently runs on a single server without off-site redundant backup. Upload drafts not used in a generation expire after 24 hours and may be removed by the site owner. Assets used in a generation are retained with that record; deleting a generation removes assets not referenced by another record. Large files, scans and unsupported proprietary formats may retain only the original without extracted text, and the interface states the actual status. Account information is generally retained while the account remains active; sessions expire, and security records are retained only as needed for protection."] },
+  { title: "6. Your choices and updates", paragraphs: ["You may request access, correction, export or deletion of personal data. Updates will carry a new effective date, with reasonable notice for material changes."] },
 ];
 const termsZh = [
-  { title: "1. 接受条款与服务范围", paragraphs: ["访问或使用 Aglaia，即表示你同意本条款。Aglaia 提供设计知识、提示词、效果示例、创作工具和用户社区。核心资源库目前免费；页面中出现的市场、贡献回报等规划说明不代表相关付费功能已经开放。"] },
-  { title: "2. 账号与安全", paragraphs: ["注册信息应真实、准确。你应妥善保管密码和登录会话，不得出售、出租或共享账号以绕过限制。发现异常使用时，请及时联系我们。我们可以为保护用户和服务而限制异常登录、暂停账号或要求补充验证。"] },
-  { title: "3. 你的内容与许可", paragraphs: ["你保留自己上传内容的合法权利。你授予 Aglaia 一项非独占、全球范围的许可，仅用于存储、处理、展示、传播你主动公开的内容，以及提供社区分享、评论和作品推广功能。私信不因此获得公开展示许可。你可以通过删除内容或账号终止后续公开展示，但法律要求保留或安全备份所需副本除外。", "你确认拥有上传、发布和授权这些内容所需的权利。第三方素材、字体、代码、模型输出或他人作品应遵守其原始许可，并清楚标注必要归属。"] },
-  { title: "4. 社区行为规范", paragraphs: ["不得发布违法、侵权、骚扰、歧视、欺诈、恶意引流、露骨色情或危害未成年人的内容；不得上传恶意代码、伪造文件、泄露他人隐私或密钥；不得批量注册、刷量、绕过限流、干扰服务或未经授权抓取非公开数据。我们可以根据风险采取内容折叠、移除、限制互动或暂停账号等措施。"] },
-  { title: "5. 资源库内容与第三方链接", paragraphs: ["除另有说明外，Aglaia 原创文字内容按站内标注的许可使用，代码按对应代码许可使用。第三方资源、开源项目、字体、图片与外部网站各自适用其权利条款。Aglaia 不对第三方页面的持续可用性、内容更新或许可变化作保证，使用前应核对原项目条款。"] },
-  { title: "6. AI 生成与创作结果", paragraphs: ["提示词、风格卡和工具输出可能需要人工校对。AI 生成结果可能包含错误、相似表达或不适于特定用途的内容。你应在使用前检查事实、可访问性、安全性、第三方权利与适用许可，不应把本站内容当作法律、医疗或其他专业意见。"] },
-  { title: "7. 服务变更、中断与责任", paragraphs: ["我们会持续改进资源、接口和社区功能，可能更新或停止部分功能。服务按现有状态提供，我们无法承诺永不中断、所有内容完全无误或适合每一个特定目的。在适用法律允许范围内，Aglaia 不对因使用或无法使用服务产生的间接损失承担责任；本条款不排除法律不允许排除的责任。"] },
-  { title: "8. 终止、条款更新与联系", paragraphs: ["你可以停止使用服务或请求删除账号。严重或反复违反条款时，我们可以限制或终止访问。条款更新后会公布新的生效日期，重大变化会提供合理提示。关于账号、内容、版权或本条款的问题，请通过 aglaia.design/contact/ 联系。"] },
+  { title: "1. 服务范围", paragraphs: ["Aglaia 提供整站配方检索、配方混搭、变量化生成指令和 MCP 接入能力。官网是接入、选择与账号管理界面；真实可用的功能状态以页面标注为准，规划能力不表示已经开放。"] },
+  { title: "2. 账号与密钥安全", paragraphs: ["注册信息应真实、准确。你应妥善保管密码、登录会话和个人 Token，不得出售、出租或共享账号以绕过限制。发现异常使用时，应及时停止相关密钥并联系我们。"] },
+  { title: "3. 原创生成与使用边界", paragraphs: ["配方用于学习通用设计规律，而不是复刻来源网站。使用时必须保留 do_not_copy 边界，不得利用配方批量复制第三方文案、品牌资产、截图、代码或标志性品牌组合。"] },
+  { title: "4. AI 生成结果", paragraphs: ["AI 输出可能包含错误、相似表达或不适于特定用途的内容。上线前应由你检查事实、可访问性、安全性、第三方权利与适用许可。阿格莱亚不提供法律、医疗或其他专业意见。"] },
+  { title: "5. 服务变更与责任", paragraphs: ["我们会持续改进配方、接口和账号功能，可能更新或停止部分服务。服务按现有状态提供，我们无法承诺永不中断或所有输出完全无误。在适用法律允许范围内，阿格莱亚不对间接损失承担责任。"] },
+  { title: "6. 终止与条款更新", paragraphs: ["你可以停止使用服务或请求删除账号。严重或反复违反条款时，我们可以限制或终止访问。条款更新后会公布新的生效日期，重大变化会提供合理提示。"] },
 ];
 const termsEn = [
-  { title: "1. Acceptance and scope", paragraphs: ["By accessing or using Aglaia, you agree to these Terms. Aglaia provides design knowledge, prompts, effect examples, creative tools and a user community. The core library is currently free. References to a marketplace, contribution rewards or other planned capabilities do not mean that paid features are available." ] },
-  { title: "2. Accounts and security", paragraphs: ["Registration information must be accurate. Keep your password and session secure, and do not sell, rent or share accounts to bypass restrictions. Contact us if you notice unusual activity. We may restrict suspicious sign-ins, suspend accounts or request additional verification to protect users and the service."] },
-  { title: "3. Your content and licence", paragraphs: ["You retain your lawful rights in content you upload. You grant Aglaia a non-exclusive, worldwide licence to store, process, display and distribute content you deliberately publish, solely to operate community sharing, comments and work promotion. Private messages are not licensed for public display. You may end future public display by deleting content or your account, except for copies required by law or retained temporarily for secure backups.", "You confirm that you have the rights needed to upload, publish and license your content. Third-party assets, fonts, code, model output and other people's work must follow their original licences and required attribution."] },
-  { title: "4. Community rules", paragraphs: ["Do not publish unlawful, infringing, harassing, discriminatory, fraudulent, malicious promotional, sexually explicit or child-endangering content. Do not upload malware, forged files, exposed personal information or secrets; mass-register accounts, manipulate metrics, bypass rate limits, disrupt the service or scrape non-public data without authorization. We may fold or remove content, limit interactions or suspend accounts according to risk."] },
-  { title: "5. Library content and third-party links", paragraphs: ["Unless stated otherwise, Aglaia's original text and code are governed by the licences shown on the site. Third-party resources, open-source projects, fonts, images and external websites remain subject to their own terms. We do not guarantee that third-party pages will remain available or that their content and licences will not change; check the original project before use."] },
-  { title: "6. AI-generated and creative output", paragraphs: ["Prompts, style cards and tool output require human review. AI output may contain errors, similarities or material unsuitable for a particular use. Review facts, accessibility, security, third-party rights and licences before using it. Aglaia does not provide legal, medical or other professional advice."] },
-  { title: "7. Changes, availability and liability", paragraphs: ["We may improve, change or discontinue resources, APIs and community features. The service is provided on an as-available basis, and we do not promise uninterrupted operation, error-free content or fitness for every purpose. To the extent permitted by law, Aglaia is not liable for indirect loss arising from use or inability to use the service. These Terms do not exclude liability that cannot legally be excluded."] },
-  { title: "8. Termination, updates and contact", paragraphs: ["You may stop using Aglaia or request account deletion. We may restrict or terminate access for serious or repeated violations. Updates will carry a new effective date, with reasonable notice of material changes. For account, content, copyright or Terms questions, contact us through aglaia.design/contact/."] },
+  { title: "1. Service scope", paragraphs: ["Aglaia provides website recipe search, recipe mixing, variable generation instructions and MCP access. The website is a lightweight control surface for connection, selection and account management. Actual availability is stated on each page; planned capabilities are not represented as live features."] },
+  { title: "2. Account and credential security", paragraphs: ["Registration information must be accurate. Keep passwords, sessions and personal tokens secure, and do not sell, rent or share accounts to bypass restrictions. Revoke affected credentials and contact us if you notice unusual activity."] },
+  { title: "3. Original generation and boundaries", paragraphs: ["Recipes communicate general design principles rather than replicas of source websites. The do_not_copy boundary must remain attached. Do not use recipes to mass-reproduce third-party copy, brand assets, screenshots, code or distinctive brand combinations."] },
+  { title: "4. AI-generated output", paragraphs: ["AI output may contain errors, similarities or unsuitable material. Review facts, accessibility, security, third-party rights and applicable licences before publishing. Aglaia does not provide legal, medical or other professional advice."] },
+  { title: "5. Changes and liability", paragraphs: ["We may improve, change or discontinue recipes, APIs and account features. Services are provided as available, without a promise of uninterrupted operation or error-free output. To the extent permitted by law, Aglaia is not liable for indirect loss."] },
+  { title: "6. Termination and updates", paragraphs: ["You may stop using the service or request account deletion. Serious or repeated violations may lead to restricted or terminated access. Updates will carry a new effective date, with reasonable notice for material changes."] },
 ];
 const sections = kind === "privacy" ? (en ? privacyEn : privacyZh) : (en ? termsEn : termsZh);
 const title = kind === "privacy" ? (en ? "Privacy Policy" : "隐私政策") : (en ? "Terms & Conditions" : "服务条款");
-const description = kind === "privacy"
-  ? (en ? "How Aglaia handles account data, community content, cookies, retention and your data rights." : "了解 Aglaia 如何处理账号数据、社区内容、Cookie、数据保留与你的数据权利。")
-  : (en ? "The rules for Aglaia accounts, creative work, community conduct, third-party resources and service use." : "Aglaia 账号、创作内容、社区行为、第三方资源与服务使用的规则。");
+const description = kind === "privacy" ? (en ? "How Aglaia handles accounts, MCP, uploaded source files, private storage and generation data." : "了解阿格莱亚如何处理账号、MCP、上传素材、私有存储与生成数据。") : (en ? "Rules for Aglaia accounts, recipe use and AI-generated output." : "阿格莱亚账号、配方使用与 AI 生成结果的规则。");
 ---
 <Base lang={lang} title={title} description={description}>
-  <article class="mx-auto w-full max-w-3xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16">
-    <header class="border-b border-line pb-8">
-      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
-      <p class="mt-4 text-sm text-muted">{en ? "Effective date: 10 December 2026" : "生效日期：2026 年 12 月 10 日"}</p>
-      <p class="mt-5 leading-8 text-ink2">
-        {en
-          ? "This page explains the practical rules for using Aglaia. It is written to be read alongside the product, not to hide important conditions in legal jargon."
-          : "本页说明使用 Aglaia 时实际适用的规则。我们希望它与产品一起被清楚阅读，而不是把重要条件藏在法律术语里。"}
-      </p>
-    </header>
-    <div class="prose-aglaia">
-      {sections.map((section) => (
-        <section>
-          <h2>{section.title}</h2>
-          {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-        </section>
-      ))}
-    </div>
-    <p class="mt-12 border-t border-line pt-6 text-sm text-ink2">
-      {en ? "Questions or requests? " : "有问题或需要提交请求？"}
-      <a class="underline underline-offset-4" href={lp(lang, "/contact")}>{en ? "Contact Aglaia →" : "联系 Aglaia →"}</a>
-    </p>
+  <article class="legal-page">
+    <header><p>AGLAIA / LEGAL</p><h1>{title}</h1><span>{en ? "Effective date: 18 December 2026" : "生效日期：2026 年 12 月 18 日"}</span></header>
+    <div class="prose-aglaia">{sections.map((section) => <section><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</section>)}</div>
+    <p class="legal-help">{en ? "Need help with your account or connection?" : "需要账号或接入方面的帮助？"} <a href={lp(lang, "/connect")}>{en ? "Read the connection guide →" : "查看接入说明 →"}</a></p>
   </article>
+  <style>
+    .legal-page { width: min(100% - 48px, 760px); margin-inline: auto; padding: 72px 0 96px; }
+    .legal-page > header { padding-bottom: 32px; border-bottom: 1px solid #17233d; }
+    .legal-page > header > p { margin: 0; color: #7a6125; font-family: "JetBrains Mono", monospace; font-size: 11px; }
+    .legal-page h1 { margin: 20px 0 0; font-size: clamp(44px, 6vw, 64px); font-weight: 500; letter-spacing: -.05em; }
+    .legal-page > header > span { display: block; margin-top: 20px; color: #656e7f; font-size: 12px; }
+    .legal-page .prose-aglaia { margin-top: 24px; }
+    .legal-help { margin-top: 48px; padding-top: 24px; border-top: 1px solid #dcd9d1; color: #586174; font-size: 13px; }
+    .legal-help a { color: #06786c; }
+    @media (max-width: 600px) { .legal-page { width: calc(100% - 32px); padding: 56px 0 72px; } }
+  </style>
 </Base>

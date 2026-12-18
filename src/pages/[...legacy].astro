@@ -1,0 +1,31 @@
+---
+import legacyRoutes from "../lib/legacy-routes.json";
+
+export function getStaticPaths() {
+  return legacyRoutes.map((route) => ({ params: { legacy: route } }));
+}
+
+const route = Astro.params.legacy || "";
+const en = route === "en" || route.startsWith("en/");
+const destination = en ? "/en/?retired=1#legacy-notice" : "/?retired=1#legacy-notice";
+const title = en ? "Aglaia has moved to AI recipes" : "阿格莱亚已升级为 AI 整站配方";
+---
+<!doctype html>
+<html lang={en ? "en" : "zh-CN"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`0; url=${destination}`} />
+    <link rel="canonical" href={en ? "https://aglaia.design/en/" : "https://aglaia.design/"} />
+    <title>{title}</title>
+  </head>
+  <body style="margin:0;background:#f7f4ed;color:#17233d;font-family:system-ui,sans-serif;line-height:1.7">
+    <main style="max-width:680px;margin:0 auto;padding:12vh 24px">
+      <p style="color:#7a6125;font-size:12px">AGLAIA / UPDATED</p>
+      <h1 style="font-size:40px;line-height:1.2;font-weight:500">{title}</h1>
+      <p>{en ? "The old library, workbench and community sections have been retired. Aglaia now delivers complete website recipes directly to your AI." : "旧版资源库、工作台和社区分区已经下线。阿格莱亚现在将完整整站配方直接交给你的 AI。"}</p>
+      <a style="color:#06786c" href={destination}>{en ? "Continue to the new homepage →" : "前往新版首页 →"}</a>
+    </main>
+  </body>
+</html>

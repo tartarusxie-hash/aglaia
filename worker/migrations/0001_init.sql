@@ -140,3 +140,60 @@ CREATE TABLE IF NOT EXISTS reports (
 );
 CREATE INDEX IF NOT EXISTS idx_reports_created_at ON reports (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_reports_target ON reports (target_type, target_id);
+
+-- 工作台：模型配置只存服务端，api_key 为 AES-GCM 密文且永不下发。
+CREATE TABLE IF NOT EXISTS site_settings (
+  key TEXT PRIMARY KEY,
+  value_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS generation_runs (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  status TEXT NOT NULL CHECK (status IN ('pending', 'succeeded', 'failed')),
+  input_json TEXT NOT NULL,
+  html TEXT NOT NULL DEFAULT '',
+  model TEXT NOT NULL DEFAULT '',
+  prompt_tokens INTEGER NOT NULL DEFAULT 0,
+  completion_tokens INTEGER NOT NULL DEFAULT 0,
+  error_message TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  completed_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_generation_runs_user ON generation_runs (user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_generation_runs_created ON generation_runs (created_at DESC);
+
+-- 工作台私有素材：正文与大文件放私有对象存储，D1 只保存元数据与生成引用。
+CREATE TABLE IF NOT EXISTS studio_assets (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('image', 'document')),
+  filename TEXT NOT NULL,
+  extension TEXT NOT NULL,
+  mime TEXT NOT NULL,
+  size_bytes INTEGER NOT NULL,
+  r2_key TEXT NOT NULL UNIQUE,
+  preview_key TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL CHECK (status IN ('processing', 'ready', 'failed')),
+  parse_status TEXT NOT NULL CHECK (parse_status IN ('pending', 'parsed', 'partial', 'unsupported', 'failed')),
+  text_key TEXT NOT NULL DEFAULT '',
+  text_chars INTEGER NOT NULL DEFAULT 0,
+  page_count INTEGER NOT NULL DEFAULT 0,
+  note TEXT NOT NULL DEFAULT '',
+  purpose TEXT NOT NULL DEFAULT '',
+  position INTEGER NOT NULL DEFAULT 0,
+  in_draft INTEGER NOT NULL DEFAULT 1,
+  error_message TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_studio_assets_user ON studio_assets (user_id, in_draft, position, created_at);
+CREATE INDEX IF NOT EXISTS idx_studio_assets_expiry ON studio_assets (in_draft, expires_at);
+
+CREATE TABLE IF NOT EXISTS generation_assets (
+  generation_id TEXT NOT NULL REFERENCES generation_runs (id) ON DELETE CASCADE,
+  asset_id TEXT NOT NULL REFERENCES studio_assets (id) ON DELETE CASCADE,
+  PRIMARY KEY (generation_id, asset_id)
+);
+CREATE INDEX IF NOT EXISTS idx_generation_assets_asset ON generation_assets (asset_id);

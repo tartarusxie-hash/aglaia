@@ -1,0 +1,237 @@
+---
+import type { Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+---
+<section id="studio-admin" class="admin-panel continuous-table" hidden aria-labelledby="admin-heading">
+  <div class="table-row">
+    <div class="table-cell"><span class="table-label">OWNER / {en ? "VERIFIED BY SERVER" : "服务端已验证"}</span><h2 id="admin-heading">{en ? "Site control" : "站长总控"}</h2></div>
+    <div class="table-cell"><p>{en ? "Monitor generation activity and manage the server-side model. The full API Key never returns to this browser." : "观察站点生成情况，管理服务端模型。完整 API Key 永远不会返回浏览器。"}</p><div class="table-actions"><button id="admin-refresh" class="table-button secondary" type="button">{en ? "Refresh data" : "刷新数据"}</button><button id="asset-cleanup" class="table-button secondary" type="button">{en ? "Clean expired files" : "清理过期素材"}</button></div></div>
+  </div>
+  <div class="stats-grid" aria-label={en ? "Site overview" : "站点概览"}>
+    <div class="stat-cell"><span>{en ? "Registered users" : "注册用户"}</span><strong data-stat="users">—</strong></div>
+    <div class="stat-cell"><span>{en ? "Generation runs" : "生成次数"}</span><strong data-stat="generations">—</strong></div>
+    <div class="stat-cell"><span>{en ? "Succeeded / failed" : "成功 / 失败"}</span><strong><i data-stat="succeeded">—</i> / <i data-stat="failed">—</i></strong></div>
+    <div class="stat-cell"><span>{en ? "Total tokens" : "累计 Tokens"}</span><strong data-stat="tokens">—</strong></div>
+    <div class="stat-cell"><span>{en ? "Stored source files" : "素材文件"}</span><strong data-stat="assets">—</strong></div>
+    <div class="stat-cell"><span>{en ? "Private storage" : "私有存储"}</span><strong data-stat="asset-storage">—</strong></div>
+    <div class="stat-cell"><span>{en ? "Parsed files" : "已提取文档"}</span><strong data-stat="parsed_assets">—</strong></div>
+    <div class="stat-cell"><span>{en ? "Unsupported / failed" : "未支持 / 失败"}</span><strong data-stat="asset_issues">—</strong></div>
+  </div>
+  <form id="queue-settings" class="table-form" novalidate>
+    <div class="queue-heading"><span class="table-label">QUEUE / {en ? "LIVE CONTROL" : "实时控制"}</span><h3>{en ? "Generation queue" : "生成队列"}</h3><p>{en ? "The execution layer checks these limits again before every model call. Pausing only stops new submissions; existing previews and downloads remain available." : "每次调用模型前，执行层都会再次检查这些限制。暂停只阻止新提交，已有预览与下载不受影响。"}</p></div>
+    <div class="table-field"><label for="queue-concurrency">{en ? "Site-wide concurrency (1–10)" : "全站并发（1–10）"}</label><input id="queue-concurrency" name="concurrency" type="number" min="1" max="10" step="1" required /><small>{en ? "Each user can still run only one task at a time." : "每位用户仍同时只能运行一个任务。"}</small></div>
+    <div class="table-field"><label class="switch-field"><input id="queue-paused" name="paused" type="checkbox" /><span>{en ? "Pause new generation submissions" : "暂停接收新的生成任务"}</span></label><small>{en ? "Tasks already queued continue to run." : "已经入队的任务会继续执行。"}</small></div>
+    <div class="table-field full queue-metrics" aria-label={en ? "Queue telemetry" : "队列运行指标"}>
+      <span>{en ? "Queued / running" : "排队 / 运行"}<strong><i data-queue="queued">—</i> / <i data-queue="running">—</i></strong></span>
+      <span>{en ? "Average wait" : "平均等待"}<strong data-queue="average_wait_seconds">—</strong></span>
+      <span>{en ? "Average generation" : "平均生成"}<strong data-queue="average_generation_seconds">—</strong></span>
+      <span>{en ? "429 / timeout / truncation" : "限流 / 超时 / 截断"}<strong><i data-queue="rate_limit_errors">—</i> / <i data-queue="timeout_errors">—</i> / <i data-queue="truncation_errors">—</i></strong></span>
+    </div>
+    <div class="admin-actions"><p id="queue-status" class="table-status" role="status" aria-live="polite"></p><button id="queue-save" class="table-button" type="submit">{en ? "Apply queue settings" : "应用队列设置"}</button></div>
+  </form>
+  <form id="llm-settings" class="table-form" novalidate>
+    <div class="table-field">
+      <label for="llm-provider">{en ? "Model provider" : "模型服务商"}</label>
+      <select id="llm-provider" name="provider" required></select>
+    </div>
+    <div class="table-field">
+      <label for="llm-base">{en ? "Server endpoint" : "服务端接口"}</label>
+      <input id="llm-base" type="text" readonly aria-readonly="true" />
+    </div>
+    <div class="table-field">
+      <label for="llm-model">{en ? "Model name" : "模型名称"}</label>
+      <input id="llm-model" name="model" type="text" list="llm-model-options" maxlength="100" required autocomplete="off" />
+      <datalist id="llm-model-options"></datalist>
+      <small>{en ? "DeepSeek website generation uses non-thinking mode to reserve the output budget for HTML." : "DeepSeek 网页生成使用非思考模式，将输出额度留给完整 HTML。"}</small>
+    </div>
+    <div class="table-field">
+      <label for="llm-key">{en ? "API Key (write only)" : "API Key（只写不读）"}</label>
+      <input id="llm-key" name="api_key" type="password" maxlength="300" autocomplete="new-password" placeholder={en ? "Leave blank to keep the saved key" : "留空则保留已保存密钥"} />
+      <small id="llm-key-state">{en ? "Checking key status…" : "正在检查密钥状态…"}</small>
+    </div>
+    <div class="table-field full">
+      <label class="switch-field"><input id="llm-enabled" name="enabled" type="checkbox" /><span>{en ? "Enable real website generation for signed-in users" : "允许登录用户使用真实网站生成"}</span></label>
+      <small>{en ? "Disabling this switch stops new generation calls without deleting the model configuration." : "关闭后会停止新的生成请求，但不会删除模型配置。"}</small>
+    </div>
+    <div class="admin-actions">
+      <p id="llm-status" class="table-status" role="status" aria-live="polite"></p>
+      <div class="table-actions"><button id="llm-save" class="table-button" type="submit">{en ? "Save configuration" : "保存配置"}</button><button id="llm-test" class="table-button secondary" type="button">{en ? "Test saved connection" : "测试已保存连接"}</button></div>
+    </div>
+  </form>
+  <section aria-labelledby="recent-heading">
+    <div class="recent-heading"><span class="table-label">ACTIVITY / {en ? "LATEST 12" : "最近 12 条"}</span><h3 id="recent-heading">{en ? "Recent generation runs" : "近期生成记录"}</h3><p>{en ? "Only operational metadata is listed here. Open a run to inspect its preview; keys and provider responses are never shown." : "这里只列出运行元数据。密钥和模型原始响应不会显示。"}</p></div>
+    <div class="table-scroll"><table class="data-table"><thead><tr><th>{en ? "Time" : "时间"}</th><th>{en ? "User" : "用户"}</th><th>{en ? "Brand" : "品牌"}</th><th>{en ? "Model" : "模型"}</th><th>{en ? "Status" : "状态"}</th><th>Tokens</th><th>{en ? "Action" : "操作"}</th></tr></thead><tbody id="recent-runs"><tr><td colspan="7">{en ? "Loading…" : "正在读取…"}</td></tr></tbody></table></div>
+  </section>
+</section>
+<style>
+  .admin-panel { margin-top: 64px; }
+  .stat-cell strong { font-size: clamp(20px, 2.5vw, 30px); }
+  .stat-cell i { font-style: normal; }
+  .admin-actions { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 32px; }
+  .admin-actions > p { margin: 0; }
+  .admin-actions .table-actions { margin-top: 0; }
+  .queue-heading { grid-column: 1 / -1; padding: 28px 32px 0; }
+  .queue-heading h3 { margin: 0; font-size: 26px; font-weight: 500; }
+  .queue-heading p { margin: 8px 0 0; color: #586174; font-size: 13px; }
+  .queue-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; padding: 0; background: #17233d; border: 1px solid #17233d; }
+  .queue-metrics > span { display: grid; gap: 10px; padding: 18px; background: #fff; color: #586174; font-size: 12px; }
+  .queue-metrics strong { color: #111d32; font-size: 18px; font-weight: 500; }
+  .queue-metrics i { font-style: normal; }
+  .recent-heading { padding: 28px 32px; border-bottom: 1px solid #17233d; }
+  .recent-heading h3 { margin: 0; font-size: 26px; font-weight: 500; }
+  .recent-heading p { margin: 8px 0 0; color: #586174; font-size: 13px; }
+  .run-status { font-family: "JetBrains Mono", monospace; }
+  .run-status.succeeded { color: #06786c; }
+  .run-status.failed { color: #913b32; }
+  @media (max-width: 760px) {
+    .queue-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .queue-heading { padding: 24px 22px 0; }
+    .admin-actions { align-items: stretch; flex-direction: column; padding: 22px; }
+    .admin-actions .table-actions { align-items: stretch; flex-direction: column; }
+    .recent-heading { padding: 24px 22px; }
+  }
+</style>
+<script>
+  import { ApiError, apiRequest, getMe } from "../lib/account-client";
+  const en = document.documentElement.lang === "en";
+  const panel = document.getElementById("studio-admin")!;
+  const form = document.getElementById("llm-settings") as HTMLFormElement;
+  const provider = document.getElementById("llm-provider") as HTMLSelectElement;
+  const model = document.getElementById("llm-model") as HTMLInputElement;
+  const base = document.getElementById("llm-base") as HTMLInputElement;
+  const key = document.getElementById("llm-key") as HTMLInputElement;
+  const enabled = document.getElementById("llm-enabled") as HTMLInputElement;
+  const save = document.getElementById("llm-save") as HTMLButtonElement;
+  const test = document.getElementById("llm-test") as HTMLButtonElement;
+  const status = document.getElementById("llm-status")!;
+  const modelOptions = document.getElementById("llm-model-options") as HTMLDataListElement;
+  const queueForm = document.getElementById("queue-settings") as HTMLFormElement;
+  const queueConcurrency = document.getElementById("queue-concurrency") as HTMLInputElement;
+  const queuePaused = document.getElementById("queue-paused") as HTMLInputElement;
+  const queueSave = document.getElementById("queue-save") as HTMLButtonElement;
+  const queueStatus = document.getElementById("queue-status")!;
+  type QueueOverview = { concurrency: number; paused: boolean; queued: number; running: number; average_wait_seconds: number; average_generation_seconds: number; rate_limit_errors: number; timeout_errors: number; truncation_errors: number };
+  function queueMessage(text: string, kind = "") { queueStatus.textContent = text; queueStatus.className = `table-status ${kind}`; }
+  function duration(seconds: number) {
+    if (!seconds) return "—";
+    return seconds >= 60 ? `${Math.floor(seconds / 60)}m ${seconds % 60}s` : `${seconds}s`;
+  }
+  let providers: { value: string; label: string; base_url: string; default_model: string; models: string[] }[] = [];
+
+  function message(text: string, kind = "") { status.textContent = text; status.className = `table-status ${kind}`; }
+  function updateProvider() {
+    const selected = providers.find((item) => item.value === provider.value);
+    base.value = selected?.base_url || "";
+    const availableModels = selected ? selected.models : [];
+    modelOptions.replaceChildren(...availableModels.map((value) => {
+      const option = document.createElement("option"); option.value = value; return option;
+    }));
+  }
+  provider.addEventListener("change", () => {
+    const selected = providers.find((item) => item.value === provider.value);
+    updateProvider();
+    if (selected) model.value = selected.default_model;
+  });
+  function fillSettings(data: { settings: { provider: string; model: string; enabled: boolean; has_api_key: boolean }; providers: typeof providers }) {
+    providers = data.providers;
+    provider.replaceChildren(...providers.map((item) => {
+      const option = document.createElement("option"); option.value = item.value; option.textContent = item.label; return option;
+    }));
+    provider.value = data.settings.provider; model.value = data.settings.model; enabled.checked = data.settings.enabled;
+    updateProvider();
+    document.getElementById("llm-key-state")!.textContent = data.settings.has_api_key
+      ? (en ? "A key is saved. Leave blank to keep it; enter a new one to replace it." : "已保存密钥。留空保留，输入新值可替换。")
+      : (en ? "No API Key saved." : "尚未保存 API Key。");
+  }
+  async function loadOverview() {
+    const result = await apiRequest<{ stats: Record<string, number>; queue: QueueOverview; recent: { id: string; email: string; nickname: string; status: string; input: { brand?: string }; model: string; usage: { prompt_tokens: number; completion_tokens: number }; created_at: string }[] }>("/api/studio/admin/overview");
+    for (const name of ["users", "generations", "succeeded", "failed", "assets", "parsed_assets", "asset_issues"]) document.querySelector(`[data-stat='${name}']`)!.textContent = String(result.stats[name] || 0);
+    document.querySelector("[data-stat='tokens']")!.textContent = String((result.stats.prompt_tokens || 0) + (result.stats.completion_tokens || 0));
+    const bytes = result.stats.asset_bytes || 0;
+    document.querySelector("[data-stat='asset-storage']")!.textContent = bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+    queueConcurrency.value = String(result.queue.concurrency);
+    queuePaused.checked = result.queue.paused;
+    for (const name of ["queued", "running", "rate_limit_errors", "timeout_errors", "truncation_errors"]) document.querySelector(`[data-queue='${name}']`)!.textContent = String(result.queue[name as keyof QueueOverview] || 0);
+    document.querySelector("[data-queue='average_wait_seconds']")!.textContent = duration(result.queue.average_wait_seconds);
+    document.querySelector("[data-queue='average_generation_seconds']")!.textContent = duration(result.queue.average_generation_seconds);
+    queueMessage(result.queue.paused ? (en ? "New submissions are paused." : "当前已暂停接收新任务。") : (en ? `Accepting tasks; up to ${result.queue.concurrency} can run together.` : `正在接收任务；全站最多同时运行 ${result.queue.concurrency} 个。`));
+    const body = document.getElementById("recent-runs")!;
+    body.replaceChildren();
+    if (!result.recent.length) {
+      const row = document.createElement("tr"); const cell = document.createElement("td"); cell.colSpan = 7; cell.textContent = en ? "No generation runs yet." : "暂无生成记录。"; row.append(cell); body.append(row); return;
+    }
+    for (const run of result.recent) {
+      const row = document.createElement("tr");
+      const values = [new Date(run.created_at).toLocaleString(), `${run.nickname} (${run.email})`, run.input.brand || "—", run.model, run.status, String(run.usage.prompt_tokens + run.usage.completion_tokens)];
+      values.forEach((value, index) => { const cell = document.createElement("td"); cell.textContent = value; if (index === 4) cell.className = `run-status ${run.status}`; row.append(cell); });
+      const action = document.createElement("td");
+      if (run.status === "failed") {
+        const retry = document.createElement("button"); retry.type = "button"; retry.className = "table-button secondary"; retry.textContent = en ? "Retry" : "重试";
+        retry.addEventListener("click", async () => {
+          retry.disabled = true; queueMessage(en ? "Requeueing the same version…" : "正在将同一版本重新入队…");
+          try {
+            await apiRequest(`/api/studio/admin/generations/${encodeURIComponent(run.id)}/retry`, { method: "POST" });
+            queueMessage(en ? "Retry queued without creating another version." : "已重新入队，没有创建额外版本。", "success");
+            await loadOverview();
+          } catch (error) { queueMessage(error instanceof Error ? error.message : (en ? "Retry failed." : "重试失败。"), "error"); retry.disabled = false; }
+        });
+        action.append(retry);
+      } else action.textContent = "—";
+      row.append(action); body.append(row);
+    }
+  }
+  async function loadAdmin() {
+    try {
+      const [settings, _overview] = await Promise.all([apiRequest<any>("/api/studio/admin/llm"), loadOverview()]);
+      fillSettings(settings);
+    } catch (error) { message(error instanceof ApiError ? error.message : (en ? "Unable to load site control." : "无法读取站长数据。"), "error"); }
+  }
+  getMe().then((user) => {
+    if (user.role !== "admin" || user.email !== "tartarusxie@gmail.com") return;
+    panel.hidden = false; loadAdmin();
+  }).catch(() => {});
+  document.getElementById("admin-refresh")!.addEventListener("click", loadOverview);
+  queueForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!queueForm.reportValidity()) return;
+    queueSave.disabled = true; queueMessage(en ? "Applying queue settings…" : "正在应用队列设置…");
+    try {
+      await apiRequest("/api/studio/admin/queue", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ concurrency: Number(queueConcurrency.value), paused: queuePaused.checked }) });
+      queueMessage(en ? "Queue settings saved." : "队列设置已保存。", "success");
+      await loadOverview();
+    } catch (error) { queueMessage(error instanceof Error ? error.message : (en ? "Unable to save queue settings." : "无法保存队列设置。"), "error"); }
+    finally { queueSave.disabled = false; }
+  });
+  document.getElementById("asset-cleanup")!.addEventListener("click", async () => {
+    const cleanup = document.getElementById("asset-cleanup") as HTMLButtonElement;
+    cleanup.disabled = true; message(en ? "Removing expired drafts and orphaned source files…" : "正在清理过期草稿和孤立素材…");
+    try {
+      const result = await apiRequest<{ deleted: number }>("/api/studio/admin/assets/cleanup", { method: "POST" });
+      message(en ? `${result.deleted} expired or orphaned file(s) removed.` : `已清理 ${result.deleted} 份过期或孤立素材。`, "success");
+      await loadOverview();
+    } catch (error) { message(error instanceof Error ? error.message : (en ? "Cleanup failed." : "清理失败。"), "error"); }
+    finally { cleanup.disabled = false; }
+  });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    save.disabled = true; test.disabled = true; message(en ? "Saving encrypted server configuration…" : "正在保存加密的服务端配置…");
+    try {
+      await apiRequest("/api/studio/admin/llm", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider: provider.value, model: model.value, api_key: key.value, enabled: enabled.checked }) });
+      key.value = "";
+      message(en ? "Saved. Test the connection before relying on generation." : "配置已保存。建议先测试连接，再开放生成。", "success");
+      const settings = await apiRequest<any>("/api/studio/admin/llm"); fillSettings(settings);
+    } catch (error) { message(error instanceof ApiError ? error.message : (en ? "Save failed." : "保存失败。"), "error"); }
+    finally { save.disabled = false; test.disabled = false; }
+  });
+  test.addEventListener("click", async () => {
+    save.disabled = true; test.disabled = true; message(en ? "Testing the saved model…" : "正在测试已保存的模型连接…");
+    try {
+      const result = await apiRequest<{ latency_ms: number; model: string }>("/api/studio/admin/llm/test", { method: "POST" });
+      message(en ? `Connection passed: ${result.model}, ${result.latency_ms} ms.` : `连接成功：${result.model}，${result.latency_ms} ms。`, "success");
+    } catch (error) { message(error instanceof ApiError ? error.message : (en ? "Connection test failed." : "连接测试失败。"), "error"); }
+    finally { save.disabled = false; test.disabled = false; }
+  });
+</script>

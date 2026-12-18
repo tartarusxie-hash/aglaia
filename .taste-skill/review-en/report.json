@@ -1,0 +1,2234 @@
+{
+ "url": "http://localhost:7103/en",
+ "at": "2026-12-17T09:35:33.276Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 11,
+   "filled": [
+    0.47,
+    0.94,
+    0.84,
+    0.53,
+    0.76,
+    0.57,
+    0.59,
+    0.56,
+    0.67,
+    0.49,
+    0.61
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 9238,
+     "screens": 10.3,
+     "words": 893,
+     "img": 44,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 11,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 42,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "mascot-standing.webp",
+      "impressionism-card.webp",
+      "post-impressionism-card.webp",
+      "arts-and-crafts-card.webp",
+      "art-nouveau-card.webp",
+      "fauvism-card.webp",
+      "expressionism-card.webp",
+      "cubism-card.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Understand good design. Make your own.",
+     "words": 6,
+     "chars": 38,
+     "lines": 3,
+     "size": 80,
+     "vw": 5.6,
+     "font": "Iowan Old Style",
+     "weight": 400,
+     "tracking": -0.045,
+     "leading": 1.08,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.48,
+     "top": 170,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Understand good design. Make your own.",
+     "words": 6,
+     "lines": 3,
+     "size": 80,
+     "font": "Iowan Old Style"
+    },
+    "headings": [
+     {
+      "text": "Understand good design. Make your own.",
+      "words": 6,
+      "chars": 38,
+      "lines": 3,
+      "size": 80,
+      "vw": 5.6,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.045,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.48,
+      "top": 170,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "305",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 46,
+      "vw": 3.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 919,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "155",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 46,
+      "vw": 3.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 919,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "136 · 63",
+      "words": 3,
+      "chars": 8,
+      "lines": 1,
+      "size": 46,
+      "vw": 3.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.18,
+      "top": 919,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "56",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 46,
+      "vw": 3.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.18,
+      "top": 919,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "Read the principle, not the surface.",
+      "words": 6,
+      "chars": 36,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.52,
+      "top": 1227,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Three ways into the archive.",
+      "words": 5,
+      "chars": 28,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.52,
+      "top": 2666,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Start with a site",
+      "words": 4,
+      "chars": 17,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.26,
+      "top": 2868,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Start with a style",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.24,
+      "top": 2868,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Start with a component",
+      "words": 4,
+      "chars": 22,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.24,
+      "top": 2868,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "From reference to your own direction.",
+      "words": 6,
+      "chars": 37,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.76,
+      "top": 3346,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "One character. Thirty-nine visual languages.",
+      "words": 5,
+      "chars": 44,
+      "lines": 2,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.52,
+      "top": 4120,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bring design principles to your AI.",
+      "words": 6,
+      "chars": 35,
+      "lines": 2,
+      "size": 56,
+      "vw": 3.9,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 7143,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Clear boundaries make better work.",
+      "words": 5,
+      "chars": 34,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.49,
+      "top": 7877,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Have a reference worth reading?",
+      "words": 5,
+      "chars": 31,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.56,
+      "top": 8349,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Start with a principle. End with your own design.",
+      "words": 9,
+      "chars": 49,
+      "lines": 2,
+      "size": 68,
+      "vw": 4.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.54,
+      "top": 8600,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 190,
+      "vw": 13.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.065,
+      "leading": 0.85,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.32,
+      "top": 8971,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 17,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 5,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.83,
+       "mono": false
+      },
+      {
+       "family": "Iowan Old Style",
+       "share": 0.09,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.08,
+       "mono": true
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21,
+      23,
+      25,
+      26,
+      30,
+      44,
+      46,
+      56,
+      68,
+      80,
+      190
+     ],
+     "sizeCount": 19,
+     "notLoaded": [
+      "Inter",
+      "Iowan Old Style"
+     ],
+     "body": {
+      "font": "Inter",
+      "size": 16,
+      "leading": 1.7,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 15.2
+     },
+     "measureChars": 71,
+     "max": {
+      "size": 190,
+      "vw": 13.2,
+      "font": "Iowan Old Style",
+      "text": "Aglaia"
+     },
+     "monoShare": 0.08,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 5,
+     "microLabelShare": 0.013,
+     "microSamples": [
+      "AGLAIA",
+      "DESIGN GUIDE",
+      "Luxury & lifestyle",
+      "Technology & systems",
+      "MCP + WEB WORKBENCH"
+     ],
+     "upperShare": 0.01,
+     "centerShare": 0.01,
+     "smallText": 2
+    },
+    "eyebrows": [
+     {
+      "text": "Reference sites dissected",
+      "above": "305",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 892
+     },
+     {
+      "text": "Core sites recommended",
+      "above": "155",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 892
+     },
+     {
+      "text": "Component · motion standards",
+      "above": "136 · 63",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 892
+     },
+     {
+      "text": "Styles verified by sites",
+      "above": "56",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 892
+     },
+     {
+      "text": "01",
+      "above": "Start with a site",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 2808
+     },
+     {
+      "text": "02",
+      "above": "Start with a style",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 2808
+     },
+     {
+      "text": "03",
+      "above": "Start with a component",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 2808
+     },
+     {
+      "text": "MCP + WEB WORKBENCH",
+      "above": "Bring design principles to your AI.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 7103
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 15,
+      "top": 2808
+     },
+     {
+      "text": "02",
+      "size": 15,
+      "top": 2808
+     },
+     {
+      "text": "03",
+      "size": 15,
+      "top": 2808
+     },
+     {
+      "text": "01",
+      "size": 14,
+      "top": 3563
+     },
+     {
+      "text": "02",
+      "size": 14,
+      "top": 3563
+     },
+     {
+      "text": "03",
+      "size": 14,
+      "top": 3563
+     },
+     {
+      "text": "04",
+      "size": 14,
+      "top": 3563
+     }
+    ],
+    "color": {
+     "bodyBg": "#fbf7ee",
+     "bodyBgHsl": {
+      "h": 42,
+      "s": 0.62,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ffffff",
+       "top": 1049,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#fbf7ee",
+       "top": 2546,
+       "hsl": {
+        "h": 42,
+        "s": 0.62,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#16263f",
+       "top": 6991,
+       "hsl": {
+        "h": 217,
+        "s": 0.48,
+        "l": 0.17
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#5a6b80",
+       "share": 0.41
+      },
+      {
+       "color": "#16263f",
+       "share": 0.4
+      },
+      {
+       "color": "#fbf7ee",
+       "share": 0.15
+      },
+      {
+       "color": "#0e7c7b",
+       "share": 0.03
+      },
+      {
+       "color": "#2fb3a8",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#16263f",
+      "hsl": {
+       "h": 217,
+       "s": 0.48,
+       "l": 0.17
+      },
+      "fg": "#fbf7ee"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Browse references"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 35,
+     "hairlineSamples": [
+      "header.site-header.sticky 1440px",
+      "section.home-hero 1440px",
+      "section.number-band 1440px",
+      "div.filter-status 1248px",
+      "div.reference-grid 1248px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 41,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 7978
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.25
+     }
+    ],
+    "nav": {
+     "links": 10,
+     "fixed": true,
+     "height": 69,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "jetbrains mono"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 9238,
+    "margins": {
+     "left": 96,
+     "right": 96
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.flex-1.w-full",
+      "tag": "main",
+      "top": 69,
+      "height": 8824,
+      "words": 943,
+      "media": 41,
+      "middle": 0,
+      "heading": {
+       "text": "Understand good design.",
+       "size": 80,
+       "tag": "h1"
+      },
+      "left": 96,
+      "right": 96,
+      "textLeft": 96,
+      "textRight": 96,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 8893,
+      "height": 345,
+      "words": 17,
+      "media": 1,
+      "middle": 178,
+      "heading": {
+       "text": "Aglaia",
+       "size": 190,
+       "tag": "a"
+      },
+      "left": 96,
+      "right": 96,
+      "textLeft": 96,
+      "textRight": 96,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Understand good design. Make your own.",
+      "size": 80,
+      "top": 170,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 96,
+      "n": 24
+     },
+     {
+      "x": 955,
+      "n": 8
+     },
+     {
+      "x": 525,
+      "n": 6
+     },
+     {
+      "x": 913,
+      "n": 3
+     },
+     {
+      "x": 549,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 43,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.04,
+    "voidBox": {
+     "x": 720,
+     "y": 120,
+     "w": 120,
+     "h": 480
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.47,
+    0.68,
+    0.93,
+    0.93,
+    0.91,
+    0.65,
+    0.42,
+    0.91,
+    0.84,
+    0.74,
+    0.49,
+    0.68
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 14342,
+     "screens": 17,
+     "words": 884,
+     "img": 44,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 11,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 1,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "mascot-standing.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Understand good design. Make your own.",
+     "words": 6,
+     "chars": 38,
+     "lines": 3,
+     "size": 44.9,
+     "vw": 11.5,
+     "font": "Iowan Old Style",
+     "weight": 400,
+     "tracking": -0.035,
+     "leading": 1.12,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 148,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Understand good design. Make your own.",
+     "words": 6,
+     "lines": 3,
+     "size": 44.9,
+     "font": "Iowan Old Style"
+    },
+    "headings": [
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 23,
+      "vw": 5.9,
+      "font": "Iowan Old Style",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 7,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Understand good design. Make your own.",
+      "words": 6,
+      "chars": 38,
+      "lines": 3,
+      "size": 44.9,
+      "vw": 11.5,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 148,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "305",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 1306,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "155",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.34,
+      "top": 1306,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "136 · 63",
+      "words": 3,
+      "chars": 8,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 1416,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "56",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.34,
+      "top": 1416,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "Read the principle, not the surface.",
+      "words": 6,
+      "chars": 36,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1627,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aesop",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 2029,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "SSENSE",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.25,
+      "top": 2238,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Bang & Olufsen",
+      "words": 3,
+      "chars": 14,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 2447,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "The Row",
+      "words": 2,
+      "chars": 7,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.27,
+      "top": 2656,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Lemaire",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.24,
+      "top": 2865,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Bottega Veneta",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 3074,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Apple",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 3362,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Pentagram",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.31,
+      "top": 3571,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Linear",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 3780,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Notion",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.21,
+      "top": 3989,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Stripe",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 4198,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Airbnb",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.21,
+      "top": 4407,
+      "tag": "h4",
+      "kind": "heading"
+     },
+     {
+      "text": "Three ways into the archive.",
+      "words": 5,
+      "chars": 28,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4736,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Start with a site",
+      "words": 4,
+      "chars": 17,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5027,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Start with a style",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5355,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Start with a component",
+      "words": 4,
+      "chars": 22,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.75,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5683,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "From reference to your own direction.",
+      "words": 6,
+      "chars": 37,
+      "lines": 3,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.66,
+      "top": 6106,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "One character. Thirty-nine visual languages.",
+      "words": 5,
+      "chars": 44,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 7469,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bring design principles to your AI.",
+      "words": 6,
+      "chars": 35,
+      "lines": 3,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 11435,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Clear boundaries make better work.",
+      "words": 5,
+      "chars": 34,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 12489,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Have a reference worth reading?",
+      "words": 5,
+      "chars": 31,
+      "lines": 2,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 13213,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Start with a principle. End with your own design.",
+      "words": 9,
+      "chars": 49,
+      "lines": 4,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 13578,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Aglaia",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 89.7,
+      "vw": 23,
+      "font": "Iowan Old Style",
+      "weight": 400,
+      "tracking": -0.065,
+      "leading": 0.85,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 14036,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 30,
+     "maxLines": 4,
+     "over2Lines": 4,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.83,
+       "mono": false
+      },
+      {
+       "family": "Iowan Old Style",
+       "share": 0.09,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.08,
+       "mono": true
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21,
+      23,
+      26,
+      30,
+      32,
+      34,
+      40,
+      45,
+      90
+     ],
+     "sizeCount": 17,
+     "notLoaded": [
+      "Inter",
+      "Iowan Old Style"
+     ],
+     "body": {
+      "font": "Inter",
+      "size": 16,
+      "leading": 1.7,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 5.5
+     },
+     "measureChars": 44,
+     "max": {
+      "size": 89.7,
+      "vw": 23,
+      "font": "Iowan Old Style",
+      "text": "Aglaia"
+     },
+     "monoShare": 0.08,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 5,
+     "microLabelShare": 0.013,
+     "microSamples": [
+      "AGLAIA",
+      "DESIGN GUIDE",
+      "Luxury & lifestyle",
+      "Technology & systems",
+      "MCP + WEB WORKBENCH"
+     ],
+     "upperShare": 0.01,
+     "centerShare": 0.01,
+     "smallText": 2
+    },
+    "eyebrows": [
+     {
+      "text": "Reference sites dissected",
+      "above": "305",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1258
+     },
+     {
+      "text": "Core sites recommended",
+      "above": "155",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1258
+     },
+     {
+      "text": "Component · motion standards",
+      "above": "136 · 63",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1368
+     },
+     {
+      "text": "Styles verified by sites",
+      "above": "56",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1368
+     },
+     {
+      "text": "Luxury & lifestyle",
+      "above": "Aesop",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1965
+     },
+     {
+      "text": "Technology & systems",
+      "above": "Apple",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 3298
+     },
+     {
+      "text": "01",
+      "above": "Start with a site",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 4983
+     },
+     {
+      "text": "02",
+      "above": "Start with a style",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 5311
+     },
+     {
+      "text": "03",
+      "above": "Start with a component",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 5639
+     },
+     {
+      "text": "MCP + WEB WORKBENCH",
+      "above": "Bring design principles to your AI.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 11395
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 15,
+      "top": 4983
+     },
+     {
+      "text": "02",
+      "size": 15,
+      "top": 5311
+     },
+     {
+      "text": "03",
+      "size": 15,
+      "top": 5639
+     },
+     {
+      "text": "01",
+      "size": 14,
+      "top": 6427
+     },
+     {
+      "text": "02",
+      "size": 14,
+      "top": 6614
+     },
+     {
+      "text": "03",
+      "size": 14,
+      "top": 6802
+     },
+     {
+      "text": "04",
+      "size": 14,
+      "top": 6989
+     }
+    ],
+    "color": {
+     "bodyBg": "#fbf7ee",
+     "bodyBgHsl": {
+      "h": 42,
+      "s": 0.62,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f8eee5",
+       "top": 797,
+       "hsl": {
+        "h": 28,
+        "s": 0.58,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#fbf7ee",
+       "top": 1218,
+       "hsl": {
+        "h": 42,
+        "s": 0.62,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 1555,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#16263f",
+       "top": 7324,
+       "hsl": {
+        "h": 217,
+        "s": 0.48,
+        "l": 0.17
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#5a6b80",
+       "share": 0.41
+      },
+      {
+       "color": "#16263f",
+       "share": 0.4
+      },
+      {
+       "color": "#fbf7ee",
+       "share": 0.15
+      },
+      {
+       "color": "#0e7c7b",
+       "share": 0.03
+      },
+      {
+       "color": "#2fb3a8",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#16263f",
+      "hsl": {
+       "h": 217,
+       "s": 0.48,
+       "l": 0.17
+      },
+      "fg": "#fbf7ee"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Browse references"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 34,
+     "hairlineSamples": [
+      "header.site-header.sticky 390px",
+      "nav.mobile-quick-nav 350px",
+      "section.home-hero 390px",
+      "section.number-band 390px",
+      "div.filter-status 350px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 2,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 6584
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 12602
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": true,
+     "height": 100,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "jetbrains mono"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 14342,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "main#main-content.flex-1.w-full",
+      "tag": "main",
+      "top": 100,
+      "height": 13822,
+      "words": 943,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Understand good design.",
+       "size": 45,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 21,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 13922,
+      "height": 421,
+      "words": 17,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Aglaia",
+       "size": 90,
+       "tag": "a"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 70,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Understand good design. Make your own.",
+      "size": 45,
+      "top": 148,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 43
+     }
+    ],
+    "leftBlocks": 43,
+    "bodySize": 16,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "1 headline(s) wrap past two lines at 1440px: \"Understand good design. Make your own.\" → 3 lines (6 words, 80px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "8 eyebrow/kicker label(s) above headings: \"Reference sites dissected\" above \"305\"; \"Core sites recommended\" above \"155\"; \"Component · motion standards\" above \"136 · 63\"; \"Styles verified by sites\" above \"56\"; \"01\" above \"Start with a site\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01\", \"02\", \"03\", \"01\", \"02\", \"03\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "5 tiny uppercase letter-spaced labels (e.g. \"AGLAIA\", \"DESIGN GUIDE\", \"Luxury & lifestyle\", \"Technology & systems\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "35 thin rule(s)/divider line(s): header.site-header.sticky 1440px | section.home-hero 1440px | section.number-band 1440px | div.filter-status 1248px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (page background #fbf7ee, section #fbf7ee, text #fbf7ee).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-count",
+   "width": 1440,
+   "message": "3 typefaces in use (Inter, Iowan Old Style, JetBrains Mono).",
+   "fix": "Two at most.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-fallback",
+   "width": 1440,
+   "message": "Typeface(s) declared but not loaded, so a fallback is rendering: Inter, Iowan Old Style",
+   "fix": "Fix the font URL / family name, or the screenshots you are judging are not the design.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "19 different font sizes (11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 25, 26, 30, 44, 46, 56, 68, 80, 190).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "small-text",
+   "width": 1440,
+   "message": "2 text block(s) under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Only 0 element(s) moved while the page loaded and scrolled.",
+   "fix": "Build the motion layer (SKILL.md step 9, references/motion.md): the signature move, an entrance for the parts of every section, feedback on every control, and one moving picture. Transform and opacity only, with a reduced-motion fallback."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "4 headline(s) wrap past two lines at 390px: \"Understand good design. Make your own.\" → 3 lines (6 words, 44.9px); \"From reference to your own direction.\" → 3 lines (6 words, 32px); \"Bring design principles to your AI.\" → 3 lines (6 words, 40px); \"Start with a principle. End with your own design\" → 4 lines (9 words, 40px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "card-rows",
+   "width": 390,
+   "message": "2 rows of identical boxed cards.",
+   "fix": "Vary the composition; not every section is a card grid."
+  },
+  {
+   "level": "WARN",
+   "id": "grey-body",
+   "width": 390,
+   "message": "The running text is a soft grey on its ground (5.5:1).",
+   "fix": "Set body copy in the full ink (7:1 or more). Keep the muted ink for secondary notes; pages read thin and unfinished when everything is grey."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/review-en/desktop-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/review-en/desktop-page-01.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/review-en/desktop-page-02.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/review-en/desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/review-en/mobile-fold.jpg",
+   "pages": [
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/review-en/mobile-page-01.jpg",
+    "/Users/tartarusx/Documents/kimi/Workspaces/工作台/aglaia-latest/.taste-skill/review-en/mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

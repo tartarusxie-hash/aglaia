@@ -1,0 +1,423 @@
+---
+import { INDUSTRIES, STYLES, optionLabel } from "../lib/recipe-options";
+import AssetManager from "./AssetManager.astro";
+import GenerationProgress from "./GenerationProgress.astro";
+import GenerationResult from "./GenerationResult.astro";
+import GenerationHistory from "./GenerationHistory.astro";
+import type { Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+const palettes = ["#5e6ad2", "#06786c", "#c44b34", "#bd8b2c", "#17233d", "#7c4d8c"];
+---
+<div class="workbench continuous-table" data-workbench>
+  <section class="table-row" id="workspace-access" aria-live="polite">
+    <div class="table-cell">
+      <span class="table-label">ACCESS / {en ? "ACCOUNT" : "账号"}</span>
+      <h2 data-access-title>{en ? "Checking your account…" : "正在确认账号状态…"}</h2>
+    </div>
+    <div class="table-cell">
+      <p data-access-copy>{en ? "Generation runs on the server and is attached to your account." : "生成在服务端完成，并与你的账号关联。"}</p>
+      <div class="table-actions"><a class="table-button" data-login-link href={en ? "/en/account" : "/account"} hidden>{en ? "Log in or register" : "登录或注册"}<span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <form id="website-generator" class="table-form" novalidate>
+    <div class="table-field">
+      <label for="gen-brand">01 / {en ? "Brand name" : "品牌名"}</label>
+      <input id="gen-brand" name="brand" type="text" maxlength="80" required autocomplete="organization" placeholder={en ? "Your brand" : "输入你的品牌名"} />
+    </div>
+    <div class="table-field">
+      <label for="brief-language">02 / {en ? "Language (optional)" : "网站语言（可选）"}</label>
+      <select id="brief-language" name="brief_language">
+        <option value="">{en ? "Let Aglaia decide" : "让阿格莱亚判断"}</option>
+        <option value={en ? "English" : "英文"}>{en ? "English" : "英文"}</option>
+        <option value={en ? "Chinese" : "中文"}>{en ? "Chinese" : "中文"}</option>
+        <option value={en ? "English first, switchable to Chinese" : "以英文为主，可切换为中文"}>{en ? "English / Chinese switch" : "英文为主，可切换中文"}</option>
+        <option value={en ? "Chinese first, switchable to English" : "以中文为主，可切换为英文"}>{en ? "Chinese / English switch" : "中文为主，可切换英文"}</option>
+      </select>
+    </div>
+    <div class="table-field full">
+      <label for="gen-description">03 / {en ? "What do you want to make?" : "你想做一个什么样的网站？"}</label>
+      <textarea id="gen-description" name="description" maxlength="4000" required placeholder={en ? "Describe your business, audience and website goal in your own words. You do not need to know design terminology or colours." : "用自己的话介绍你的业务、面向谁、网站用来做什么。不需要懂设计风格，也不用先想配色。"}></textarea>
+      <small>{en ? "For example: I run a cat boarding service in Hangzhou for young owners. I need services, pricing, real photos and a booking enquiry." : "例如：我在杭州做猫咪寄养，主要服务年轻养猫人，需要服务介绍、价格、真实照片和预约咨询。"}</small>
+    </div>
+
+    <section class="smart-brief table-full" data-smart-brief hidden aria-labelledby="smart-brief-heading">
+      <div class="subsection-heading">
+        <span class="table-label">RECOMMENDATION / {en ? "EDITABLE BRIEF" : "可编辑简报"}</span>
+        <h2 id="smart-brief-heading">{en ? "We organised your idea. Now choose a direction." : "需求已经整理好，接下来选一个设计方向。"}</h2>
+        <p>{en ? "You can edit every inference before generation. No brand facts are invented to fill gaps." : "生成前可以修改每一项推断；信息不足的地方不会靠编造品牌事实补齐。"}</p>
+      </div>
+      <div class="brief-fields">
+        <div class="table-field">
+          <label for="brief-industry">{en ? "Industry" : "目标行业"}</label>
+          <input id="brief-industry" name="brief_industry" type="text" maxlength="100" list="industry-options" />
+          <datalist id="industry-options">{INDUSTRIES.map((option) => <option value={optionLabel(option, lang)} />)}</datalist>
+        </div>
+        <div class="table-field">
+          <label for="brief-audience">{en ? "Audience" : "面向用户"}</label>
+          <input id="brief-audience" name="brief_audience" type="text" maxlength="200" />
+        </div>
+        <div class="table-field">
+          <label for="brief-language-result">{en ? "Website language" : "网站语言"}</label>
+          <input id="brief-language-result" name="brief_language_result" type="text" maxlength="40" />
+        </div>
+        <div class="table-field">
+          <label for="brief-content">{en ? "Real brand facts (optional)" : "真实品牌资料（可选）"}</label>
+          <input id="brief-content" name="content" type="text" maxlength="5000" placeholder={en ? "Facts, services and contact details" : "产品事实、服务与联系方式"} />
+        </div>
+        <div class="table-field full">
+          <label for="brief-need">{en ? "Website requirements" : "网站需求"}</label>
+          <textarea id="brief-need" name="brief_need" maxlength="4000"></textarea>
+        </div>
+      </div>
+      <div class="direction-heading">
+        <h3>{en ? "Three directions, with complete colour pairings" : "三个设计方向，配色已经搭配完整"}</h3>
+        <p>{en ? "Choose by the explanation, not by a style name you need to learn first." : "看说明和适配理由即可，不需要先学会风格名称。"}</p>
+      </div>
+      <div class="direction-list" data-direction-list role="group" aria-label={en ? "Recommended design directions" : "推荐设计方向"}></div>
+    </section>
+
+    <details class="expert-mode table-full" data-expert-fields>
+      <summary>{en ? "Expert mode: specify style, colours and full brief yourself" : "专家模式：自己指定风格、颜色与完整需求"}<span>{en ? "Optional" : "可选"}</span></summary>
+      <div class="expert-fields">
+        <div class="table-field">
+          <label for="gen-industry">{en ? "Industry" : "目标行业"}</label>
+          <select id="gen-industry" name="industry">{INDUSTRIES.map((option) => <option value={option.value}>{optionLabel(option, lang)}</option>)}</select>
+        </div>
+        <div class="table-field">
+          <label for="gen-audience">{en ? "Audience" : "面向用户"}</label>
+          <input id="gen-audience" name="audience" type="text" maxlength="200" placeholder={en ? "Who is this website for?" : "例如：中小型企业、独立开发者"} />
+        </div>
+        <div class="table-field">
+          <label for="gen-language">{en ? "Language" : "网站语言"}</label>
+          <select id="gen-language" name="language">
+            <option value={en ? "English" : "英文"}>{en ? "English" : "英文"}</option>
+            <option value={en ? "Chinese" : "中文"}>{en ? "Chinese" : "中文"}</option>
+            <option value={en ? "English first, switchable to Chinese" : "以英文为主，可切换为中文"}>{en ? "English / Chinese switch" : "英文为主，可切换中文"}</option>
+            <option value={en ? "Chinese first, switchable to English" : "以中文为主，可切换为英文"}>{en ? "Chinese / English switch" : "中文为主，可切换英文"}</option>
+          </select>
+        </div>
+        <div class="table-field">
+          <label for="gen-style">{en ? "Design style" : "设计风格"}</label>
+          <select id="gen-style" name="style">{STYLES.map((option) => <option value={option.value}>{optionLabel(option, lang)}</option>)}</select>
+        </div>
+        <div class="table-field full">
+          <label for="gen-color">{en ? "Primary colour" : "主色调"}</label>
+          <div class="color-control"><input id="gen-color" name="color" type="color" value="#5e6ad2" aria-describedby="color-help" /><output for="gen-color" data-color-value>#5e6ad2</output></div>
+          <div class="palette-options" aria-label={en ? "Suggested colours" : "推荐主色"}>{palettes.map((color) => <button type="button" data-color={color} style={`--swatch:${color}`} aria-label={`${en ? "Use colour" : "使用主色"} ${color}`}></button>)}</div>
+          <small id="color-help">{en ? "Expert mode allows a custom accent. Smart recommendations use a complete contrast-checked palette." : "专家模式可自定义强调色；智能推荐会使用通过对比度校验的完整调色板。"}</small>
+        </div>
+        <div class="table-field full">
+          <label for="gen-need">{en ? "Website requirements" : "网站需求"}</label>
+          <textarea id="gen-need" name="need" maxlength="4000" placeholder={en ? "Purpose, page structure, key actions and constraints…" : "网站目标、页面结构、关键操作和限制……"}></textarea>
+        </div>
+        <div class="table-field full">
+          <label for="gen-content">{en ? "Brand material & copy" : "品牌素材与正文"}</label>
+          <textarea id="gen-content" name="expert_content" maxlength="5000" placeholder={en ? "Paste real introduction, product facts, services and contact information. Do not paste secrets." : "粘贴真实的品牌介绍、产品事实、服务与联系方式。请勿粘贴密码或密钥。"}></textarea>
+        </div>
+      </div>
+    </details>
+
+    <AssetManager lang={lang} />
+    <div class="generate-bar">
+      <div>
+        <p id="generator-status" class="table-status" role="status" aria-live="polite">{en ? "Log in to check generation availability." : "登录后将检查生成服务状态。"}</p>
+        <p class="draft-status" data-draft-status aria-live="polite"></p>
+      </div>
+      <button id="generate-button" class="table-button" type="submit" disabled>{en ? "Recommend design directions" : "帮我推荐设计方案"}<span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+
+  <GenerationProgress lang={lang} />
+  <GenerationResult lang={lang} />
+  <GenerationHistory lang={lang} />
+</div>
+<style>
+  .smart-brief, .expert-mode { border-bottom: 1px solid #17233d; }
+  .smart-brief[hidden] { display: none; }
+  .subsection-heading { padding: 32px; border-bottom: 1px solid #17233d; }
+  .subsection-heading h2 { max-width: 800px; margin: 0; font-size: clamp(28px, 4vw, 42px); font-weight: 500; letter-spacing: -.045em; }
+  .subsection-heading p, .direction-heading p { margin: 12px 0 0; color: #586174; font-size: 13px; line-height: 1.7; }
+  .brief-fields, .expert-fields { display: grid; grid-template-columns: 1fr 1fr; }
+  .brief-fields .table-field:last-child, .expert-fields .table-field:last-child { border-bottom: 0; }
+  .direction-heading { padding: 26px 32px; border-top: 1px solid #17233d; border-bottom: 1px solid #17233d; }
+  .direction-heading h3 { margin: 0; font-size: 22px; font-weight: 500; }
+  .direction-list { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .direction-option { min-width: 0; padding: 26px 28px; border: 0; border-right: 1px solid #17233d; background: transparent; color: #17233d; text-align: left; cursor: pointer; }
+  .direction-option:last-child { border-right: 0; }
+  .direction-option:hover, .direction-option[aria-pressed="true"] { background: #17233d; color: #fff; }
+  .direction-option .direction-number { display: block; margin-bottom: 20px; color: #656e7f; font: 10px "JetBrains Mono", monospace; }
+  .direction-option:hover .direction-number, .direction-option[aria-pressed="true"] .direction-number { color: #c8cbd5; }
+  .direction-option h4 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.03em; }
+  .direction-option p { margin: 12px 0 0; font-size: 12px; line-height: 1.75; }
+  .direction-option .direction-reason { color: #586174; }
+  .direction-option:hover .direction-reason, .direction-option[aria-pressed="true"] .direction-reason { color: #d7d9df; }
+  .direction-style { display: block; margin-top: 18px; font: 10px "JetBrains Mono", monospace; }
+  .direction-palette { display: flex; height: 30px; margin-top: 20px; border: 1px solid currentColor; }
+  .direction-palette i { flex: 1; }
+  .direction-recommended { display: inline-block; margin-top: 18px; border-bottom: 1px solid currentColor; font-size: 11px; }
+  .expert-mode summary { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 32px; cursor: pointer; font-size: 14px; font-weight: 500; list-style: none; }
+  .expert-mode summary::-webkit-details-marker { display: none; }
+  .expert-mode summary span { color: #656e7f; font: 10px "JetBrains Mono", monospace; }
+  .expert-mode[open] summary { border-bottom: 1px solid #17233d; background: #eeeae1; }
+  .color-control { display: flex; align-items: center; gap: 14px; }
+  .color-control input { width: 64px; height: 42px; min-height: 42px; padding: 0; border: 1px solid #17233d; cursor: pointer; }
+  .color-control output { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+  .palette-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .palette-options button { width: 30px; height: 30px; padding: 0; border: 1px solid #17233d; background: var(--swatch); cursor: pointer; }
+  .palette-options button:hover, .palette-options button:focus-visible { outline: 2px solid #17233d; outline-offset: 3px; }
+  .generate-bar { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 32px; }
+  .generate-bar p { margin: 0; }
+  .generate-bar .draft-status { min-height: 18px; margin-top: 6px; color: #656e7f; font-size: 11px; }
+  @media (max-width: 760px) {
+    .brief-fields, .expert-fields, .direction-list { grid-template-columns: 1fr; }
+    .subsection-heading, .direction-heading, .expert-mode summary { padding: 24px 22px; }
+    .direction-option { border-right: 0; border-bottom: 1px solid #17233d; }
+    .direction-option:last-child { border-bottom: 0; }
+    .generate-bar { align-items: stretch; flex-direction: column; padding: 22px; }
+    .generate-bar .table-button { width: 100%; }
+  }
+</style>
+<script>
+  import { ApiError, getMe } from "../lib/account-client";
+  import { studioClient, announce, type DesignBrief, type DesignDirection, type Generation, type HistoryItem, type StudioDraft, type StudioInput } from "../lib/studio-client";
+  const en = document.documentElement.lang === "en";
+  const form = document.getElementById("website-generator") as HTMLFormElement;
+  const button = document.getElementById("generate-button") as HTMLButtonElement;
+  const status = document.getElementById("generator-status")!;
+  const draftStatus = document.querySelector<HTMLElement>("[data-draft-status]")!;
+  const accessTitle = document.querySelector<HTMLElement>("[data-access-title]")!;
+  const accessCopy = document.querySelector<HTMLElement>("[data-access-copy]")!;
+  const loginLink = document.querySelector<HTMLAnchorElement>("[data-login-link]")!;
+  const expert = document.querySelector<HTMLDetailsElement>("[data-expert-fields]")!;
+  const smartBrief = document.querySelector<HTMLElement>("[data-smart-brief]")!;
+  const directionList = document.querySelector<HTMLElement>("[data-direction-list]")!;
+  const color = document.getElementById("gen-color") as HTMLInputElement;
+  let signedIn = false;
+  let available = false;
+  let busy = false;
+  let jobActive = false;
+  let restoring = false;
+  let assetIds: string[] = [];
+  let assetsPending = false;
+  let assetsInvalid = false;
+  let directions: DesignDirection[] = [];
+  let recommendedId = "";
+  let currentDirection: DesignDirection | null = null;
+  let currentDraftId: string | null = null;
+  let submissionKey = "";
+  let saveTimer: ReturnType<typeof setTimeout> | null = null;
+  let saveSerial = 0;
+  let saveAgain = false;
+
+  const value = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null)?.value.trim() || "";
+  const setValue = (name: string, input: unknown) => {
+    const field = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
+    if (field && typeof input === "string") field.value = input;
+  };
+  function setStatus(message: string, kind = "") { status.textContent = message; status.className = `table-status ${kind}`; }
+  function setDraftStatus(message: string, kind = "") { draftStatus.textContent = message; draftStatus.className = `draft-status ${kind}`; }
+  function updateButton() {
+    button.disabled = !signedIn || !available || assetsPending || assetsInvalid || busy || jobActive;
+    if (busy) return;
+    const generate = expert.open || Boolean(currentDirection);
+    button.replaceChildren(document.createTextNode(generate ? (en ? "Generate website" : "生成网站") : (en ? "Recommend design directions" : "帮我推荐设计方案")));
+    const arrow = document.createElement("span"); arrow.setAttribute("aria-hidden", "true"); arrow.textContent = "→"; button.append(arrow);
+  }
+  function showAnonymous() {
+    signedIn = false; available = false;
+    accessTitle.textContent = en ? "Log in to use the workspace." : "登录后使用工作台。";
+    accessCopy.textContent = en ? "Drafts, generated versions and downloads are attached to your account." : "草稿、生成版本和下载文件都会与你的账号关联。";
+    loginLink.hidden = false;
+    setStatus(en ? "Account login is required before generation." : "生成前需要登录账号。", "error");
+    updateButton();
+  }
+  function collectInput(): StudioInput {
+    const description = value("description");
+    if (expert.open) {
+      return {
+        brand: value("brand"), description, industry: value("industry"), audience: value("audience"),
+        language: value("language"), style: value("style"), color: value("color"), need: value("need") || description,
+        content: value("expert_content"), asset_ids: assetIds,
+      };
+    }
+    return {
+      brand: value("brand"), description, industry: value("brief_industry"), audience: value("brief_audience"),
+      language: value("brief_language_result") || value("brief_language"), style: currentDirection?.style || "",
+      color: currentDirection?.palette.accent || "", palette: currentDirection?.palette,
+      palette_id: currentDirection?.palette_id, need: value("brief_need") || description,
+      content: value("content"), asset_ids: assetIds,
+    };
+  }
+  function renderDirections() {
+    directionList.replaceChildren();
+    directions.forEach((direction, index) => {
+      const option = document.createElement("button");
+      option.type = "button"; option.className = "direction-option"; option.setAttribute("data-direction-select", direction.id);
+      option.setAttribute("aria-pressed", String(currentDirection?.id === direction.id));
+      const number = document.createElement("span"); number.className = "direction-number"; number.textContent = `0${index + 1} / ${direction.id.toUpperCase()}`;
+      const heading = document.createElement("h4"); heading.textContent = direction.name;
+      const description = document.createElement("p"); description.textContent = direction.description;
+      const reason = document.createElement("p"); reason.className = "direction-reason"; reason.textContent = direction.reason;
+      const style = document.createElement("span"); style.className = "direction-style"; style.textContent = direction.style_name;
+      const palette = document.createElement("span"); palette.className = "direction-palette"; palette.setAttribute("aria-label", en ? "Recommended palette" : "推荐配色");
+      for (const role of ["background", "text", "muted", "accent", "border"] as const) {
+        const swatch = document.createElement("i"); swatch.style.background = direction.palette[role]; swatch.title = `${role}: ${direction.palette[role]}`; palette.append(swatch);
+      }
+      option.append(number, heading, description, reason, style, palette);
+      if (direction.id === recommendedId) { const recommended = document.createElement("span"); recommended.className = "direction-recommended"; recommended.textContent = en ? "Recommended starting point" : "推荐从这个方向开始"; option.append(recommended); }
+      option.addEventListener("click", () => {
+        currentDirection = direction; submissionKey = "";
+        directionList.querySelectorAll<HTMLButtonElement>("[data-direction-select]").forEach((item) => item.setAttribute("aria-pressed", String(item === option)));
+        updateButton(); scheduleSave();
+      });
+      directionList.append(option);
+    });
+  }
+  function showBrief(result: DesignBrief) {
+    restoring = true;
+    directions = result.directions; recommendedId = result.recommended_direction_id;
+    currentDirection = directions.find((item) => item.id === recommendedId) || directions[0];
+    setValue("brief_industry", result.brief.industry); setValue("brief_audience", result.brief.audience);
+    setValue("brief_language_result", result.brief.language); setValue("brief_need", result.brief.need);
+    setValue("content", result.brief.content || ""); setValue("brief_language", result.brief.language);
+    smartBrief.hidden = false; renderDirections(); restoring = false;
+    updateButton(); scheduleSave();
+  }
+  function restoreDraft(draft: StudioDraft) {
+    restoring = true;
+    currentDraftId = draft.id; submissionKey = "";
+    const input = draft.input;
+    setValue("brand", input.brand || ""); setValue("description", input.description || input.need || "");
+    setValue("brief_language", input.language || ""); setValue("brief_industry", input.industry || "");
+    setValue("brief_audience", input.audience || ""); setValue("brief_language_result", input.language || "");
+    setValue("brief_need", input.need || input.description || ""); setValue("content", input.content || "");
+    setValue("industry", input.industry || ""); setValue("audience", input.audience || "");
+    setValue("language", input.language || ""); setValue("style", input.style || "");
+    setValue("color", input.color || "#5e6ad2"); setValue("need", input.need || input.description || "");
+    setValue("expert_content", input.content || "");
+    document.querySelector("[data-color-value]")!.textContent = input.color || "#5e6ad2";
+    if (draft.direction && "id" in draft.direction && draft.direction.id) {
+      currentDirection = draft.direction as DesignDirection; directions = [currentDirection]; recommendedId = "";
+      smartBrief.hidden = false; expert.open = false; renderDirections();
+    } else {
+      currentDirection = null; directions = []; smartBrief.hidden = true; expert.open = Boolean(input.style || input.color);
+    }
+    restoring = false; updateButton();
+    setDraftStatus(en ? "Draft restored." : "已恢复上次草稿。", "success");
+    form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+  async function saveDraft() {
+    if (!signedIn || jobActive || restoring) return currentDraftId;
+    const input = collectInput();
+    if (!input.brand && !input.description) return currentDraftId;
+    const serial = ++saveSerial;
+    setDraftStatus(en ? "Saving…" : "正在保存…");
+    try {
+      const { draft } = await studioClient.saveDraft(input, expert.open ? {} : (currentDirection || {}), currentDraftId);
+      if (serial !== saveSerial) { saveAgain = true; return currentDraftId; }
+      currentDraftId = draft.id;
+      setDraftStatus(en ? "Draft saved to your account." : "草稿已保存到账号。", "success");
+      announce("aglaia:history-refresh");
+      return currentDraftId;
+    } catch (error) {
+      setDraftStatus(`${en ? "Save failed; your entries remain here." : "保存失败，已填写内容仍保留在页面。"} ${error instanceof Error ? error.message : ""}`, "error");
+      return currentDraftId;
+    } finally {
+      if (saveAgain && serial === saveSerial) { saveAgain = false; scheduleSave(); }
+    }
+  }
+  function scheduleSave() {
+    if (!signedIn || jobActive || restoring) return;
+    submissionKey = "";
+    if (saveTimer) clearTimeout(saveTimer);
+    setDraftStatus(en ? "Changes waiting to save…" : "更改将在停止输入后自动保存…");
+    saveTimer = setTimeout(saveDraft, 800);
+  }
+  async function loadAvailability() {
+    try {
+      const result = await studioClient.status();
+      available = result.generation_available;
+      setStatus(available ? (en ? `Ready. Recommendations and generation use ${result.model} on the server.` : `服务已就绪，推荐与生成均由服务端调用 ${result.model}。`) : (en ? "The owner has not enabled a model yet. Drafts still work; generation is unavailable." : "站长尚未配置或启用模型。草稿仍可保存，但暂时无法生成。"), available ? "success" : "error");
+    } catch (error) {
+      available = false;
+      setStatus(error instanceof ApiError && error.status === 503 ? (en ? "Generation is unavailable in this local preview." : "本地预览未连接生成服务。") : (en ? "Generation service is unavailable. Please try again later." : "生成服务暂不可用，请稍后重试。"), "error");
+    }
+    updateButton();
+  }
+  document.addEventListener("aglaia:assets-change", (event) => {
+    const detail = (event as CustomEvent<{ ids: string[]; pending: boolean; invalid: boolean }>).detail;
+    assetIds = detail.ids || []; assetsPending = Boolean(detail.pending); assetsInvalid = Boolean(detail.invalid);
+    updateButton(); scheduleSave();
+  });
+  document.addEventListener("aglaia:draft-open", (event) => restoreDraft((event as CustomEvent<{ draft: StudioDraft }>).detail.draft));
+  document.addEventListener("aglaia:history-loaded", (event) => {
+    const items = (event as CustomEvent<{ items: HistoryItem[] }>).detail.items;
+    const draft = items.find((item) => item.kind === "draft");
+    if (draft?.kind === "draft") restoreDraft(draft);
+    const active = items.find((item) => item.kind === "generation" && ["queued", "running"].includes(item.status));
+    if (active?.kind === "generation") { jobActive = true; announce("aglaia:job-created", { generation: active.generation }); updateButton(); }
+  });
+  document.addEventListener("aglaia:generation-open", (event) => {
+    const generation = (event as CustomEvent<{ generation: Generation }>).detail.generation;
+    jobActive = ["queued", "running"].includes(generation.status); updateButton();
+  });
+  document.addEventListener("aglaia:generation-ready", () => {
+    jobActive = false; currentDraftId = null; submissionKey = "";
+    setStatus(en ? "Website generated. Preview, download or continue modifying it below." : "网站已生成，可在下方预览、下载或继续修改。", "success");
+    updateButton();
+  });
+  document.addEventListener("aglaia:generation-failed", () => { jobActive = false; updateButton(); });
+  form.addEventListener("input", scheduleSave);
+  form.addEventListener("change", (event) => { if ((event.target as HTMLElement).tagName === "SELECT") scheduleSave(); });
+  expert.addEventListener("toggle", () => {
+    if (expert.open && !value("need")) setValue("need", value("description"));
+    updateButton(); scheduleSave();
+  });
+  color.addEventListener("input", () => { document.querySelector("[data-color-value]")!.textContent = color.value; });
+  document.querySelectorAll<HTMLButtonElement>("[data-color]").forEach((swatch) => swatch.addEventListener("click", () => {
+    color.value = swatch.dataset.color!; document.querySelector("[data-color-value]")!.textContent = color.value; scheduleSave();
+  }));
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!signedIn) { showAnonymous(); return; }
+    if (!form.reportValidity()) return;
+    if (assetsPending || assetsInvalid) { setStatus(en ? "Wait for file processing or remove failed files first." : "请等待素材处理完成，或先删除处理失败的文件。", "error"); return; }
+    busy = true; updateButton();
+    try {
+      if (!expert.open && !currentDirection) {
+        button.textContent = en ? "Organising your brief…" : "正在整理需求与推荐方向…";
+        const result = await studioClient.createBrief({ brand: value("brand"), description: value("description"), language: value("brief_language"), content: value("content"), asset_ids: assetIds });
+        showBrief(result);
+        setStatus(en ? "Three directions are ready. Review the brief and choose one to generate." : "三个设计方向已生成。检查简报并选定方向后，即可生成网站。", "success");
+        smartBrief.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      } else {
+        const input = collectInput();
+        const missing = ["brand", "industry", "audience", "style", "need"].find((key) => !input[key as keyof StudioInput]);
+        if (missing || !input.color) throw new Error(en ? "Complete the editable brief or expert fields before generating." : "请先补全可编辑简报或专家模式中的必填信息。");
+        button.textContent = en ? "Submitting to the server…" : "正在提交到服务端队列…";
+        if (saveTimer) clearTimeout(saveTimer);
+        await saveDraft();
+        // Idempotency-Key 由 studio-client 发送；同一未完成任务始终复用此键。
+        submissionKey ||= crypto.randomUUID();
+        const { generation } = await studioClient.createGeneration(input, expert.open ? {} : (currentDirection || {}), submissionKey, currentDraftId);
+        jobActive = true;
+        setStatus(en ? "Task accepted. You can refresh this page without losing it." : "任务已被服务端接收，刷新页面也不会丢失。", "success");
+        announce("aglaia:job-created", { generation }); announce("aglaia:history-refresh");
+        document.getElementById("generation-progress")!.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      }
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : (en ? "Network error. Please try again." : "网络连接失败，请重试。"), "error");
+      if (error instanceof ApiError && error.status === 401) showAnonymous();
+    } finally { busy = false; updateButton(); }
+  });
+  getMe().then(async (user) => {
+    signedIn = true;
+    accessTitle.textContent = en ? `Welcome, ${user.nickname}.` : `${user.nickname}，欢迎回来。`;
+    accessCopy.textContent = en ? "Start with a plain-language brief. Drafts save automatically; only explicit submissions enter the generation queue." : "先用自然语言描述需求。草稿会自动保存，只有你明确提交后才会进入生成队列。";
+    loginLink.hidden = true;
+    await loadAvailability();
+  }).catch(showAnonymous);
+</script>
