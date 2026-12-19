@@ -809,8 +809,8 @@ export class MockD1 {
       return { success: true, meta: { changes: row ? 1 : 0 } };
     }
     if (q.startsWith("update generation_runs set status = 'succeeded', stage = 'completed'")) {
-      const row = this.generationRuns.get(p[5]);
-      if (row) Object.assign(row, { status: "succeeded", stage: "completed", html: p[0], prompt_tokens: p[1], completion_tokens: p[2], error_message: "", completed_at: p[3], updated_at: p[4] });
+      const row = this.generationRuns.get(p[6]);
+      if (row) Object.assign(row, { status: "succeeded", stage: "completed", html: p[0], pages_json: p[1], prompt_tokens: p[2], completion_tokens: p[3], error_message: "", completed_at: p[4], updated_at: p[5] });
       return { success: true, meta: { changes: row ? 1 : 0 } };
     }
     if (q.startsWith("update generation_runs set status = 'failed', stage = 'completed'")) {

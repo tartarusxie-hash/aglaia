@@ -22,16 +22,18 @@ const DIST = join(ROOT, "dist");
 const sql = readFileSync(join(WORKER_DIR, "migrations", "0001_init.sql"), "utf8");
 const queueSql = readFileSync(join(WORKER_DIR, "migrations", "0002_studio_queue.sql"), "utf8");
 const billingSql = readFileSync(join(WORKER_DIR, "migrations", "0003_billing.sql"), "utf8");
+const multipageSql = readFileSync(join(WORKER_DIR, "migrations", "0004_multipage.sql"), "utf8");
 // 迁移文件里的反引号/反斜杠需要转义才能放进 JS 模板字面量。
 const escapeSql = (value) => value.replaceAll("\\", "\\\\").replaceAll("`", "\\`").replaceAll("${", "\\${");
 const escaped = escapeSql(sql);
 const queueEscaped = escapeSql(queueSql);
 const billingEscaped = escapeSql(billingSql);
+const multipageEscaped = escapeSql(multipageSql);
 writeFileSync(
   join(WORKER_DIR, "src", "migration-sql.js"),
-  `// 由 worker/scripts/build-worker.mjs 从 migrations 自动生成，请勿手改。\nexport const MIGRATION_SQL = \`${escaped}\`;\nexport const QUEUE_MIGRATION_SQL = \`${queueEscaped}\`;\nexport const BILLING_MIGRATION_SQL = \`${billingEscaped}\`;\n`,
+  `// 由 worker/scripts/build-worker.mjs 从 migrations 自动生成，请勿手改。\nexport const MIGRATION_SQL = \`${escaped}\`;\nexport const QUEUE_MIGRATION_SQL = \`${queueEscaped}\`;\nexport const BILLING_MIGRATION_SQL = \`${billingEscaped}\`;\nexport const MULTIPAGE_MIGRATION_SQL = \`${multipageEscaped}\`;\n`,
 );
-console.log("migration-sql.js: regenerated from 0001_init.sql + 0002_studio_queue.sql + 0003_billing.sql");
+console.log("migration-sql.js: regenerated from 0001_init.sql + 0002_studio_queue.sql + 0003_billing.sql + 0004_multipage.sql");
 
 if (!existsSync(DIST)) {
   console.error("dist/ 不存在：请先跑 npm run build（astro build）再打包 worker。");

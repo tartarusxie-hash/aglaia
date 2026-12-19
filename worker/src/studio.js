@@ -5,6 +5,7 @@ import { createDesignBrief } from "./studio-brief.js";
 import { PALETTES, styleAllowed } from "./design-catalog.js";
 import { publicDraft, saveDraft } from "./studio-drafts.js";
 import { downloadGeneration } from "./studio-download.js";
+import { normalizePages, pageCost, rewritePreviewLinks } from "./site-files.js";
 import { removeAsset } from "./studio-assets.js";
 import { queueSettings, saveQueueSettings } from "./studio-queue.js";
 import {
@@ -52,6 +53,7 @@ export function publicGeneration(row, includeHtml = true) {
     input,
     direction,
     html: includeHtml && row.status === "succeeded" ? row.html : undefined,
+    pages: (() => { try { return JSON.parse(row.pages_json || "{}").pages || [{ path: "index.html", title: "首页" }]; } catch { return [{ path: "index.html", title: "首页" }]; } })(),
     model: row.model || "",
     usage: { prompt_tokens: Number(row.prompt_tokens) || 0, completion_tokens: Number(row.completion_tokens) || 0 },
     error: row.error_message || "",
@@ -79,7 +81,10 @@ export function validateInput(body) {
     description: clean(body.description, 4000),
     content: clean(body.content, 5000),
     asset_ids: Array.isArray(body.asset_ids) ? [...new Set(body.asset_ids.filter((id) => typeof id === "string"))].slice(0, 30) : [],
+    recipe_entry: Number.isInteger(Number(body.recipe_entry)) && Number(body.recipe_entry) > 0 ? Number(body.recipe_entry) : undefined,
   };
+  input.pages = normalizePages(body.pages, body.page_count);
+  input.page_count = input.pages.length;
   const required = ["brand", "industry", "audience", "style", "need"];
   for (const field of required) if (!input[field]) return { field, input: null };
   if (!/^#[0-9a-f]{6}$/.test(input.color)) return { field: "color", input: null };
@@ -245,6 +250,7 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
       if (!palette || !styleAllowed(input.style) || input.color !== palette.accent) return err("validation_error", "智能设计方向已失效，请重新选择", 400, "direction");
       input.palette = { ...palette };
       input.palette_id = body.palette_id || body.direction.palette_id;
+      if (!input.recipe_entry && Number(body.direction?.recipe_entry) > 0) input.recipe_entry = Number(body.direction.recipe_entry);
     }
     const capacity = await capacityAvailable(env, session.userId);
     if (!capacity.available) return err("studio_capacity", "你已有任务正在生成或排队，请等待完成后再提交", 429);
@@ -260,7 +266,7 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
       const draft = await env.DB.prepare("SELECT id FROM studio_drafts WHERE id = ? AND user_id = ?").bind(draftId, session.userId).first();
       if (!draft) return err("validation_error", "草稿不存在或不属于当前账号", 400, "draft_id");
     }
-    const freezeError = await freezeOrError(env, session, id, 1, COST_NEW_SITE);
+    const freezeError = await freezeOrError(env, session, id, 1, pageCost(input.page_count));
     if (freezeError) return freezeError;
     try {
       await insertQueuedGeneration(env, { id, userId: session.userId, input, model: safe.model, now, keyHash: idem.keyHash, rootId: id, direction: body.direction, draftId });
@@ -343,11 +349,20 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
     return json({ generation });
   }
 
-  async function previewGeneration(env, session, id) {
+  async function previewGeneration(env, session, id, pagePath = "index.html") {
     const row = await env.DB.prepare("SELECT * FROM generation_runs WHERE id = ?").bind(id).first();
     if (!row || (row.user_id !== session.userId && !isStudioOwner(session))) return err("not_found", "生成记录不存在", 404);
     if (row.status !== "succeeded" || !row.html) return err("generation_not_ready", "只有已完成的版本可以预览", 409);
-    const html = await materializeGenerationHtml(env, id, row.html);
+    let files = {};
+    try { files = JSON.parse(row.pages_json || "{}").files || {}; } catch {}
+    if (!Object.keys(files).length) files = { "index.html": row.html };
+    const raw = files[pagePath];
+    if (!raw) return err("not_found", "预览页面不存在", 404);
+    if (pagePath.endsWith(".css")) {
+      return new Response(raw, { headers: { "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, no-store", "X-Content-Type-Options": "nosniff" } });
+    }
+    const materialized = await materializeGenerationHtml(env, id, raw);
+    const html = rewritePreviewLinks(materialized, id, Object.keys(files));
     return new Response(html, {
       headers: {
         "Content-Type": "text/html; charset=utf-8",
@@ -427,7 +442,8 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
       "SELECT state FROM generation_charges WHERE generation_id = ?",
     ).bind(id).first();
     if (priorCharge?.state === "released") {
-      const chargeAmount = row.parent_id ? COST_EDIT : COST_NEW_SITE;
+      let retryInput = {}; try { retryInput = JSON.parse(row.input_json || "{}"); } catch {}
+      const chargeAmount = row.parent_id ? COST_EDIT : pageCost(retryInput.page_count || retryInput.pages?.length);
       await freezeForGeneration(env, {
         userId: row.user_id, generationId: id, version: Number(row.version) || 1, amount: chargeAmount,
       }).catch(() => {});
@@ -492,8 +508,8 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
     if (revisionMatch && request.method === "POST") return createRevision(request, env, session, revisionMatch[1]);
     const downloadMatch = path.match(/^\/api\/studio\/generations\/(gen_[A-Za-z0-9-]+)\/download$/);
     if (downloadMatch && request.method === "GET") return download(env, session, downloadMatch[1], new URL(request.url).searchParams.get("format") || "html");
-    const previewMatch = path.match(/^\/api\/studio\/generations\/(gen_[A-Za-z0-9-]+)\/preview$/);
-    if (previewMatch && request.method === "GET") return previewGeneration(env, session, previewMatch[1]);
+    const previewMatch = path.match(/^\/api\/studio\/generations\/(gen_[A-Za-z0-9-]+)\/preview(?:\/([a-z0-9][a-z0-9-]*\.(?:html|css)))?$/);
+    if (previewMatch && request.method === "GET") return previewGeneration(env, session, previewMatch[1], previewMatch[2] || "index.html");
     const generationMatch = path.match(/^\/api\/studio\/generations\/(gen_[A-Za-z0-9-]+)$/);
     if (generationMatch && request.method === "GET") return getGeneration(env, session, generationMatch[1]);
     if (generationMatch && request.method === "DELETE") return deleteGeneration(env, session, generationMatch[1]);

@@ -14,7 +14,7 @@ const SERVER_INFO = {
   description: "Website design recipes (public, read-only) plus authenticated workspace generation with the same credits pool as aglaia.design.",
   websiteUrl: "https://aglaia.design/connect/",
 };
-const INSTRUCTIONS = "Recipe tools (list_facets, search_recipes, mix_recipes) are public and read-only: inspect real filters, compare public editorial summaries, then mix with real brand variables; preserve every do_not_copy boundary. Workspace tools (generate_website, edit_website, get_generation, list_history, download_website) require a personal token from the Aglaia account page sent as Authorization: Bearer <token>; they share the web workspace credits pool (new site 5 credits, edit 1, repeat download 0). Generation is asynchronous: submit, then poll get_generation.";
+const INSTRUCTIONS = "Recipe tools (list_facets, search_recipes, mix_recipes) are public and read-only: inspect real filters, compare public editorial summaries, then mix with real brand variables; preserve every do_not_copy boundary. Workspace tools (generate_website, edit_website, get_generation, list_history, download_website) require a personal token from the Aglaia account page sent as Authorization: Bearer <token>; they share the web workspace credits pool (new site 5 credits including up to 4 pages, +1 per extra page; edit 1; repeat download 0). Generation is asynchronous: submit, then poll get_generation.";
 const CAPABILITIES = { tools: { listChanged: false } };
 
 function rpcResponse(payload, status = 200, extraHeaders = {}) {
@@ -76,9 +76,9 @@ function headerMismatch(id, message) {
 export const executeTools = [
   {
     name: "generate_website",
-    title: "Generate a website (5 credits)",
+    title: "Generate a multi-page website (5 credits, up to 4 pages)",
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-    description: "Submit a website generation job to the Aglaia workspace queue. Costs 5 credits, frozen on submit, deducted on success, released on permanent failure. Requires a personal token. Poll get_generation for the result.",
+    description: "Submit a multi-page website generation job (recipe-injected design language + motion layer) to the Aglaia workspace queue. Costs 5 credits including up to 4 pages (home + 3 subpages); each extra page +1 credit. Frozen on submit, deducted on success, released on permanent failure. Requires a personal token. Poll get_generation for the result; download ZIP for the full site.",
     inputSchema: {
       type: "object",
       properties: {
@@ -90,6 +90,8 @@ export const executeTools = [
         color: { type: "string", description: "Accent colour hex, e.g. #5e6ad2 (default #5e6ad2)" },
         language: { type: "string", description: "Output language (default 中文）" },
         content: { type: "string", description: "Real brand facts and copy; unknown facts stay marked as placeholders" },
+        page_count: { type: "integer", minimum: 1, maximum: 8, description: "Total pages including home (default 4; 5 credits cover up to 4, +1 credit per extra page)" },
+        pages: { type: "array", description: "Optional page plan [{path,title,purpose}], paths like services.html", items: { type: "object", properties: { path: { type: "string" }, title: { type: "string" }, purpose: { type: "string" } }, additionalProperties: false } },
         idempotency_key: { type: "string", description: "Optional 8-200 char key; resubmitting with the same key returns the same job without double charge" },
       },
       required: ["brand", "industry", "need"],
@@ -185,6 +187,7 @@ async function executeWorkspaceTool(name, args, env, session, handleStudio) {
       style: input.style || "minimalism",
       color: input.color || "#5e6ad2",
       need: input.need, content: input.content || "",
+      page_count: input.page_count, pages: input.pages,
     }, input.idempotency_key);
   } else if (name === "edit_website") {
     response = await callStudio(handleStudio, env, session, "POST",

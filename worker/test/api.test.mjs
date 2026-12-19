@@ -863,7 +863,9 @@ async function ownerSession(env) {
   return { cookie: cookieOf(registered), user: registered.data.user };
 }
 
-function modelResponse(content = "```html\n<!doctype html><html lang='zh-CN'><head><title>Northstar</title></head><body><main><h1>Northstar</h1></main></body></html>\n```") {
+const VALID_SITE = ["index.html", "services.html", "about.html", "contact.html"].map((path) =>
+  `===FILE: ${path}===\n<!doctype html><html lang='zh-CN'><head><title>Northstar ${path}</title><style>a{transition:color 160ms ease}@media (prefers-reduced-motion: reduce){*{transition:none}}</style></head><body><nav><a href="index.html">首页</a><a href="services.html">服务</a><a href="about.html">关于</a><a href="contact.html">联系</a></nav><main><h1>Northstar</h1></main></body></html>`).join("\n");
+function modelResponse(content = VALID_SITE) {
   return new Response(JSON.stringify({ choices: [{ message: { content } }], usage: { prompt_tokens: 120, completion_tokens: 80 } }), {
     status: 200, headers: { "Content-Type": "application/json" },
   });
@@ -1257,16 +1259,18 @@ test("生成引擎：真实阶段完成，修改提示包含父版本且不覆�
   const parent = env.DB.generationRuns.get(first.data.generation.id);
   assert.equal(parent.status, "succeeded");
   assert.equal(parent.stage, "completed");
-  assert.match(generationObserved.messages[1].content, /完整、原创、可运行的单页网站/);
+  assert.match(generationObserved.messages[1].content, /完整、原创、可运行的多页网站/);
+  assert.match(generationObserved.messages[1].content, /设计配方注入/);
+  assert.match(generationObserved.messages[1].content, /动效必做清单/);
   assert.deepEqual(generationObserved.thinking, { type: "disabled" });
   const parentHtml = parent.html;
   let revisionObserved;
-  env.LLM_FETCH = async (_url, init) => { revisionObserved = JSON.parse(init.body); return modelResponse("<!doctype html><html><body><footer>三列</footer></body></html>"); };
+  env.LLM_FETCH = async (_url, init) => { revisionObserved = JSON.parse(init.body); return modelResponse(VALID_SITE.replace("</main>", "</main><footer>三列</footer>")); };
   const revision = await call(env, "POST", `/api/studio/generations/${parent.id}/revisions`, { cookie: owner.cookie, json: { instruction: "把页脚改成三列" }, headers: { "Idempotency-Key": "engine-revision" } });
   assert.equal(revision.status, 202, revision.text);
   await drainQueue(env);
   const child = env.DB.generationRuns.get(revision.data.generation.id);
-  assert.match(revisionObserved.messages[1].content, /父版本完整 HTML/);
+  assert.match(revisionObserved.messages[1].content, /父版本全部文件/);
   assert.match(revisionObserved.messages[1].content, /把页脚改成三列/);
   assert.ok(revisionObserved.messages[1].content.includes(parentHtml));
   assert.equal(child.parent_id, parent.id);
@@ -1651,7 +1655,7 @@ test("历史与下载：列表不含 HTML，HTML/ZIP 离线素材完整且权限
   await call(env, "PUT", "/api/studio/admin/llm", { cookie: owner.cookie, json: { provider: "deepseek", model: "deepseek-flash", api_key: "download-never-expose", enabled: true } });
   const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, ...new Uint8Array(20)]);
   const image = (await uploadAsset(env, owner.cookie, "brand.png", png, "image")).data.asset;
-  env.LLM_FETCH = async () => modelResponse(`<!doctype html><html><body><img src="asset://${image.id}" alt="品牌标志"><h1>Northstar</h1></body></html>`);
+  env.LLM_FETCH = async () => modelResponse(VALID_SITE.replace("<h1>Northstar</h1>", `<img src="asset://${image.id}" alt="品牌标志"><h1>Northstar</h1>`));
   const queued = await call(env, "POST", "/api/studio/generations", { cookie: owner.cookie, json: { ...GENERATION_INPUT, asset_ids: [image.id] }, headers: { "Idempotency-Key": "download-source" } });
   const completed = await settleGeneration(env, queued, owner.cookie);
   const id = completed.data.generation.id;
@@ -1757,7 +1761,7 @@ test("素材生成：文档进入提示词，图片 asset 引用只在响应时�
   let prompt = "";
   env.LLM_FETCH = async (_url, init) => {
     const payload = JSON.parse(init.body); prompt = payload.messages[1].content;
-    return modelResponse(`<!doctype html><html><body><img src="asset://${image.id}" alt="Northstar Logo"><h1>Northstar</h1></body></html>`);
+    return modelResponse(VALID_SITE.replace("<h1>Northstar</h1>", `<img src="asset://${image.id}" alt="Northstar Logo"><h1>Northstar</h1>`));
   };
   const assetQueued = await call(env, "POST", "/api/studio/generations", { cookie: owner.cookie, json: { ...GENERATION_INPUT, asset_ids: [image.id, document.id] } });
   const created = await settleGeneration(env, assetQueued, owner.cookie);

@@ -21,7 +21,10 @@ async function linkedImages(env, generationId) {
 
 async function portableHtml(env, row, images, inline) {
   const store = getObjectStore(env);
-  let html = row.html;
+  let siteFiles = {};
+  try { siteFiles = JSON.parse(row.pages_json || "{}").files || {}; } catch {}
+  if (!Object.keys(siteFiles).length) siteFiles = { "index.html": row.html };
+  let html = siteFiles["index.html"] || row.html;
   const files = {};
   for (const image of images) {
     if (!store) throw new Error("download_storage_unavailable");
@@ -32,10 +35,13 @@ async function portableHtml(env, row, images, inline) {
     const path = `assets/${image.id}.${extension}`;
     const replacement = inline ? `data:${image.mime || "application/octet-stream"};base64,${base64(bytes)}` : path;
     html = html.replaceAll(`asset://${image.id}`, replacement);
+    for (const path of Object.keys(siteFiles)) {
+      siteFiles[path] = siteFiles[path].replaceAll(`asset://${image.id}`, replacement);
+    }
     if (!inline) files[path] = bytes;
   }
-  if (html.includes("asset://")) throw new Error("download_asset_missing");
-  return { html, files };
+  if (html.includes("asset://") || Object.values(siteFiles).some((body) => body.includes("asset://"))) throw new Error("download_asset_missing");
+  return { html, files, siteFiles };
 }
 
 export async function downloadGeneration(env, row, format) {
@@ -44,7 +50,7 @@ export async function downloadGeneration(env, row, format) {
   try { direction = JSON.parse(row.direction_json || "{}"); } catch {}
   const images = await linkedImages(env, row.id);
   const inline = format === "html";
-  const { html, files } = await portableHtml(env, row, images, inline);
+  const { html, files, siteFiles } = await portableHtml(env, row, images, inline);
   const now = Math.floor(Date.now() / 1000);
   await env.DB.prepare("INSERT INTO generation_downloads (id, generation_id, user_id, created_at) VALUES (?, ?, ?, ?)")
     .bind(`dln_${crypto.randomUUID()}`, row.id, row.user_id, now).run();
@@ -61,7 +67,8 @@ export async function downloadGeneration(env, row, format) {
   }
   const brief = JSON.stringify({ input, direction, version: Number(row.version) || 1, parent_id: row.parent_id || null }, null, 2);
   const versionText = `Aglaia website export\nVersion: ${Number(row.version) || 1}\nGeneration: ${row.id}\nOpen index.html in a browser. Assets are stored locally in assets/.\n`;
-  const archive = zipSync({ "index.html": strToU8(html), ...files, "brief.json": strToU8(brief), "VERSION.txt": strToU8(versionText) }, { level: 6 });
+  const siteEntries = Object.fromEntries(Object.entries(siteFiles).map(([path, body]) => [path, strToU8(path === "index.html" ? html : body)]));
+  const archive = zipSync({ ...siteEntries, ...files, "brief.json": strToU8(brief), "VERSION.txt": strToU8(versionText) }, { level: 6 });
   return new Response(archive, { headers: {
     "Content-Type": "application/zip",
     "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent(safeName(downloadInput, "zip"))}`,

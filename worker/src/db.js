@@ -5,7 +5,7 @@
 // DDL 的权威来源是 worker/migrations/0001_init.sql，打包脚本把它内联
 // 成 migration-sql.js（单元测试钉住两者一致）。
 
-import { BILLING_MIGRATION_SQL, MIGRATION_SQL, QUEUE_MIGRATION_SQL } from "./migration-sql.js";
+import { BILLING_MIGRATION_SQL, MIGRATION_SQL, MULTIPAGE_MIGRATION_SQL, QUEUE_MIGRATION_SQL } from "./migration-sql.js";
 
 // ---- 官方账号（role=official）----
 // 昵称「阿格莱亚」，邮箱 official@aglaia.design 是占位（v1 不发邮件）。
@@ -93,6 +93,14 @@ export async function ensureDb(env) {
       }
       await ensureStudioQueueMigration(env.DB);
       for (const stmt of splitMigrationStatements(BILLING_MIGRATION_SQL)) {
+        await env.DB.prepare(stmt).run();
+      }
+      // 多页站文件列（0004）：先查 PRAGMA 再幂等添加。
+      const { results: genColumns } = await env.DB.prepare("PRAGMA table_info(generation_runs)").all();
+      if (!(genColumns || []).some((column) => column.name === "pages_json")) {
+        await env.DB.prepare("ALTER TABLE generation_runs ADD COLUMN pages_json TEXT").run();
+      }
+      for (const stmt of splitMigrationStatements(MULTIPAGE_MIGRATION_SQL)) {
         await env.DB.prepare(stmt).run();
       }
       await ensureUserColumns(env.DB);

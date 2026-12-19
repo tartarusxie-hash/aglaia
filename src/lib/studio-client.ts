@@ -22,6 +22,9 @@ export type StudioInput = {
   description?: string;
   content?: string;
   asset_ids?: string[];
+  page_count?: number;
+  pages?: { path: string; title: string; purpose?: string }[];
+  recipe_entry?: number;
 };
 
 export type DesignDirection = {
@@ -35,6 +38,9 @@ export type DesignDirection = {
   palette: Palette;
   preview_type: "wireframe";
   preview_src: null;
+  recipe_entry?: number | null;
+  representative?: { site: string; url: string; entry: number; tier: string } | null;
+  supporting?: { site: string; url: string }[];
 };
 
 export type DesignBrief = {
@@ -61,6 +67,7 @@ export type Generation = {
   input: StudioInput;
   direction: DesignDirection | Record<string, never>;
   html?: string;
+  pages?: { path: string; title: string }[];
   model: string;
   usage: { prompt_tokens: number; completion_tokens: number };
   error: string;

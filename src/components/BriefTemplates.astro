@@ -17,6 +17,7 @@ const STYLE_FACETS = [
 ].map((facet) => ({
   ...facet,
   examples: REFERENCES.filter((item) => item.styles.includes(facet.id)).slice(0, 3).map((item) => item.name).join(" · "),
+  representative: REFERENCES.find((item) => item.styles.includes(facet.id)),
 }));
 const paletteList = Object.entries(PALETTES).map(([id, palette]) => ({ id, ...palette }));
 
@@ -136,11 +137,16 @@ const templateData = TEMPLATES.map((t) => ({
   </div>
   <div class="style-grid" role="group" aria-label={en ? "Style directions" : "风格方向"}>
     {STYLE_FACETS.map((facet) => (
-      <button type="button" class="style-cell" data-style-select={facet.id} data-style-label={en ? facet.en : facet.zh} aria-pressed="false">
+      <div class="style-cell" data-style-select={facet.id} data-style-label={en ? facet.en : facet.zh} role="button" tabindex="0" aria-pressed="false">
         <strong>{en ? facet.en : facet.zh}</strong>
         <span class="style-mood">{en ? facet.moodEn : facet.moodZh}</span>
         <span class="style-examples">{en ? "Reference mood: " : "参考气质："}{facet.examples}</span>
-      </button>
+        {facet.representative && (
+          <a class="style-representative" href={facet.representative.url} target="_blank" rel="noopener noreferrer" data-representative-link>
+            {en ? `See representative site: ${facet.representative.name}` : `看代表站：${facet.representative.name}`} ↗
+          </a>
+        )}
+      </div>
     ))}
   </div>
   <div class="palette-grid" role="group" aria-label={en ? "Colour palettes" : "配色方案"}>
@@ -190,6 +196,9 @@ const templateData = TEMPLATES.map((t) => ({
   .style-examples { margin: 0; color: #656e7f; font: 10px "JetBrains Mono", monospace; }
   .style-cell:hover .style-mood, .style-cell[aria-pressed="true"] .style-mood { color: #d7d9df; }
   .style-cell:hover .style-examples, .style-cell[aria-pressed="true"] .style-examples { color: #c8cbd5; }
+  .style-cell { cursor: pointer; }
+  .style-representative { margin-top: auto; color: #465168; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+  .style-cell:hover .style-representative, .style-cell[aria-pressed="true"] .style-representative { color: #fff; }
   .palette-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #17233d; }
   .palette-cell { display: flex; min-width: 0; min-height: 118px; flex-direction: column; gap: 10px; padding: 20px 22px; border: 0; background: transparent; color: #17233d; text-align: left; cursor: pointer; }
   .palette-cell:nth-child(n+5) { border-top: 1px solid #17233d; }
@@ -277,8 +286,9 @@ const templateData = TEMPLATES.map((t) => ({
       activeTemplate = null; fill.hidden = true; press("[data-template-select]", null);
       description.value = ""; compose();
     });
-    root.querySelectorAll<HTMLButtonElement>("[data-style-select]").forEach((cell) => {
-      cell.addEventListener("click", () => {
+    root.querySelectorAll<HTMLElement>("[data-style-select]").forEach((cell) => {
+      cell.addEventListener("click", (event) => {
+        if ((event.target as HTMLElement).closest("[data-representative-link]")) return;
         const id = cell.dataset.styleSelect!;
         activeStyle = activeStyle?.id === id ? null : { id, label: cell.dataset.styleLabel! };
         press("[data-style-select]", activeStyle ? cell : null);

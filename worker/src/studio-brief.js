@@ -1,6 +1,8 @@
 import { PALETTES, STYLE_CATALOG, catalogPrompt, styleAllowed, validPalette } from "./design-catalog.js";
 import { clean, requestModel, resolvedSettings } from "./llm.js";
 import { recordModelUsage } from "./model-usage.js";
+import { candidateRecipeLines, matchRecipes, representativeOf } from "./recipe-library.js";
+import { normalizePages } from "./site-files.js";
 
 function parseJson(content) {
   const text = String(content || "").trim();
@@ -25,8 +27,11 @@ export async function createDesignBrief(env, input, context = {}) {
 语言偏好：${clean(input.language, 40) || "根据描述判断，默认中文"}
 用户描述：${description}
 ${catalogPrompt()}
+配方库候选（305 站设计配方中与需求最接近的，方向应借其设计语言；站名只作来源标注，不得复制其文案/logo/资产）：
+${candidateRecipeLines(description).join("\n")}
 只输出 JSON 对象，不要 Markdown。结构：
-{"brief":{"industry":"具体行业","audience":"具体受众","language":"网站语言","need":"整理后的网站目标与必要页面"},"recommended_direction_id":"direction-1","directions":[{"id":"direction-1","name":"人话名称","description":"版式与体验说明","reason":"为何适合此品牌","style":"目录内风格ID","palette_id":"目录内调色板ID"}]}
+{"brief":{"industry":"具体行业","audience":"具体受众","language":"网站语言","need":"整理后的网站目标与必要页面","pages":[{"path":"index.html","title":"首页","purpose":"页面职责"},{"path":"services.html","title":"服务","purpose":"页面职责"}]},"recommended_direction_id":"direction-1","directions":[{"id":"direction-1","name":"人话名称","description":"版式与体验说明","reason":"为何适合此品牌","style":"目录内风格ID","palette_id":"目录内调色板ID","recipe_entry":候选配方编号数字或null}]}
+pages 为多页站页面计划：首页 index.html 必含，其余按行业与需求给 1–7 个二级页（path 用小写英文 .html），总数不超过 8；简单需求可只给首页。
 必须恰好三个方向，id 只能为 direction-1、direction-2、direction-3；不能编造参考网站、截图、客户或数据。描述不足时做保守推断，不虚构品牌事实。`;
   let result;
   try {
@@ -51,6 +56,7 @@ ${catalogPrompt()}
     description,
     content: clean(input.content, 5000),
     asset_ids: Array.isArray(input.asset_ids) ? input.asset_ids.filter((id) => typeof id === "string").slice(0, 30) : [],
+    pages: normalizePages(brief.pages, Array.isArray(brief.pages) ? brief.pages.length : undefined),
   };
   if (!normalizedBrief.industry || !normalizedBrief.audience || !normalizedBrief.need) throw new Error("brief_invalid");
   const ids = new Set();
@@ -64,12 +70,18 @@ ${catalogPrompt()}
     const reason = bounded(direction.reason, 500);
     if (!name || !descriptionText || !reason) throw new Error("brief_invalid");
     ids.add(id);
+    const matched = matchRecipes({ style: direction.style, industry: normalizedBrief.industry, description, limit: 3 });
+    const pinned = matched.find((recipe) => recipe.entry === Number(direction.recipe_entry));
+    const primary = pinned || matched[0] || null;
     return {
       id, name, description: descriptionText, reason,
       style: direction.style,
       style_name: STYLE_CATALOG[direction.style],
       palette_id: direction.palette_id,
       palette: { ...palette },
+      recipe_entry: primary?.entry || null,
+      representative: representativeOf(primary),
+      supporting: matched.filter((recipe) => recipe.entry !== primary?.entry).map((recipe) => representativeOf(recipe)),
       preview_type: "wireframe",
       preview_src: null,
     };
@@ -88,6 +100,8 @@ export function inputFromDirection(result, directionId, overrides = {}) {
     color: direction.palette.accent,
     palette: { ...direction.palette },
     palette_id: direction.palette_id,
+    recipe_entry: direction.recipe_entry || undefined,
+    pages: brief.pages,
     direction,
   };
 }
