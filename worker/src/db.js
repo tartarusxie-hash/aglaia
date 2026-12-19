@@ -5,7 +5,7 @@
 // DDL 的权威来源是 worker/migrations/0001_init.sql，打包脚本把它内联
 // 成 migration-sql.js（单元测试钉住两者一致）。
 
-import { MIGRATION_SQL, QUEUE_MIGRATION_SQL } from "./migration-sql.js";
+import { BILLING_MIGRATION_SQL, MIGRATION_SQL, QUEUE_MIGRATION_SQL } from "./migration-sql.js";
 
 // ---- 官方账号（role=official）----
 // 昵称「阿格莱亚」，邮箱 official@aglaia.design 是占位（v1 不发邮件）。
@@ -92,6 +92,9 @@ export async function ensureDb(env) {
         await env.DB.prepare(stmt).run();
       }
       await ensureStudioQueueMigration(env.DB);
+      for (const stmt of splitMigrationStatements(BILLING_MIGRATION_SQL)) {
+        await env.DB.prepare(stmt).run();
+      }
       await ensureUserColumns(env.DB);
       const now = Math.floor(Date.now() / 1000);
       await env.DB.prepare(OFFICIAL_SEED_SQL)

@@ -8,7 +8,7 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 const err = (code, message, status, field) => json({ error: code, message, ...(field ? { field } : {}) }, status);
 
 export async function handleAccountExport(env, session) {
-  const [posts, comments, reactions, follows, messages, blocks, reports, drafts, generations, assets, downloads] = await Promise.all([
+  const [posts, comments, reactions, follows, messages, blocks, reports, drafts, generations, assets, downloads, creditLedger, subscriptions] = await Promise.all([
     env.DB.prepare("SELECT id, kind, title, body, image_url, tags_json, created_at FROM posts WHERE author_id = ? ORDER BY created_at DESC").bind(session.userId).all(),
     env.DB.prepare("SELECT id, post_id, body, created_at FROM comments WHERE author_id = ? ORDER BY created_at DESC").bind(session.userId).all(),
     env.DB.prepare("SELECT post_id, kind, created_at FROM post_reactions WHERE user_id = ? ORDER BY created_at DESC").bind(session.userId).all(),
@@ -21,6 +21,8 @@ export async function handleAccountExport(env, session) {
     env.DB.prepare("SELECT id, status, model, prompt_tokens, completion_tokens, error_message, created_at, completed_at FROM generation_runs WHERE user_id = ? ORDER BY created_at DESC").bind(session.userId).all(),
     env.DB.prepare("SELECT id, kind, filename, extension, mime, size_bytes, status, parse_status, text_chars, page_count, note, purpose, created_at FROM studio_assets WHERE user_id = ? ORDER BY created_at DESC").bind(session.userId).all(),
     env.DB.prepare("SELECT id, generation_id, created_at FROM generation_downloads WHERE user_id = ? ORDER BY created_at DESC").bind(session.userId).all(),
+    env.DB.prepare("SELECT kind, amount, generation_id, created_at FROM credit_ledger WHERE user_id = ? ORDER BY created_at DESC").bind(session.userId).all(),
+    env.DB.prepare("SELECT plan, status, current_period_end, created_at FROM subscriptions WHERE user_id = ? ORDER BY created_at DESC").bind(session.userId).all(),
   ]);
   return json({
     exported_at: new Date().toISOString(),
@@ -36,6 +38,8 @@ export async function handleAccountExport(env, session) {
     generations: generations.results || [],
     studio_assets: assets.results || [],
     generation_downloads: downloads.results || [],
+    credit_ledger: creditLedger.results || [],
+    subscriptions: subscriptions.results || [],
   });
 }
 
@@ -73,6 +77,15 @@ export async function handleAccountDelete(request, env, session) {
     ["DELETE FROM user_blocks WHERE blocker_id = ? OR blocked_id = ?", [session.userId, session.userId]],
     ["DELETE FROM reports WHERE reporter_id = ?", [session.userId]],
     ["DELETE FROM posts WHERE author_id = ?", [session.userId]],
+    ["DELETE FROM api_tokens WHERE user_id = ?", [session.userId]],
+    ["DELETE FROM download_entitlements WHERE user_id = ?", [session.userId]],
+    ["DELETE FROM charge_allocations WHERE generation_id IN (SELECT generation_id FROM generation_charges WHERE user_id = ?)", [session.userId]],
+    ["DELETE FROM generation_charges WHERE user_id = ?", [session.userId]],
+    ["DELETE FROM credit_ledger WHERE user_id = ?", [session.userId]],
+    ["DELETE FROM credit_lots WHERE user_id = ?", [session.userId]],
+    ["DELETE FROM subscriptions WHERE user_id = ?", [session.userId]],
+    ["DELETE FROM billing_customers WHERE user_id = ?", [session.userId]],
+    ["DELETE FROM checkout_orders WHERE user_id = ?", [session.userId]],
     ["DELETE FROM sessions WHERE user_id = ?", [session.userId]],
     ["DELETE FROM users WHERE id = ?", [session.userId]],
   ].map(([sql, params]) => env.DB.prepare(sql).bind(...params));

@@ -24,10 +24,14 @@ import { handleCommunity } from "./community.js";
 import { handleAccountDelete, handleAccountExport } from "./account.js";
 import { rateLimited, rejectUnsafeRequest } from "./security.js";
 import { serveImage, storeImage } from "./media.js";
-import { createStudioHandlers } from "./studio.js";
+import { createStudioHandlers, isStudioOwner as isOwnerSession } from "./studio.js";
 import { executeGeneration } from "./studio-generation.js";
 import { serveStudioAsset } from "./studio-assets.js";
 import { handleMcp } from "./mcp.js";
+import {
+  billingSummary, createApiToken, ensureFreeGrant, listApiTokens, revokeApiToken,
+} from "./billing.js";
+import { handleCheckout, handleWebhook } from "./billing-creem.js";
 import { handlePasswordReset, handlePasswordResetRequest, handleVerify, handleVerifyRequest, sendVerificationEmail } from "./email-auth.js";
 
 const handleStudio = createStudioHandlers({ json, err, readJsonBody, clientIp });
@@ -282,6 +286,7 @@ async function handleRegister(request, env) {
     .run();
   const token = await createSession(env, userId);
   const user = await fetchUserById(env, userId);
+  try { await ensureFreeGrant(env, userId); } catch { /* 惰性补发兜底，不阻塞注册 */ }
   try { await sendVerificationEmail(env, user); } catch { /* 邮件未配置或发送失败不阻塞注册 */ }
   return json({ user }, 201, { "Set-Cookie": sessionSetCookie(token) });
 }
@@ -496,7 +501,7 @@ export default {
       }
       // 官方公开只读 MCP 独立于 Cookie API；在静态资源兜底前处理。
       if (path === "/mcp" || path === "/mcp/") {
-        return withSecurityHeaders(await handleMcp(request, env, clientIp(request)));
+        return withSecurityHeaders(await handleMcp(request, env, clientIp(request), handleStudio));
       }
 
       const unsafe = rejectUnsafeRequest(request);
@@ -560,6 +565,11 @@ export default {
         return handleInternalExecution(request, env);
       }
 
+      // Creem webhook：无 Cookie，靠签名验真（见 billing-creem.js）。
+      if (path === "/api/billing/webhook" && request.method === "POST") {
+        return handleWebhook(request, env, { json, err });
+      }
+
       // 社区动态与找人可匿名读取；其余社区写操作、私信与个人动态
       // 在 handleCommunity 内统一校验会话和资源归属。
       if (path.startsWith("/api/community/") || path === "/api/account/activity") {
@@ -576,6 +586,8 @@ export default {
         (path === "/api/auth/verify-request" && request.method === "POST") ||
         (path === "/api/account/delete" && request.method === "POST") ||
         path.startsWith("/api/studio/") ||
+        path.startsWith("/api/billing/") ||
+        path.startsWith("/api/account/tokens") ||
         (path === "/api/admin/users" && request.method === "GET");
       if (needsAuth) {
         const session = await getSessionUser(request, env);
@@ -591,6 +603,25 @@ export default {
           return response;
         }
         if (path.startsWith("/api/studio/")) return handleStudio(request, env, session);
+        if (path === "/api/billing/checkout" && request.method === "POST") {
+          return handleCheckout(request, env, session, { json, err, readJsonBody });
+        }
+        if (path === "/api/billing/me" && request.method === "GET") {
+          return json({ billing: await billingSummary(env, session.userId), owner: isOwnerSession(session) });
+        }
+        if (path === "/api/account/tokens" && request.method === "GET") {
+          return json({ tokens: await listApiTokens(env, session.userId) });
+        }
+        if (path === "/api/account/tokens" && request.method === "POST") {
+          const body = await readJsonBody(request);
+          const created = await createApiToken(env, session.userId, body?.name);
+          return json({ token: created }, 201);
+        }
+        const tokenMatch = path.match(/^\/api\/account\/tokens\/(tok_[A-Za-z0-9-]+)$/);
+        if (tokenMatch && request.method === "DELETE") {
+          const revoked = await revokeApiToken(env, session.userId, tokenMatch[1]);
+          return revoked ? json({ ok: true }) : err("not_found", "Token 不存在", 404);
+        }
         if (path === "/api/admin/users") return handleAdminUsers(request, env, session);
       }
 

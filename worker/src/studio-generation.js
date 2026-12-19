@@ -3,6 +3,7 @@ import { generationFailureReason, isRetryableModelError, requestModel, resolvedS
 import { assetsForGeneration, buildAssetPrompt, materializeGenerationHtml } from "./studio-assets.js";
 import { claimGeneration } from "./studio-queue.js";
 import { recordModelUsage } from "./model-usage.js";
+import { deductCharge, releaseCharge } from "./billing.js";
 
 const MAX_HTML_BYTES = 240_000;
 const MAX_ATTEMPTS = 3;
@@ -100,6 +101,8 @@ export async function executeGeneration(env, generationId) {
     const now = Math.floor(Date.now() / 1000);
     await env.DB.prepare("UPDATE generation_runs SET status = 'succeeded', stage = 'completed', html = ?, prompt_tokens = ?, completion_tokens = ?, error_message = '', completed_at = ?, updated_at = ? WHERE id = ?")
       .bind(html, result.promptTokens, result.completionTokens, now, now, generationId).run();
+    // credits 结算：冻结转扣减（无收费记录时为空操作，如站长任务）。
+    await deductCharge(env, generationId).catch((error) => console.error("credit deduct failed", error?.message || error));
     return { ok: true, generation: { ...row, status: "succeeded", stage: "completed", html: renderedHtml } };
   } catch (error) {
     if (!error?.usageRecorded && (Number(error?.promptTokens) > 0 || Number(error?.completionTokens) > 0)) {
@@ -114,6 +117,8 @@ export async function executeGeneration(env, generationId) {
       throw error;
     }
     await failPermanently(env, generationId, error);
+    // 永久失败释放冻结（失败自动退）；可重试错误保持冻结不重复扣。
+    await releaseCharge(env, generationId).catch((releaseError) => console.error("credit release failed", releaseError?.message || releaseError));
     error.retryable = false;
     error.attempts = Number(row.attempts || 1);
     throw error;

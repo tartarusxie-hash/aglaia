@@ -51,10 +51,19 @@ const en = lang === "en";
         <div class="table-cell"><p>{en ? "Your workspace uses the same account session. Model calls are recorded only after a real request is submitted." : "工作台使用同一个账号会话。只有提交真实生成请求后，才会记录模型调用。"}</p><div class="table-actions"><a class="table-button" href={lp(lang, "/pick")}>{en ? "Open workspace" : "进入工作台"}<span aria-hidden="true">→</span></a><button id="profile-logout" class="table-button secondary" type="button">{en ? "Log out" : "退出登录"}</button></div></div>
       </div>
       <div class="access-grid">
-        <div><span>MCP ACCESS</span><strong>{en ? "Public read-only" : "公开只读"}</strong><p>{en ? "No token required. Connect any compatible AI client to the official remote endpoint." : "无需 Token。任何兼容的 AI 客户端都可以接入官方远程地址。"}</p></div>
-        <div><span>{en ? "MCP USAGE" : "MCP 用量"}</span><strong>{en ? "No personal meter" : "不计个人用量"}</strong><p>{en ? "Public recipe calls use anonymous security rate limits. Workspace generation remains recorded separately in your account." : "公开配方调用使用匿名安全限流；工作台生成仍在账号内单独记录。"}</p></div>
+        <div><span>MCP ACCESS</span><strong>{en ? "Recipes free · Workspace by token" : "配方免费 · 工作台用 Token"}</strong><p>{en ? "Recipe tools need no token. Workspace tools (generate, edit, download) use a personal token below and share this account's credits." : "配方工具无需 Token。工作台工具（生成、修改、下载）使用下方个人 Token，与本账号共用 credits。"}</p></div>
+        <div><span>{en ? "CREDITS" : "Credits 余额"}</span><strong id="billing-balance">—</strong><p id="billing-plan">{en ? "Loading plan…" : "正在读取套餐…"}</p><div class="table-actions"><a class="table-button secondary" href={lp(lang, "/pricing")}>{en ? "Plans & top-up" : "套餐与充值"}</a></div></div>
       </div>
       <a class="connect-link" href={lp(lang, "/connect")}><span>{en ? "Read the MCP connection guide" : "查看 MCP 接入说明"}</span><span aria-hidden="true">→</span></a>
+      <div class="table-row">
+        <div class="table-cell"><span class="table-label">MCP TOKEN</span><h3>{en ? "Personal tokens" : "个人 Token"}</h3><p>{en ? "For MCP workspace tools. A new token is shown once; store it in your AI client as Authorization: Bearer <token>." : "用于 MCP 工作台工具。新 Token 只显示一次；存入你的 AI 客户端，请求头 Authorization: Bearer <token>。"}</p></div>
+        <div class="table-cell">
+          <div id="token-list" class="token-list"></div>
+          <p id="token-new" class="token-new" hidden></p>
+          <div class="table-actions"><button id="token-create" class="table-button secondary" type="button">{en ? "Create token" : "生成 Token"}</button></div>
+          <p id="token-status" class="data-status" role="status" hidden></p>
+        </div>
+      </div>
       <div class="access-grid">
         <div><span>{en ? "YOUR DATA" : "你的数据"}</span><strong>{en ? "Export or delete" : "导出或删除"}</strong><p>{en ? "Download a JSON copy of your profile, drafts, generation records and asset list. Export never includes your password or active sessions." : "下载个人资料、草稿、生成记录与素材清单的 JSON 副本。导出内容不会包含密码或有效会话。"}</p><div class="table-actions"><button id="account-export" class="table-button secondary" type="button">{en ? "Export my data" : "导出我的数据"}</button></div><p id="export-status" class="data-status" role="status" hidden></p></div>
         <div><span>{en ? "SUPPORT" : "客服支持"}</span><strong>{en ? "Talk to us" : "联系我们"}</strong><p>{en ? "Questions about your account, generations or billing — write to official@aglaia.design and include your account email." : "账号、生成或账单问题，写信到 official@aglaia.design，并附上你的账号邮箱。"}</p><div class="table-actions"><a class="table-button secondary" href="mailto:official@aglaia.design">{en ? "Email support" : "写信给客服"}</a></div></div>
@@ -95,6 +104,10 @@ const en = lang === "en";
     .connect-link { display: flex; min-height: 64px; border-bottom: 1px solid #17233d; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 32px; color: #17233d; font-size: 14px; font-weight: 500; text-decoration: none; }
     .connect-link:hover { background: #17233d; color: #fff; }
     .data-status { margin: 12px 0 0; color: #586174; font-size: 13px; }
+    .token-list { display: grid; }
+    :global(.token-row) { display: flex; min-height: 46px; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #dcd9d1; font-size: 13px; }
+    :global(.token-row span) { margin: 0; color: #586174; }
+    .token-new { margin: 16px 0 0; padding: 12px; border: 1px solid #17233d; font-family: "JetBrains Mono", monospace; font-size: 12px; overflow-wrap: anywhere; }
     .auth-alt { margin: 16px 0 0; }
     .text-link { padding: 0; border: 0; background: transparent; color: #06786c; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .table-button.danger { border-color: #a44a3f; background: transparent; color: #823c34; }
@@ -109,7 +122,7 @@ const en = lang === "en";
     }
   </style>
   <script>
-    import { ApiError, getMe, login, register, logout, exportAccount, deleteAccount, requestVerification, requestPasswordReset, resetPassword, type User } from "../lib/account-client";
+    import { ApiError, apiRequest, getMe, login, register, logout, exportAccount, deleteAccount, requestVerification, requestPasswordReset, resetPassword, type User } from "../lib/account-client";
     const en = document.documentElement.lang === "en";
     const $ = (id: string) => document.getElementById(id)!;
     const loading = $("account-loading"); const auth = $("account-auth"); const profile = $("account-profile"); const alert = $("auth-alert");
@@ -123,7 +136,69 @@ const en = lang === "en";
       if (user.email_verified) { verified.textContent = en ? "Email verified." : "邮箱已验证。"; verified.hidden = false; actions.hidden = true; }
       else { verified.textContent = en ? "Email not verified yet." : "邮箱尚未验证。"; verified.hidden = false; actions.hidden = false; }
       loading.hidden = true; auth.hidden = true; profile.hidden = false;
+      loadBilling(); loadTokens();
     }
+    async function loadBilling() {
+      try {
+        const data = await apiRequest<any>("/api/billing/me");
+        const billing = data.billing;
+        $("billing-balance").textContent = data.owner
+          ? (en ? "Owner · unlimited" : "站长 · 不限量")
+          : `${billing.balance} credits`;
+        const planName = billing.plan === "free" ? "Free" : billing.plan === "starter" ? "Starter" : "Pro";
+        $("billing-plan").textContent = en
+          ? `Plan: ${planName}. New site 5 credits, edit 1, repeat downloads free.`
+          : `当前套餐：${planName}。新站 5 credits，修改 1，重复下载免费。`;
+      } catch { $("billing-plan").textContent = en ? "Billing status unavailable." : "套餐状态暂不可用。"; }
+    }
+    async function loadTokens() {
+      const list = $("token-list");
+      try {
+        const data = await apiRequest<any>("/api/account/tokens");
+        list.replaceChildren();
+        const active = (data.tokens || []).filter((token: any) => !token.revoked_at);
+        if (!active.length) {
+          const row = document.createElement("div"); row.className = "token-row";
+          const label = document.createElement("span");
+          label.textContent = en ? "No active tokens." : "暂无有效 Token。";
+          row.append(label); list.append(row);
+        }
+        for (const token of active) {
+          const row = document.createElement("div"); row.className = "token-row";
+          const label = document.createElement("span");
+          label.textContent = `${token.name || "MCP"} · ${new Date(token.created_at * 1000).toLocaleDateString()}`;
+          const revoke = document.createElement("button");
+          revoke.type = "button"; revoke.className = "text-link";
+          revoke.textContent = en ? "Revoke" : "吊销";
+          revoke.addEventListener("click", async () => {
+            revoke.disabled = true;
+            try { await apiRequest(`/api/account/tokens/${token.id}`, { method: "DELETE" }); loadTokens(); }
+            catch { revoke.disabled = false; }
+          });
+          row.append(label, revoke); list.append(row);
+        }
+      } catch { /* 列表失败不阻塞账号页 */ }
+    }
+    $("token-create").addEventListener("click", async () => {
+      const button = $("token-create") as HTMLButtonElement; button.disabled = true;
+      try {
+        const data = await apiRequest<any>("/api/account/tokens", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: "MCP" }),
+        });
+        const box = $("token-new");
+        box.textContent = data.token.token;
+        box.hidden = false;
+        const status = $("token-status");
+        status.textContent = en ? "Copy it now — it will not be shown again." : "请立即复制，之后不再显示。";
+        status.hidden = false;
+        loadTokens();
+      } catch {
+        const status = $("token-status");
+        status.textContent = en ? "Could not create a token. Please try again later." : "Token 生成失败，请稍后再试。";
+        status.hidden = false;
+      } finally { button.disabled = false; }
+    });
     function switchTab(registerMode: boolean) {
       loginTab.setAttribute("aria-selected", String(!registerMode)); registerTab.setAttribute("aria-selected", String(registerMode));
       loginForm.hidden = registerMode; registerForm.hidden = !registerMode; showAlert("");

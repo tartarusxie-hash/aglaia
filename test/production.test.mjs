@@ -114,9 +114,10 @@ test("接入页发布真实官方 MCP 地址、配置与三个只读工具", () 
   assert.match(connect, /无需 Token/);
   assert.doesNotMatch(connect, /连通验收中|正式安装地址尚未发布/);
   const account = read("src/views/AccountPage.astro");
-  assert.match(account, /公开只读|Public read-only/);
-  assert.match(account, /无需 Token|No token required/);
-  assert.doesNotMatch(account, /MCP TOKEN/);
+  assert.match(account, /配方免费|Recipes free/);
+  assert.match(account, /无需 Token|need no token/);
+  assert.match(account, /MCP TOKEN/);
+  assert.match(account, /billing-balance/);
   const legal = read("src/views/LegalPage.astro");
   assert.match(legal, /MCP 服务处理匿名安全限流记录/);
 });

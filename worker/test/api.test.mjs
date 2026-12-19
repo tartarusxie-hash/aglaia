@@ -120,7 +120,7 @@ test("迁移拆分：基础 39 条 DDL 保持完整，队列新增 16 条可重�
   const env = freshEnv();
   const res = await register(env);
   assert.equal(res.status, 201);
-  assert.equal(env.DB.ddlCalls.length, 55);
+  assert.equal(env.DB.ddlCalls.length, 73); // 39 基础 + 16 队列 + 18 计费
   assert.equal(env.DB.ddlCalls.slice(0, 39).length, 39);
   assert.equal(env.DB.execCalls.length, 0);
 });
@@ -1865,11 +1865,11 @@ test("MCP 旧版握手与三个只读工具返回真实策展配方", async () =
   assert.equal(notice.status, 202);
   assert.equal(notice.text, "");
   const listed = await mcpCall(env, "tools/list");
-  assert.deepEqual(listed.data.result.tools.map((tool) => tool.name), ["list_facets", "search_recipes", "mix_recipes"]);
+  assert.deepEqual(listed.data.result.tools.map((tool) => tool.name), ["list_facets", "search_recipes", "mix_recipes", "generate_website", "edit_website", "get_generation", "list_history", "download_website"]);
   for (const tool of listed.data.result.tools) {
     assert.equal(tool.inputSchema.type, "object");
     assert.equal(tool.inputSchema.additionalProperties, false);
-    assert.equal(tool.annotations.readOnlyHint, true);
+    assert.equal(tool.annotations.readOnlyHint, !["generate_website", "edit_website"].includes(tool.name));
     assert.equal(tool.annotations.destructiveHint, false);
   }
 

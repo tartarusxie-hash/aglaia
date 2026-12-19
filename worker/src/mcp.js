@@ -1,4 +1,5 @@
-import { ensureDb } from "./db.js";
+import { ensureDb, publicUser } from "./db.js";
+import { userForApiToken } from "./billing.js";
 import { rateLimited } from "./security.js";
 import { executeRecipeTool, recipeTools } from "./recipes.js";
 
@@ -10,10 +11,10 @@ const SERVER_INFO = {
   name: "aglaia",
   title: "Aglaia Design Recipes",
   version: "1.0.0",
-  description: "Read-only website design recipes from Aglaia's public editorial summaries.",
+  description: "Website design recipes (public, read-only) plus authenticated workspace generation with the same credits pool as aglaia.design.",
   websiteUrl: "https://aglaia.design/connect/",
 };
-const INSTRUCTIONS = "Use list_facets to inspect real filters, search_recipes to compare public editorial summaries, then mix_recipes with real brand variables. Results contain editorial principles only, not full reverse engineering. Preserve every do_not_copy boundary and create an original composition.";
+const INSTRUCTIONS = "Recipe tools (list_facets, search_recipes, mix_recipes) are public and read-only: inspect real filters, compare public editorial summaries, then mix with real brand variables; preserve every do_not_copy boundary. Workspace tools (generate_website, edit_website, get_generation, list_history, download_website) require a personal token from the Aglaia account page sent as Authorization: Bearer <token>; they share the web workspace credits pool (new site 5 credits, edit 1, repeat download 0). Generation is asynchronous: submit, then poll get_generation.";
 const CAPABILITIES = { tools: { listChanged: false } };
 
 function rpcResponse(payload, status = 200, extraHeaders = {}) {
@@ -69,7 +70,157 @@ function headerMismatch(id, message) {
   return rpcError(id, -32020, `Header mismatch: ${message}`, 400);
 }
 
-export async function handleMcp(request, env, ip) {
+// 执行型工具：与网页工作台同权、同 credits 池。鉴权为个人 Token
+// （Authorization: Bearer aglaia_…，账号页生成/吊销）；匿名调用返回
+// 明确错误。实现上复用 studio handler，保证校验/队列/扣费完全一致。
+export const executeTools = [
+  {
+    name: "generate_website",
+    title: "Generate a website (5 credits)",
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    description: "Submit a website generation job to the Aglaia workspace queue. Costs 5 credits, frozen on submit, deducted on success, released on permanent failure. Requires a personal token. Poll get_generation for the result.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        brand: { type: "string", description: "Brand or site name" },
+        industry: { type: "string", description: "Industry" },
+        audience: { type: "string", description: "Target audience" },
+        need: { type: "string", description: "What the website must do: purpose, structure, key actions" },
+        style: { type: "string", description: "Style id, e.g. minimalism, swiss-style, dark-mode-ui (default minimalism)" },
+        color: { type: "string", description: "Accent colour hex, e.g. #5e6ad2 (default #5e6ad2)" },
+        language: { type: "string", description: "Output language (default 中文）" },
+        content: { type: "string", description: "Real brand facts and copy; unknown facts stay marked as placeholders" },
+        idempotency_key: { type: "string", description: "Optional 8-200 char key; resubmitting with the same key returns the same job without double charge" },
+      },
+      required: ["brand", "industry", "need"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "edit_website",
+    title: "Edit a generated website (1 credit)",
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    description: "Create a new version from a completed generation with a revision instruction. Costs 1 credit. Requires a personal token.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        generation_id: { type: "string" },
+        instruction: { type: "string", description: "What to change" },
+        idempotency_key: { type: "string" },
+      },
+      required: ["generation_id", "instruction"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "get_generation",
+    title: "Get generation status and result",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: "Poll a generation job. When succeeded, returns the full HTML unless include_html is false. Requires a personal token.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        generation_id: { type: "string" },
+        include_html: { type: "boolean", description: "Default true" },
+      },
+      required: ["generation_id"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "list_history",
+    title: "List workspace history",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: "List drafts and generations for the token owner. Requires a personal token.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        filter: { type: "string", enum: ["all", "draft", "active", "failed", "completed"] },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "download_website",
+    title: "Download a generated website",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: "Download a completed version as base64 HTML or ZIP. Repeat downloads are free; free-preview downloads unlock after the first purchase. Requires a personal token.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        generation_id: { type: "string" },
+        format: { type: "string", enum: ["html", "zip"], description: "Default html" },
+      },
+      required: ["generation_id"],
+      additionalProperties: false,
+    },
+  },
+];
+
+const EXECUTE_TOOL_NAMES = new Set(executeTools.map((tool) => tool.name));
+
+function base64Of(bytes) {
+  let value = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) value += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(value);
+}
+
+async function callStudio(handleStudio, env, session, method, path, body, idempotencyKey) {
+  const headers = { "Content-Type": "application/json" };
+  if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
+  const request = new Request(`https://aglaia.design${path}`, {
+    method, headers, body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  return handleStudio(request, env, session);
+}
+
+async function executeWorkspaceTool(name, args, env, session, handleStudio) {
+  const input = args && typeof args === "object" && !Array.isArray(args) ? args : {};
+  let response;
+  if (name === "generate_website") {
+    response = await callStudio(handleStudio, env, session, "POST", "/api/studio/generations", {
+      brand: input.brand, industry: input.industry,
+      audience: input.audience || "网站访客",
+      language: input.language || "中文",
+      style: input.style || "minimalism",
+      color: input.color || "#5e6ad2",
+      need: input.need, content: input.content || "",
+    }, input.idempotency_key);
+  } else if (name === "edit_website") {
+    response = await callStudio(handleStudio, env, session, "POST",
+      `/api/studio/generations/${encodeURIComponent(String(input.generation_id || ""))}/revisions`,
+      { instruction: input.instruction }, input.idempotency_key);
+  } else if (name === "get_generation") {
+    response = await callStudio(handleStudio, env, session, "GET",
+      `/api/studio/generations/${encodeURIComponent(String(input.generation_id || ""))}`);
+  } else if (name === "list_history") {
+    const filter = ["all", "draft", "active", "failed", "completed"].includes(input.filter) ? input.filter : "all";
+    response = await callStudio(handleStudio, env, session, "GET", `/api/studio/history?filter=${filter}`);
+  } else if (name === "download_website") {
+    const format = input.format === "zip" ? "zip" : "html";
+    response = await callStudio(handleStudio, env, session, "GET",
+      `/api/studio/generations/${encodeURIComponent(String(input.generation_id || ""))}/download?format=${format}`);
+    if (response.ok) {
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      const disposition = response.headers.get("Content-Disposition") || "";
+      const filename = decodeURIComponent(disposition.match(/filename\*=UTF-8''([^;]+)/)?.[1] || `aglaia-site.${format}`);
+      return { filename, format, encoding: "base64", content_base64: base64Of(bytes), bytes: bytes.byteLength };
+    }
+  }
+  const data = await response.json().catch(() => null);
+  if (!response.ok) {
+    const error = new Error(data?.message || `workspace request failed (${response.status})`);
+    error.toolCode = data?.error || "workspace_error";
+    error.toolStatus = response.status;
+    throw error;
+  }
+  if (name === "get_generation" && input.include_html === false && data?.generation) {
+    delete data.generation.html;
+  }
+  return data;
+}
+
+export async function handleMcp(request, env, ip, handleStudio) {
   const id = null;
   try {
     if (request.method !== "POST") {
@@ -134,11 +285,34 @@ export async function handleMcp(request, env, ip) {
     }
     if (message.method === "ping") return result(requestId, modern ? modernFields() : {});
     if (message.method === "tools/list") {
-      return result(requestId, { ...(modern ? { ...modernFields(), ...cacheFields() } : {}), tools: recipeTools });
+      return result(requestId, { ...(modern ? { ...modernFields(), ...cacheFields() } : {}), tools: [...recipeTools, ...executeTools] });
     }
     if (message.method === "tools/call") {
-      if (typeof params.name !== "string" || !recipeTools.some((tool) => tool.name === params.name)) {
+      const isRecipe = recipeTools.some((tool) => tool.name === params.name);
+      const isExecute = EXECUTE_TOOL_NAMES.has(params.name);
+      if (typeof params.name !== "string" || (!isRecipe && !isExecute)) {
         return rpcError(requestId, -32602, "Unknown tool or invalid tool name");
+      }
+      if (isExecute) {
+        const bearer = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+        const userRow = bearer ? await userForApiToken(env, bearer) : null;
+        if (!userRow) {
+          return result(requestId, toolError(
+            "This tool requires a personal Aglaia token. Create one on the account page (aglaia.design/account) and connect with header Authorization: Bearer <token>. Recipe tools remain free without a token.",
+            modern,
+          ));
+        }
+        if (!handleStudio) return rpcError(requestId, -32603, "Workspace tools are temporarily unavailable", 503);
+        try {
+          const session = { user: publicUser(userRow), userId: userRow.id };
+          const data = await executeWorkspaceTool(
+            params.name, params.arguments === undefined ? {} : params.arguments, env, session, handleStudio,
+          );
+          return result(requestId, toolResult(data, modern));
+        } catch (error) {
+          if (error?.toolCode) return result(requestId, toolError(`${error.toolCode}: ${error.message}`, modern));
+          throw error;
+        }
       }
       try {
         const data = executeRecipeTool(params.name, params.arguments === undefined ? {} : params.arguments);

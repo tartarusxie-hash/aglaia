@@ -96,6 +96,7 @@ const navItems = [
         </div>
         <nav aria-label={en ? "Footer navigation" : "页脚导航"}>
           {navItems.slice(1).map((item) => <a href={item.href}>{item.label}</a>)}
+          <a href={lp(lang, "/pricing")}>{en ? "Pricing" : "定价"}</a>
           <a href={lp(lang, "/privacy")}>{en ? "Privacy" : "隐私政策"}</a>
           <a href={lp(lang, "/terms")}>{en ? "Terms" : "服务条款"}</a>
         </nav>

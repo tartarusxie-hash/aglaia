@@ -15,6 +15,17 @@ function normalize(sql) {
   return sql.replace(/\s+/g, " ").trim().toLowerCase();
 }
 
+// 计费表走真实 SQLite（node:sqlite）：账本 SQL 形状多且语义关键
+// （唯一键、批次分配、过期回收），用真实引擎验证比手写分支更可信。
+// 其余表仍走内存 Map 分支。
+import { DatabaseSync } from "node:sqlite";
+const BILLING_TABLES = [
+  "credit_lots", "credit_ledger", "generation_charges", "charge_allocations",
+  "subscriptions", "billing_customers", "checkout_orders", "webhook_events",
+  "download_entitlements", "api_tokens",
+];
+const BILLING_RE = new RegExp(`\\b(${BILLING_TABLES.join("|")})\\b`);
+
 export class MockD1 {
   constructor() {
     this.users = new Map(); // id -> row
@@ -46,6 +57,32 @@ export class MockD1 {
     this.execCalls = [];
     this.ddlCalls = []; // ensureDb 逐条跑的迁移 DDL（CREATE TABLE / CREATE INDEX）
     this.alterCalls = [];
+    this.billingDb = new DatabaseSync(":memory:");
+    // 计费 DDL 有 REFERENCES users(id)；真实 D1 中 users 已存在，
+    // mock 的计费库里建同名桩表满足外键定义。
+    this.billingDb.exec("PRAGMA foreign_keys = OFF; CREATE TABLE users (id TEXT PRIMARY KEY)");
+  }
+
+  _isBilling(q) {
+    return BILLING_RE.test(q);
+  }
+
+  _billingFirst(q, p) {
+    const row = this.billingDb.prepare(q).get(...p);
+    return row ? { ...row } : null;
+  }
+
+  _billingAll(q, p) {
+    return this.billingDb.prepare(q).all(...p).map((row) => ({ ...row }));
+  }
+
+  _billingRun(q, p) {
+    if (q.startsWith("create table if not exists") || q.startsWith("create index if not exists")
+      || q.startsWith("create unique index if not exists")) {
+      this.ddlCalls.push(q);
+    }
+    const result = this.billingDb.prepare(q).run(...p);
+    return { success: true, meta: { changes: Number(result.changes) || 0 } };
   }
 
   async exec(sql) {
@@ -103,6 +140,7 @@ export class MockD1 {
   }
 
   _first(q, p) {
+    if (this._isBilling(q)) return this._billingFirst(q, p);
     if (q.startsWith("update generation_runs set stage = 'preparing'") && q.includes("returning id")) return this._run(q, p);
     if (q.startsWith("insert into rate_limits") && q.includes("returning count")) {
       const current = this.rateLimits.get(p[0]);
@@ -347,6 +385,7 @@ export class MockD1 {
   }
 
   _all(q, p) {
+    if (this._isBilling(q)) return this._billingAll(q, p);
     if (q.startsWith("select id, title, input_json, direction_json, parent_generation_id, submitted_generation_id, created_at, updated_at from studio_drafts where user_id = ?")) {
       return [...this.studioDrafts.values()].filter((row) => row.user_id === p[0]).map((row) => ({ ...row }));
     }
@@ -502,10 +541,16 @@ export class MockD1 {
     if (q.startsWith("select id, target_type, target_id, reason, created_at from reports where reporter_id = ?")) {
       return [...this.reports.values()].filter((row) => row.reporter_id === p[0]).map((row) => ({ ...row }));
     }
+    if (q.startsWith("select id from generation_runs where user_id = ? and status = 'succeeded'")) {
+      return [...this.generationRuns.values()]
+        .filter((row) => row.user_id === p[0] && row.status === "succeeded")
+        .map((row) => ({ id: row.id }));
+    }
     throw new Error(`MockD1: unsupported SELECT (all): ${q}`);
   }
 
   _run(q, p) {
+    if (this._isBilling(q)) return this._billingRun(q, p);
     if (q.startsWith("alter table users add column ")) {
       const match = q.match(/^alter table users add column ([a-z_]+)/);
       if (!match) throw new Error(`Unsupported ALTER: ${q}`);

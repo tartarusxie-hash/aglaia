@@ -125,6 +125,7 @@ const palettes = ["#5e6ad2", "#06786c", "#c44b34", "#bd8b2c", "#17233d", "#7c4d8
       <div>
         <p id="generator-status" class="table-status" role="status" aria-live="polite">{en ? "Log in to check generation availability." : "登录后将检查生成服务状态。"}</p>
         <p class="draft-status" data-draft-status aria-live="polite"></p>
+        <p class="draft-status" id="credits-status" aria-live="polite"></p>
       </div>
       <button id="generate-button" class="table-button" type="submit" disabled>{en ? "Recommend design directions" : "帮我推荐设计方案"}<span aria-hidden="true">→</span></button>
     </div>
@@ -181,7 +182,7 @@ const palettes = ["#5e6ad2", "#06786c", "#c44b34", "#bd8b2c", "#17233d", "#7c4d8
   }
 </style>
 <script>
-  import { ApiError, getMe } from "../lib/account-client";
+  import { ApiError, apiRequest, getMe } from "../lib/account-client";
   import { studioClient, announce, type DesignBrief, type DesignDirection, type Generation, type HistoryItem, type StudioDraft, type StudioInput } from "../lib/studio-client";
   const en = document.documentElement.lang === "en";
   const form = document.getElementById("website-generator") as HTMLFormElement;
@@ -413,11 +414,23 @@ const palettes = ["#5e6ad2", "#06786c", "#c44b34", "#bd8b2c", "#17233d", "#7c4d8
       if (error instanceof ApiError && error.status === 401) showAnonymous();
     } finally { busy = false; updateButton(); }
   });
+  async function loadCredits() {
+    const line = document.getElementById("credits-status")!;
+    try {
+      const data = await apiRequest<any>("/api/billing/me");
+      if (data.owner) { line.textContent = en ? "Owner account · unlimited credits." : "站长账号 · credits 不限量。"; return; }
+      const balance = data.billing.balance;
+      line.textContent = balance >= 5
+        ? (en ? `Balance ${balance} credits · new site 5, edit 1.` : `余额 ${balance} credits · 新站 5，修改 1。`)
+        : (en ? `Balance ${balance} credits — a new site needs 5. Top up on the pricing page.` : `余额 ${balance} credits，新站需要 5。可到定价页充值。`);
+    } catch { line.textContent = ""; }
+  }
   getMe().then(async (user) => {
     signedIn = true;
     accessTitle.textContent = en ? `Welcome, ${user.nickname}.` : `${user.nickname}，欢迎回来。`;
     accessCopy.textContent = en ? "Start with a plain-language brief. Drafts save automatically; only explicit submissions enter the generation queue." : "先用自然语言描述需求。草稿会自动保存，只有你明确提交后才会进入生成队列。";
     loginLink.hidden = true;
+    loadCredits();
     await loadAvailability();
   }).catch(showAnonymous);
 </script>

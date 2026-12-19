@@ -8,6 +8,10 @@ import { downloadGeneration } from "./studio-download.js";
 import { removeAsset } from "./studio-assets.js";
 import { queueSettings, saveQueueSettings } from "./studio-queue.js";
 import {
+  COST_EDIT, COST_NEW_SITE, InsufficientCredits, freezeForGeneration,
+  hasDownloadEntitlement, releaseCharge,
+} from "./billing.js";
+import {
   assetsForGeneration,
   attachGenerationAssets,
   createStudioAssetHandlers,
@@ -202,11 +206,28 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
     const row = await env.DB.prepare("SELECT * FROM generation_runs WHERE id = ?").bind(id).first();
     if (!row || (row.user_id !== session.userId && !isStudioOwner(session))) return err("not_found", "生成记录不存在", 404);
     if (row.status !== "succeeded") return err("generation_not_ready", "只有已完成的版本可以下载", 409);
+    if (!isStudioOwner(session) && !(await hasDownloadEntitlement(env, session.userId, id))) {
+      return err("download_locked", "免费预览的下载尚未解锁，购买任意套餐后即可下载", 402);
+    }
     try {
       return await downloadGeneration(env, row, format);
     } catch (error) {
       if (error?.message === "download_html_too_large") return err("download_html_too_large", "内嵌图片后的 HTML 较大，请下载 ZIP 完整包", 413);
       return err("download_failed", "下载文件暂时无法生成，请稍后重试", 502);
+    }
+  }
+
+  // credits 冻结：站长豁免；余额不足 402 且不创建任务。
+  async function freezeOrError(env, session, generationId, version, amount) {
+    if (isStudioOwner(session)) return null;
+    try {
+      await freezeForGeneration(env, { userId: session.userId, generationId, version, amount });
+      return null;
+    } catch (error) {
+      if (error instanceof InsufficientCredits) {
+        return err("insufficient_credits", `credits 不足：本次需要 ${amount}，当前余额 ${error.balance}`, 402);
+      }
+      throw error;
     }
   }
 
@@ -239,9 +260,12 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
       const draft = await env.DB.prepare("SELECT id FROM studio_drafts WHERE id = ? AND user_id = ?").bind(draftId, session.userId).first();
       if (!draft) return err("validation_error", "草稿不存在或不属于当前账号", 400, "draft_id");
     }
+    const freezeError = await freezeOrError(env, session, id, 1, COST_NEW_SITE);
+    if (freezeError) return freezeError;
     try {
       await insertQueuedGeneration(env, { id, userId: session.userId, input, model: safe.model, now, keyHash: idem.keyHash, rootId: id, direction: body.direction, draftId });
     } catch (error) {
+      await releaseCharge(env, id).catch(() => {});
       if (idem.keyHash) {
         const existing = await env.DB.prepare("SELECT * FROM generation_runs WHERE user_id = ? AND idempotency_key_hash = ?").bind(session.userId, idem.keyHash).first();
         if (existing) return json({ generation: publicGeneration(existing, false), duplicate: true }, 202);
@@ -252,6 +276,7 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
     try {
       await enqueue(env, id);
     } catch {
+      await releaseCharge(env, id).catch(() => {});
       await env.DB.prepare("UPDATE generation_runs SET status = 'failed', stage = 'completed', error_message = '任务入队失败，请重新提交', completed_at = ?, updated_at = ? WHERE id = ?").bind(now, now, id).run();
       return err("generation_queue_unavailable", "任务暂时无法入队，请重新提交", 503);
     }
@@ -289,12 +314,21 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
     const versionRow = await env.DB.prepare("SELECT COALESCE(MAX(version), 0) AS version FROM generation_runs WHERE root_id = ? AND user_id = ?").bind(rootId, session.userId).first();
     const id = `gen_${crypto.randomUUID()}`;
     const now = Math.floor(Date.now() / 1000);
+    const version = (Number(versionRow?.version) || 0) + 1;
+    const freezeError = await freezeOrError(env, session, id, version, COST_EDIT);
+    if (freezeError) return freezeError;
     await insertQueuedGeneration(env, {
       id, userId: session.userId, input, model: safe.model, now, keyHash: idem.keyHash, rootId, parentId,
-      version: (Number(versionRow?.version) || 0) + 1, instruction, direction: JSON.parse(parent.direction_json || "{}"), draftId: clean(body.draft_id, 100) || null,
+      version, instruction, direction: JSON.parse(parent.direction_json || "{}"), draftId: clean(body.draft_id, 100) || null,
     });
     await attachGenerationAssets(env, id, assetResult.assets || []);
-    await enqueue(env, id);
+    try {
+      await enqueue(env, id);
+    } catch {
+      await releaseCharge(env, id).catch(() => {});
+      await env.DB.prepare("UPDATE generation_runs SET status = 'failed', stage = 'completed', error_message = '任务入队失败，请重新提交', completed_at = ?, updated_at = ? WHERE id = ?").bind(now, now, id).run();
+      return err("generation_queue_unavailable", "任务暂时无法入队，请重新提交", 503);
+    }
     const row = await env.DB.prepare("SELECT * FROM generation_runs WHERE id = ?").bind(id).first();
     if (revisionDraftId) await env.DB.prepare("UPDATE studio_drafts SET submitted_generation_id = ?, updated_at = ? WHERE id = ? AND user_id = ?").bind(id, now, revisionDraftId, session.userId).run();
     return json({ generation: publicGeneration(row, false), duplicate: false }, 202);
@@ -387,12 +421,24 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
     if (!row) return err("not_found", "生成记录不存在", 404);
     if (row.status !== "failed") return err("generation_not_failed", "只有失败任务可以由站长重试", 409);
     const now = Math.floor(Date.now() / 1000);
+    // 失败时冻结已释放；重试前重新冻结（余额不足不阻塞站长重试）。
+    // 无收费记录（站长本人任务）不新建冻结。
+    const priorCharge = await env.DB.prepare(
+      "SELECT state FROM generation_charges WHERE generation_id = ?",
+    ).bind(id).first();
+    if (priorCharge?.state === "released") {
+      const chargeAmount = row.parent_id ? COST_EDIT : COST_NEW_SITE;
+      await freezeForGeneration(env, {
+        userId: row.user_id, generationId: id, version: Number(row.version) || 1, amount: chargeAmount,
+      }).catch(() => {});
+    }
     await env.DB.prepare(`UPDATE generation_runs SET status = 'pending', stage = 'queued', error_message = '',
       completed_at = NULL, started_at = NULL, queued_at = ?, updated_at = ?, attempts = 0 WHERE id = ? AND status = 'failed'`)
       .bind(now, now, id).run();
     try {
       await enqueue(env, id);
     } catch {
+      await releaseCharge(env, id).catch(() => {});
       await env.DB.prepare("UPDATE generation_runs SET status = 'failed', stage = 'completed', error_message = '任务重试入队失败', completed_at = ?, updated_at = ? WHERE id = ?").bind(now, now, id).run();
       return err("generation_queue_unavailable", "任务暂时无法入队", 503);
     }
