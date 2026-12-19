@@ -1,6 +1,7 @@
 import { apiRequest } from "./account-client";
 
 export type Palette = {
+  name?: string;
   background: string;
   text: string;
   muted: string;

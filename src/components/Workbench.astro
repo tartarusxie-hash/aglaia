@@ -79,6 +79,7 @@ const palettes = ["#5e6ad2", "#06786c", "#c44b34", "#bd8b2c", "#17233d", "#7c4d8
         <p>{en ? "Choose by the explanation, not by a style name you need to learn first." : "看说明和适配理由即可，不需要先学会风格名称。"}</p>
       </div>
       <div class="direction-list" data-direction-list role="group" aria-label={en ? "Recommended design directions" : "推荐设计方向"}></div>
+      <p class="direction-summary" data-direction-summary aria-live="polite">{en ? "Please choose a direction." : "请选择一个方向。"}</p>
     </section>
 
     <details class="expert-mode table-full" data-expert-fields>
@@ -147,20 +148,33 @@ const palettes = ["#5e6ad2", "#06786c", "#c44b34", "#bd8b2c", "#17233d", "#7c4d8
   .brief-fields .table-field:last-child, .expert-fields .table-field:last-child { border-bottom: 0; }
   .direction-heading { padding: 26px 32px; border-top: 1px solid #17233d; border-bottom: 1px solid #17233d; }
   .direction-heading h3 { margin: 0; font-size: 22px; font-weight: 500; }
-  .direction-list { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .direction-option { min-width: 0; padding: 26px 28px; border: 0; border-right: 1px solid #17233d; background: transparent; color: #17233d; text-align: left; cursor: pointer; }
-  .direction-option:last-child { border-right: 0; }
-  .direction-option:hover, .direction-option[aria-pressed="true"] { background: #17233d; color: #fff; }
-  .direction-option .direction-number { display: block; margin-bottom: 20px; color: #656e7f; font: 10px "JetBrains Mono", monospace; }
-  .direction-option:hover .direction-number, .direction-option[aria-pressed="true"] .direction-number { color: #c8cbd5; }
-  .direction-option h4 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.03em; }
-  .direction-option p { margin: 12px 0 0; font-size: 12px; line-height: 1.75; }
-  .direction-option .direction-reason { color: #586174; }
-  .direction-option:hover .direction-reason, .direction-option[aria-pressed="true"] .direction-reason { color: #d7d9df; }
-  .direction-style { display: block; margin-top: 18px; font: 10px "JetBrains Mono", monospace; }
-  .direction-palette { display: flex; height: 30px; margin-top: 20px; border: 1px solid currentColor; }
-  .direction-palette i { flex: 1; }
-  .direction-recommended { display: inline-block; margin-top: 18px; border-bottom: 1px solid currentColor; font-size: 11px; }
+  .direction-list { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(6, auto); }
+  :global(.direction-option) { display: grid; min-width: 0; grid-row: span 6; grid-template-rows: subgrid; padding: 0; border: 0; background: transparent; color: #17233d; text-align: left; cursor: pointer; font: inherit; }
+  :global(.direction-option:not(:first-child)) { border-left: 1px solid #17233d; }
+  :global(.direction-option:hover) { background: #eeeae1; }
+  :global(.direction-option[aria-pressed="true"]), :global(.direction-option[aria-pressed="true"]:hover) { background: #17233d; color: #fff; }
+  :global(.direction-row) { display: block; margin: 0; padding: 22px 32px; }
+  :global(.direction-row + .direction-row) { border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+  :global(.direction-row:first-child) { padding-top: 28px; }
+  :global(.direction-row:last-child) { padding-bottom: 28px; }
+  :global(.direction-head) { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  :global(.direction-number) { color: #656e7f; font: 10px "JetBrains Mono", monospace; letter-spacing: .08em; }
+  :global(.direction-option[aria-pressed="true"] .direction-number) { color: #c8cbd5; }
+  :global(.direction-recommended) { padding: 4px 10px; border: 1px solid currentColor; font-size: 11px; white-space: nowrap; }
+  :global(.direction-label) { display: block; margin: 0 0 10px; color: #656e7f; font-size: 11px; font-weight: 500; letter-spacing: .06em; }
+  :global(.direction-option[aria-pressed="true"] .direction-label) { color: #c8cbd5; }
+  :global(.direction-option h4) { margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -.03em; line-height: 1.3; }
+  :global(.direction-option p) { margin: 0; font-size: 13.5px; line-height: 1.8; }
+  :global(.direction-reason) { color: #465168; }
+  :global(.direction-option[aria-pressed="true"] .direction-reason) { color: #d7d9df; }
+  :global(.direction-style) { display: block; font-size: 15px; font-weight: 500; }
+  :global(.direction-palette-name) { display: block; margin-bottom: 12px; font-size: 15px; font-weight: 500; }
+  :global(.direction-palette) { display: flex; height: 32px; margin: 0; border: 1px solid #17233d; }
+  :global(.direction-option[aria-pressed="true"] .direction-palette) { border-color: #fff; }
+  :global(.direction-palette i) { flex: 1; }
+  :global(.direction-palette-hex) { display: block; margin-top: 10px; color: #656e7f; font: 10px "JetBrains Mono", monospace; }
+  :global(.direction-option[aria-pressed="true"] .direction-palette-hex) { color: #c8cbd5; }
+  .direction-summary { margin: 0; padding: 20px 32px; border-top: 1px solid #17233d; font-size: 14px; font-weight: 500; }
   .expert-mode summary { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 32px; cursor: pointer; font-size: 14px; font-weight: 500; list-style: none; }
   .expert-mode summary::-webkit-details-marker { display: none; }
   .expert-mode summary span { color: #656e7f; font: 10px "JetBrains Mono", monospace; }
@@ -177,8 +191,10 @@ const palettes = ["#5e6ad2", "#06786c", "#c44b34", "#bd8b2c", "#17233d", "#7c4d8
   @media (max-width: 760px) {
     .brief-fields, .expert-fields, .direction-list { grid-template-columns: 1fr; }
     .subsection-heading, .direction-heading, .expert-mode summary { padding: 24px 22px; }
-    .direction-option { border-right: 0; border-bottom: 1px solid #17233d; }
-    .direction-option:last-child { border-bottom: 0; }
+    :global(.direction-option:not(:first-child)) { border-left: 0; border-top: 1px solid #17233d; }
+    :global(.direction-option) { grid-row: auto; grid-template-rows: none; }
+    :global(.direction-row) { padding: 20px 22px; }
+    .direction-summary { padding: 18px 22px; }
     .generate-bar { align-items: stretch; flex-direction: column; padding: 22px; }
     .generate-bar .table-button { width: 100%; }
   }
@@ -197,6 +213,7 @@ const palettes = ["#5e6ad2", "#06786c", "#c44b34", "#bd8b2c", "#17233d", "#7c4d8
   const expert = document.querySelector<HTMLDetailsElement>("[data-expert-fields]")!;
   const smartBrief = document.querySelector<HTMLElement>("[data-smart-brief]")!;
   const directionList = document.querySelector<HTMLElement>("[data-direction-list]")!;
+  const directionSummary = document.querySelector<HTMLElement>("[data-direction-summary]")!;
   const color = document.getElementById("gen-color") as HTMLInputElement;
   let signedIn = false;
   let available = false;
@@ -254,30 +271,54 @@ const palettes = ["#5e6ad2", "#06786c", "#c44b34", "#bd8b2c", "#17233d", "#7c4d8
       content: value("content"), asset_ids: assetIds,
     };
   }
+  function updateDirectionSummary() {
+    if (!currentDirection) { directionSummary.textContent = en ? "Please choose a direction." : "请选择一个方向。"; return; }
+    const index = directions.findIndex((item) => item.id === currentDirection!.id);
+    const number = index >= 0 ? `0${index + 1} ` : "";
+    const paletteName = currentDirection.palette.name || currentDirection.palette_id;
+    directionSummary.textContent = en
+      ? `Selected direction: ${number}${currentDirection.name} · ${paletteName}`
+      : `已选方向：${number}${currentDirection.name} · ${paletteName}`;
+  }
   function renderDirections() {
     directionList.replaceChildren();
+    const labels = en
+      ? { name: "Direction", layout: "Layout approach", reason: "Why it fits you", style: "Style", palette: "Colour palette", recommended: "Recommended" }
+      : { name: "方向名", layout: "版式做法", reason: "为什么适合你", style: "风格", palette: "配色", recommended: "推荐" };
+    const row = (label: string, ...children: Node[]) => {
+      const section = document.createElement("span"); section.className = "direction-row";
+      const tag = document.createElement("span"); tag.className = "direction-label"; tag.textContent = label;
+      section.append(tag, ...children);
+      return section;
+    };
     directions.forEach((direction, index) => {
       const option = document.createElement("button");
       option.type = "button"; option.className = "direction-option"; option.setAttribute("data-direction-select", direction.id);
       option.setAttribute("aria-pressed", String(currentDirection?.id === direction.id));
+      const head = document.createElement("span"); head.className = "direction-row direction-head";
       const number = document.createElement("span"); number.className = "direction-number"; number.textContent = `0${index + 1} / ${direction.id.toUpperCase()}`;
+      head.append(number);
+      if (direction.id === recommendedId) { const recommended = document.createElement("span"); recommended.className = "direction-recommended"; recommended.textContent = labels.recommended; head.append(recommended); }
       const heading = document.createElement("h4"); heading.textContent = direction.name;
       const description = document.createElement("p"); description.textContent = direction.description;
       const reason = document.createElement("p"); reason.className = "direction-reason"; reason.textContent = direction.reason;
       const style = document.createElement("span"); style.className = "direction-style"; style.textContent = direction.style_name;
+      const paletteName = document.createElement("span"); paletteName.className = "direction-palette-name"; paletteName.textContent = direction.palette.name || direction.palette_id;
       const palette = document.createElement("span"); palette.className = "direction-palette"; palette.setAttribute("aria-label", en ? "Recommended palette" : "推荐配色");
       for (const role of ["background", "text", "muted", "accent", "border"] as const) {
         const swatch = document.createElement("i"); swatch.style.background = direction.palette[role]; swatch.title = `${role}: ${direction.palette[role]}`; palette.append(swatch);
       }
-      option.append(number, heading, description, reason, style, palette);
-      if (direction.id === recommendedId) { const recommended = document.createElement("span"); recommended.className = "direction-recommended"; recommended.textContent = en ? "Recommended starting point" : "推荐从这个方向开始"; option.append(recommended); }
+      const paletteHex = document.createElement("span"); paletteHex.className = "direction-palette-hex";
+      paletteHex.textContent = `${direction.palette.background} · ${direction.palette.accent}`;
+      option.append(head, row(labels.name, heading), row(labels.layout, description), row(labels.reason, reason), row(labels.style, style), row(labels.palette, paletteName, palette, paletteHex));
       option.addEventListener("click", () => {
         currentDirection = direction; submissionKey = "";
         directionList.querySelectorAll<HTMLButtonElement>("[data-direction-select]").forEach((item) => item.setAttribute("aria-pressed", String(item === option)));
-        updateButton(); scheduleSave();
+        updateDirectionSummary(); updateButton(); scheduleSave();
       });
       directionList.append(option);
     });
+    updateDirectionSummary();
   }
   function showBrief(result: DesignBrief) {
     restoring = true;
