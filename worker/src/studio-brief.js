@@ -3,6 +3,7 @@ import { clean, requestModel, resolvedSettings } from "./llm.js";
 import { recordModelUsage } from "./model-usage.js";
 import { candidateRecipeLines, matchRecipes, representativeOf } from "./recipe-library.js";
 import { normalizePages } from "./site-files.js";
+import { applyPreferences, paletteForDirection, resolvePreferences } from "./design-library.js";
 
 function parseJson(content) {
   const text = String(content || "").trim();
@@ -20,15 +21,22 @@ export async function createDesignBrief(env, input, context = {}) {
   if (!brand || !description) {
     const error = new Error("brief_input_invalid"); error.retryable = false; throw error;
   }
+  // 专家偏好硬约束：选定的风格/配色由服务端钉死，模型只能在其内写方向说明。
+  const preferences = resolvePreferences(input.preferences);
+  if (preferences?.error) { const error = new Error("brief_preferences_invalid"); error.retryable = false; throw error; }
+  const industryHint = clean(input.industry, 100);
   const { safe, apiKey } = await resolvedSettings(env);
   if (!safe.enabled || !apiKey) throw new Error("generation_unavailable");
   const prompt = `请把用户的自然语言需求整理成网页设计简报，并给出三个有差异的设计方向。
 品牌名：${brand}
 语言偏好：${clean(input.language, 40) || "根据描述判断，默认中文"}
 用户描述：${description}
+${industryHint ? `用户已选行业：${industryHint}（brief.industry 以此为准）` : ""}
+${preferences?.style ? `硬约束：用户已选定风格「${preferences.style.zh}」（${preferences.style.id}，代表站 ${preferences.style.representative.site}），三个方向的 style 必须全部为 ${preferences.style.id}，不得改选。` : ""}
+${preferences?.palette ? `硬约束：用户已选定配色「${preferences.palette.name_zh}」（${preferences.palette.id}，背景 ${preferences.palette.background}、强调 ${preferences.palette.accent}），三个方向的 palette_id 必须全部为 ${preferences.palette.id}，不得改选。` : ""}
 ${catalogPrompt()}
-配方库候选（305 站设计配方中与需求最接近的，方向应借其设计语言；站名只作来源标注，不得复制其文案/logo/资产）：
-${candidateRecipeLines(description).join("\n")}
+配方库候选（306 站设计配方中与需求最接近的，方向应借其设计语言；站名只作来源标注，不得复制其文案/logo/资产）：
+${candidateRecipeLines(`${industryHint} ${description}`).join("\n")}
 只输出 JSON 对象，不要 Markdown。结构：
 {"brief":{"industry":"具体行业","audience":"具体受众","language":"网站语言","need":"整理后的网站目标与必要页面","pages":[{"path":"index.html","title":"首页","purpose":"页面职责"},{"path":"services.html","title":"服务","purpose":"页面职责"}]},"recommended_direction_id":"direction-1","directions":[{"id":"direction-1","name":"人话名称","description":"版式与体验说明","reason":"为何适合此品牌","style":"目录内风格ID","palette_id":"目录内调色板ID","recipe_entry":候选配方编号数字或null}]}
 pages 为多页站页面计划：首页 index.html 必含，其余按行业与需求给 1–7 个二级页（path 用小写英文 .html），总数不超过 8；简单需求可只给首页。
@@ -49,7 +57,7 @@ pages 为多页站页面计划：首页 index.html 必含，其余按行业与�
   if (!brief || !Array.isArray(data.directions) || data.directions.length !== 3) throw new Error("brief_invalid");
   const normalizedBrief = {
     brand,
-    industry: bounded(brief.industry, 100),
+    industry: industryHint || bounded(brief.industry, 100),
     audience: bounded(brief.audience, 200),
     language: bounded(brief.language, 40, clean(input.language, 40) || "中文"),
     need: bounded(brief.need, 4000, description),
@@ -62,22 +70,29 @@ pages 为多页站页面计划：首页 index.html 必含，其余按行业与�
   const ids = new Set();
   const directions = data.directions.map((direction, index) => {
     const id = `direction-${index + 1}`;
-    if (direction?.id !== id || ids.has(id) || !styleAllowed(direction.style) || !PALETTES[direction.palette_id]) throw new Error("brief_invalid");
-    const palette = PALETTES[direction.palette_id];
+    if (direction?.id !== id || ids.has(id)) throw new Error("brief_invalid");
+    if (!preferences?.style && !styleAllowed(direction.style)) throw new Error("brief_invalid");
+    if (!preferences?.palette && !PALETTES[direction.palette_id]) throw new Error("brief_invalid");
+    const palette = preferences?.palette
+      ? paletteForDirection(preferences.palette.id)
+      : { ...PALETTES[direction.palette_id] };
     if (!validPalette(palette)) throw new Error("brief_invalid");
     const name = bounded(direction.name, 60);
     const descriptionText = bounded(direction.description, 500);
     const reason = bounded(direction.reason, 500);
     if (!name || !descriptionText || !reason) throw new Error("brief_invalid");
     ids.add(id);
-    const matched = matchRecipes({ style: direction.style, industry: normalizedBrief.industry, description, limit: 3 });
-    const pinned = matched.find((recipe) => recipe.entry === Number(direction.recipe_entry));
+    const styleId = preferences?.style?.id || direction.style;
+    const matched = matchRecipes({ style: styleId, industry: normalizedBrief.industry, description, limit: 3 });
+    const pinned = preferences?.style
+      ? matched.find((recipe) => recipe.entry === preferences.style.representative.entry) || { entry: preferences.style.representative.entry, site: preferences.style.representative.site, domain: new URL(preferences.style.representative.url).hostname, tier: "core" }
+      : matched.find((recipe) => recipe.entry === Number(direction.recipe_entry));
     const primary = pinned || matched[0] || null;
     return {
       id, name, description: descriptionText, reason,
-      style: direction.style,
-      style_name: STYLE_CATALOG[direction.style],
-      palette_id: direction.palette_id,
+      style: styleId,
+      style_name: preferences?.style?.zh || STYLE_CATALOG[direction.style],
+      palette_id: preferences?.palette?.id || direction.palette_id,
       palette: { ...palette },
       recipe_entry: primary?.entry || null,
       representative: representativeOf(primary),

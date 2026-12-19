@@ -92,6 +92,7 @@ export const executeTools = [
         content: { type: "string", description: "Real brand facts and copy; unknown facts stay marked as placeholders" },
         page_count: { type: "integer", minimum: 1, maximum: 8, description: "Total pages including home (default 4; 5 credits cover up to 4, +1 credit per extra page)" },
         pages: { type: "array", description: "Optional page plan [{path,title,purpose}], paths like services.html", items: { type: "object", properties: { path: { type: "string" }, title: { type: "string" }, purpose: { type: "string" } }, additionalProperties: false } },
+        preferences: { type: "object", description: "Optional hard constraints from the Aglaia style/palette library: {style_id, palette_id}. Server-enforced; unknown ids are rejected.", properties: { style_id: { type: "string" }, palette_id: { type: "string" } }, additionalProperties: false },
         idempotency_key: { type: "string", description: "Optional 8-200 char key; resubmitting with the same key returns the same job without double charge" },
       },
       required: ["brand", "industry", "need"],
@@ -187,7 +188,7 @@ async function executeWorkspaceTool(name, args, env, session, handleStudio) {
       style: input.style || "minimalism",
       color: input.color || "#5e6ad2",
       need: input.need, content: input.content || "",
-      page_count: input.page_count, pages: input.pages,
+      page_count: input.page_count, pages: input.pages, preferences: input.preferences,
     }, input.idempotency_key);
   } else if (name === "edit_website") {
     response = await callStudio(handleStudio, env, session, "POST",

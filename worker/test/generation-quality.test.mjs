@@ -65,9 +65,9 @@ const INPUT = {
   style: "minimalism", color: "#a34a2a", need: "咖啡馆官网：菜单、空间、预约",
 };
 
-test("配方库：305 站打包，核心 155 深挖，匹配与代表站真实", () => {
-  assert.equal(RECIPE_COUNT, 305);
-  assert.equal(CORE_RECIPE_COUNT, 155);
+test("配方库：306 站打包，核心 156 深挖，匹配与代表站真实", () => {
+  assert.equal(RECIPE_COUNT, 306);
+  assert.equal(CORE_RECIPE_COUNT, 156);
   const matched = matchRecipes({ style: "dark-mode-ui", industry: "SaaS/生产力", description: "开发者工具落地页" });
   assert.ok(matched.length >= 1);
   assert.equal(matched[0].tier, "core");

@@ -1,5 +1,5 @@
 // 队列消费者中的真实生成引擎。父版本只读，所有输出写入当前任务。
-// 生成质量升级：305 站配方注入 + 动效必做清单 + 多页站文件协议 + 验收自检修复一轮。
+// 生成质量升级：306 站配方注入 + 动效必做清单 + 多页站文件协议 + 验收自检修复一轮。
 import { generationFailureReason, isRetryableModelError, requestModel, resolvedSettings } from "./llm.js";
 import { assetsForGeneration, buildAssetPrompt, materializeGenerationHtml } from "./studio-assets.js";
 import { claimGeneration } from "./studio-queue.js";
@@ -37,6 +37,9 @@ export function generationPrompt(input, assetPrompt = "") {
 网站需求：${input.need}
 品牌素材与正文：${input.content || "用户暂未提供，使用明确标注的待替换文案，不得编造客户、数字、荣誉或证言。"}
 ${assetPrompt}
+${input.preferences ? `## 用户选定硬约束（不得改选）
+${input.preferences.style_id ? `- 风格必须为「${input.style_name || input.style}」（${input.style}），按主配方设计语言落地。` : ""}
+${input.preferences.palette_id ? `- 配色必须精确使用所选调色板：背景 ${input.palette?.background}、文字 ${input.palette?.text}、次要 ${input.palette?.muted}、强调 ${input.palette?.accent}、边框 ${input.palette?.border}。CSS 变量中必须出现这些 hex 值，不得替换为近似色。` : ""}` : ""}
 ${recipePromptBlock(primary, supporting)}
 ${fileProtocol(pages)}
 要求：
@@ -117,6 +120,13 @@ export async function executeGeneration(env, generationId) {
     await stage(env, generationId, "validating");
     let files = parseSiteFiles(result.content);
     let issues = validateSiteFiles(files, plannedPages);
+    const paletteIssue = (candidate) => {
+      if (!input.preferences?.palette_id || !input.palette?.accent) return null;
+      const joined = Object.values(candidate).join("\n").toLowerCase();
+      return joined.includes(String(input.palette.accent).toLowerCase()) && joined.includes(String(input.palette.background).toLowerCase())
+        ? null : "未使用用户选定配色 hex（硬约束）";
+    };
+    if (paletteIssue(files)) issues = [...issues, paletteIssue(files)];
     const fatal = !files["index.html"] || plannedPages.some((page) => !files[page.path]);
     if (issues.length && (fatal || issues.some((issue) => issue.includes("动效") || issue.includes("减动效") || issue.includes("导航")))) {
       // 验收自检未过：带问题清单修复一轮；修复后仍有小问题则接受并记录。
@@ -129,6 +139,7 @@ export async function executeGeneration(env, generationId) {
         if (repairedFiles["index.html"]) {
           files = repairedFiles;
           issues = validateSiteFiles(files, plannedPages);
+          if (paletteIssue(files)) issues = [...issues, paletteIssue(files)];
           result = { ...result, promptTokens: result.promptTokens + repair.promptTokens, completionTokens: result.completionTokens + repair.completionTokens };
         }
       }

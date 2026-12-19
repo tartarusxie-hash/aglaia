@@ -25,6 +25,10 @@ export type StudioInput = {
   page_count?: number;
   pages?: { path: string; title: string; purpose?: string }[];
   recipe_entry?: number;
+  preferences?: { style_id?: string; palette_id?: string };
+  mode?: "simple" | "expert";
+  template_id?: string;
+  template_values?: Record<string, string>;
 };
 
 export type DesignDirection = {
@@ -96,7 +100,7 @@ const json = (body: unknown, method = "POST", idempotencyKey?: string): RequestI
 
 export const studioClient = {
   status: () => apiRequest<{ generation_available: boolean; storage_available: boolean; model: string; owner: boolean }>("/api/studio/status"),
-  createBrief: (input: Pick<StudioInput, "brand" | "description" | "language" | "content" | "asset_ids">) =>
+  createBrief: (input: Pick<StudioInput, "brand" | "description" | "language" | "content" | "asset_ids" | "industry" | "preferences">) =>
     apiRequest<DesignBrief>("/api/studio/briefs", json(input)),
   saveDraft: (input: StudioInput, direction: DesignDirection | Record<string, never>, draftId?: string | null, parentGenerationId?: string | null) =>
     apiRequest<{ draft: StudioDraft }>(`/api/studio/drafts${draftId ? `/${draftId}` : ""}`, json({ input, direction, parent_generation_id: parentGenerationId }, draftId ? "PUT" : "POST")),

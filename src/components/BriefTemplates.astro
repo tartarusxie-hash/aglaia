@@ -1,25 +1,9 @@
 ---
-import { PALETTES } from "../../worker/src/design-catalog.js";
-import { REFERENCES } from "../../shared/references.mjs";
 import type { Lang } from "../lib/i18n";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const en = lang === "en";
 
-// 风格面来自公开配方库 facets（shared/references.mjs），示例站名取真实条目。
-const STYLE_FACETS = [
-  { id: "editorial", zh: "编辑感", en: "Editorial", moodZh: "像一本杂志：大标题、留白、图文节奏分明", moodEn: "Like a magazine: big headlines, whitespace, clear image rhythm" },
-  { id: "minimal", zh: "极简", en: "Minimal", moodZh: "克制安静，只留必要信息，靠间距说话", moodEn: "Quiet and restrained; spacing does the talking" },
-  { id: "luxury", zh: "高奢", en: "Luxury", moodZh: "稀缺感与尺度感，图片主导，文案极少", moodEn: "Scarcity and scale; imagery leads, copy stays minimal" },
-  { id: "product", zh: "产品叙事", en: "Product-led", moodZh: "每屏一个重点，产品本身是主角", moodEn: "One idea per screen; the product is the protagonist" },
-  { id: "immersive", zh: "沉浸式", en: "Immersive", moodZh: "大图与场景带人进入，适合空间与旅行", moodEn: "Large imagery and scenes pull visitors in" },
-  { id: "systematic", zh: "系统化", en: "Systematic", moodZh: "精确、规整、信息密度高，工程师气质", moodEn: "Precise and structured; an engineer's temperament" },
-].map((facet) => ({
-  ...facet,
-  examples: REFERENCES.filter((item) => item.styles.includes(facet.id)).slice(0, 3).map((item) => item.name).join(" · "),
-  representative: REFERENCES.find((item) => item.styles.includes(facet.id)),
-}));
-const paletteList = Object.entries(PALETTES).map(([id, palette]) => ({ id, ...palette }));
 
 const FIELDS = [
   { key: "name", zh: "业务名称", en: "Business name" },
@@ -131,35 +115,6 @@ const templateData = TEMPLATES.map((t) => ({
       </div>
     </div>
   </div>
-  <div class="templates-heading style-heading">
-    <span class="table-label">STYLE / {en ? "DIRECTION & PALETTE (OPTIONAL)" : "风格与配色（可选）"}</span>
-    <h3>{en ? "Pick a style direction and a colour palette — or leave both to Aglaia." : "选一个风格方向、一套配色——也可以都不选，交给阿格莱亚推荐。"}</h3>
-  </div>
-  <div class="style-grid" role="group" aria-label={en ? "Style directions" : "风格方向"}>
-    {STYLE_FACETS.map((facet) => (
-      <div class="style-cell" data-style-select={facet.id} data-style-label={en ? facet.en : facet.zh} role="button" tabindex="0" aria-pressed="false">
-        <strong>{en ? facet.en : facet.zh}</strong>
-        <span class="style-mood">{en ? facet.moodEn : facet.moodZh}</span>
-        <span class="style-examples">{en ? "Reference mood: " : "参考气质："}{facet.examples}</span>
-        {facet.representative && (
-          <a class="style-representative" href={facet.representative.url} target="_blank" rel="noopener noreferrer" data-representative-link>
-            {en ? `See representative site: ${facet.representative.name}` : `看代表站：${facet.representative.name}`} ↗
-          </a>
-        )}
-      </div>
-    ))}
-  </div>
-  <div class="palette-grid" role="group" aria-label={en ? "Colour palettes" : "配色方案"}>
-    {paletteList.map((palette) => (
-      <button type="button" class="palette-cell" data-palette-select={palette.id} data-palette-name={palette.name} data-palette-hex={JSON.stringify({ background: palette.background, text: palette.text, muted: palette.muted, accent: palette.accent, border: palette.border })} aria-pressed="false">
-        <strong>{palette.name}</strong>
-        <span class="palette-bar" aria-hidden="true">
-          <i style={`background:${palette.background}`}></i><i style={`background:${palette.text}`}></i><i style={`background:${palette.muted}`}></i><i style={`background:${palette.accent}`}></i><i style={`background:${palette.border}`}></i>
-        </span>
-        <span class="palette-hex">{palette.background} · {palette.accent}</span>
-      </button>
-    ))}
-  </div>
 </section>
 <script type="application/json" data-template-data set:html={JSON.stringify(templateData)}></script>
 <style>
@@ -171,12 +126,13 @@ const templateData = TEMPLATES.map((t) => ({
   .tpl-cell { display: flex; min-width: 0; min-height: 118px; flex-direction: column; gap: 8px; padding: 20px 22px; border: 0; background: transparent; color: #17233d; text-align: left; cursor: pointer; }
   .tpl-cell:nth-child(n+5) { border-top: 1px solid #17233d; }
   .tpl-cell:not(:nth-child(4n+1)) { border-left: 1px solid #17233d; }
-  .tpl-cell:hover, .tpl-cell[aria-pressed="true"] { background: #17233d; color: #fff; }
+  .tpl-cell:hover { background: #eeeae1; }
+  .tpl-cell[aria-pressed="true"], .tpl-cell[aria-pressed="true"]:hover { background: #17233d; color: #fff; }
   .tpl-number { margin: 0; color: #656e7f; font: 10px "JetBrains Mono", monospace; }
-  .tpl-cell:hover .tpl-number, .tpl-cell[aria-pressed="true"] .tpl-number { color: #c8cbd5; }
+  .tpl-cell[aria-pressed="true"] .tpl-number { color: #c8cbd5; }
   .tpl-cell strong { font-size: 17px; font-weight: 500; }
   .tpl-desc { margin: 0; color: #586174; font-size: 12px; line-height: 1.6; }
-  .tpl-cell:hover .tpl-desc, .tpl-cell[aria-pressed="true"] .tpl-desc { color: #d7d9df; }
+  .tpl-cell[aria-pressed="true"] .tpl-desc { color: #d7d9df; }
   .tpl-fill { border-top: 1px solid #17233d; }
   .tpl-fill[hidden] { display: none; }
   .tpl-fields { display: grid; grid-template-columns: 1fr 1fr; }
@@ -185,43 +141,13 @@ const templateData = TEMPLATES.map((t) => ({
   .tpl-fields .tpl-field:nth-last-child(-n+2) { border-bottom: 0; }
   .tpl-clear-cell { display: flex; align-items: center; }
   .tpl-clear-cell .table-button { min-height: 46px; }
-  .style-heading { border-top: 1px solid #17233d; }
-  .style-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .style-cell { display: flex; min-width: 0; min-height: 118px; flex-direction: column; gap: 8px; padding: 20px 22px; border: 0; background: transparent; color: #17233d; text-align: left; cursor: pointer; }
-  .style-cell:nth-child(n+4) { border-top: 1px solid #17233d; }
-  .style-cell:not(:nth-child(3n+1)) { border-left: 1px solid #17233d; }
-  .style-cell:hover, .style-cell[aria-pressed="true"] { background: #17233d; color: #fff; }
-  .style-cell strong { font-size: 17px; font-weight: 500; }
-  .style-mood { margin: 0; color: #586174; font-size: 12px; line-height: 1.6; }
-  .style-examples { margin: 0; color: #656e7f; font: 10px "JetBrains Mono", monospace; }
-  .style-cell:hover .style-mood, .style-cell[aria-pressed="true"] .style-mood { color: #d7d9df; }
-  .style-cell:hover .style-examples, .style-cell[aria-pressed="true"] .style-examples { color: #c8cbd5; }
-  .style-cell { cursor: pointer; }
-  .style-representative { margin-top: auto; color: #465168; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
-  .style-cell:hover .style-representative, .style-cell[aria-pressed="true"] .style-representative { color: #fff; }
-  .palette-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #17233d; }
-  .palette-cell { display: flex; min-width: 0; min-height: 118px; flex-direction: column; gap: 10px; padding: 20px 22px; border: 0; background: transparent; color: #17233d; text-align: left; cursor: pointer; }
-  .palette-cell:nth-child(n+5) { border-top: 1px solid #17233d; }
-  .palette-cell:not(:nth-child(4n+1)) { border-left: 1px solid #17233d; }
-  .palette-cell:hover, .palette-cell[aria-pressed="true"] { background: #17233d; color: #fff; }
-  .palette-cell strong { font-size: 15px; font-weight: 500; }
-  .palette-bar { display: flex; height: 28px; border: 1px solid #17233d; }
-  .palette-cell:hover .palette-bar, .palette-cell[aria-pressed="true"] .palette-bar { border-color: #fff; }
-  .palette-bar i { flex: 1; }
-  .palette-hex { margin: 0; color: #656e7f; font: 10px "JetBrains Mono", monospace; }
-  .palette-cell:hover .palette-hex, .palette-cell[aria-pressed="true"] .palette-hex { color: #c8cbd5; }
   @media (max-width: 760px) {
     .templates-heading { padding: 24px 22px; }
-    .tpl-grid, .palette-grid { grid-template-columns: 1fr 1fr; }
-    .tpl-cell, .palette-cell { padding: 18px; }
-    .tpl-cell:not(:nth-child(4n+1)), .palette-cell:not(:nth-child(4n+1)) { border-left: 0; }
-    .tpl-cell:nth-child(even), .palette-cell:nth-child(even) { border-left: 1px solid #17233d; }
-    .tpl-cell:nth-child(n+3), .palette-cell:nth-child(n+3) { border-top: 1px solid #17233d; }
-    .style-grid { grid-template-columns: 1fr 1fr; }
-    .style-cell { padding: 18px; }
-    .style-cell:not(:nth-child(3n+1)) { border-left: 0; }
-    .style-cell:nth-child(even) { border-left: 1px solid #17233d; }
-    .style-cell:nth-child(n+3) { border-top: 1px solid #17233d; }
+    .tpl-grid { grid-template-columns: 1fr 1fr; }
+    .tpl-cell { padding: 18px; }
+    .tpl-cell:not(:nth-child(4n+1)) { border-left: 0; }
+    .tpl-cell:nth-child(even) { border-left: 1px solid #17233d; }
+    .tpl-cell:nth-child(n+3) { border-top: 1px solid #17233d; }
     .tpl-fields { grid-template-columns: 1fr; }
     .tpl-fields .tpl-field:nth-child(even) { border-left: 0; }
     .tpl-fields .tpl-field:nth-last-child(-n+2) { border-bottom: 1px solid #17233d; }
@@ -238,21 +164,7 @@ const templateData = TEMPLATES.map((t) => ({
     const fill = root.querySelector<HTMLElement>("[data-template-fill]")!;
     const fieldInputs = [...root.querySelectorAll<HTMLInputElement>("[data-template-field]")];
     let activeTemplate: (typeof templates)[number] | null = null;
-    let activeStyle: { id: string; label: string } | null = null;
-    let activePalette: { id: string; name: string; hex: Record<string, string> } | null = null;
 
-    const suffix = () => {
-      const parts: string[] = [];
-      if (activeStyle) parts.push(en ? `Style preference: ${activeStyle.label}.` : `风格偏好：${activeStyle.label}。`);
-      if (activePalette) {
-        const h = activePalette.hex;
-        parts.push(en
-          ? `Palette preference: ${activePalette.name} (background ${h.background}, text ${h.text}, muted ${h.muted}, accent ${h.accent}, border ${h.border}).`
-          : `配色偏好：${activePalette.name}（背景 ${h.background}，文字 ${h.text}，次要 ${h.muted}，强调 ${h.accent}，边框 ${h.border}）。`);
-      }
-      return parts.length ? `\n${parts.join(en ? " " : "")}` : "";
-    };
-    const stripSuffix = (text: string) => text.replace(/\n(?:风格偏好：|配色偏好：|Style preference:|Palette preference:)[\s\S]*$/, "").trimEnd();
     const compose = () => {
       let base: string;
       if (activeTemplate) {
@@ -260,10 +172,12 @@ const templateData = TEMPLATES.map((t) => ({
         base = activeTemplate.sentence.replace(/\{(\w+)\}/g, (_, key) => values[key] || (en ? "(to fill in)" : "（待填写）"));
         if (brand && values.name) { brand.value = values.name; brand.dispatchEvent(new Event("input", { bubbles: true })); }
       } else {
-        base = stripSuffix(description.value);
+        base = description.value;
       }
-      description.value = (base + suffix()).slice(0, 4000);
+      description.value = base.slice(0, 4000);
       description.dispatchEvent(new Event("input", { bubbles: true }));
+      const values = Object.fromEntries(fieldInputs.map((input) => [input.dataset.templateField!, input.value.trim()]));
+      document.dispatchEvent(new CustomEvent("aglaia:template-change", { detail: { id: activeTemplate?.id || null, values } }));
     };
     const press = (selector: string, active: HTMLElement | null) => {
       root.querySelectorAll<HTMLElement>(selector).forEach((cell) => cell.setAttribute("aria-pressed", String(cell === active)));
@@ -282,26 +196,19 @@ const templateData = TEMPLATES.map((t) => ({
       });
     });
     fieldInputs.forEach((input) => input.addEventListener("input", compose));
+    document.addEventListener("aglaia:template-restore", (event) => {
+      const detail = (event as CustomEvent<{ id: string | null; values?: Record<string, string> }>).detail;
+      const template = templates.find((item) => item.id === detail.id) || null;
+      activeTemplate = template;
+      if (template) {
+        for (const input of fieldInputs) input.value = detail.values?.[input.dataset.templateField!] ?? template.values[input.dataset.templateField!] ?? "";
+        fill.hidden = false;
+        press("[data-template-select]", root.querySelector(`[data-template-select="${template.id}"]`));
+      } else { fill.hidden = true; press("[data-template-select]", null); }
+    });
     root.querySelector("[data-template-clear]")?.addEventListener("click", () => {
       activeTemplate = null; fill.hidden = true; press("[data-template-select]", null);
       description.value = ""; compose();
-    });
-    root.querySelectorAll<HTMLElement>("[data-style-select]").forEach((cell) => {
-      cell.addEventListener("click", (event) => {
-        if ((event.target as HTMLElement).closest("[data-representative-link]")) return;
-        const id = cell.dataset.styleSelect!;
-        activeStyle = activeStyle?.id === id ? null : { id, label: cell.dataset.styleLabel! };
-        press("[data-style-select]", activeStyle ? cell : null);
-        compose();
-      });
-    });
-    root.querySelectorAll<HTMLButtonElement>("[data-palette-select]").forEach((cell) => {
-      cell.addEventListener("click", () => {
-        const id = cell.dataset.paletteSelect!;
-        activePalette = activePalette?.id === id ? null : { id, name: cell.dataset.paletteName!, hex: JSON.parse(cell.dataset.paletteHex!) };
-        press("[data-palette-select]", activePalette ? cell : null);
-        compose();
-      });
     });
   }
 </script>

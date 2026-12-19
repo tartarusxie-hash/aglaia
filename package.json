@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/generate-sitemap.mjs && npm run build:worker",
     "build:worker": "node worker/scripts/build-worker.mjs",
-    "test:worker": "node --test worker/test/api.test.mjs worker/test/billing.test.mjs worker/test/generation-quality.test.mjs",
+    "test:worker": "node --test worker/test/api.test.mjs worker/test/billing.test.mjs worker/test/generation-quality.test.mjs worker/test/design-library.test.mjs",
     "test:production": "node --test test/production.test.mjs",
     "test:gate": "node --test test/deploy-gate.test.mjs",
     "qa:launch": "node scripts/qa-launch-audit.mjs",

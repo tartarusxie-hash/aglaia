@@ -3,6 +3,7 @@ import { objectStorageProvider, studioStorageAvailable } from "./object-storage.
 import { rateLimited } from "./security.js";
 import { createDesignBrief } from "./studio-brief.js";
 import { PALETTES, styleAllowed } from "./design-catalog.js";
+import { applyPreferences, paletteForDirection, resolvePreferences } from "./design-library.js";
 import { publicDraft, saveDraft } from "./studio-drafts.js";
 import { downloadGeneration } from "./studio-download.js";
 import { normalizePages, pageCost, rewritePreviewLinks } from "./site-files.js";
@@ -145,6 +146,7 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
     } catch (error) {
       if (error?.message === "generation_unavailable") return err("generation_unavailable", "设计推荐服务尚未启用", 503);
       if (error?.message === "brief_invalid") return err("brief_invalid", "设计推荐未通过目录校验，请重试", 502);
+      if (error?.message === "brief_preferences_invalid") return err("validation_error", "所选风格或配色不在库中，请重新选择", 400, "preferences");
       return err("brief_failed", "暂时无法整理设计方向，请稍后重试", 502);
     }
   }
@@ -246,12 +248,16 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
     const { field, input } = validateInput(body);
     if (field) return err("validation_error", "请完整填写品牌、行业、用户、语言、风格、主色与需求", 400, field);
     if (body.direction?.id || body.palette_id) {
-      const palette = PALETTES[body.palette_id || body.direction?.palette_id];
-      if (!palette || !styleAllowed(input.style) || input.color !== palette.accent) return err("validation_error", "智能设计方向已失效，请重新选择", 400, "direction");
+      const palette = paletteForDirection(body.palette_id || body.direction?.palette_id);
+      if (!palette || input.color !== palette.accent) return err("validation_error", "智能设计方向已失效，请重新选择", 400, "direction");
       input.palette = { ...palette };
       input.palette_id = body.palette_id || body.direction.palette_id;
       if (!input.recipe_entry && Number(body.direction?.recipe_entry) > 0) input.recipe_entry = Number(body.direction.recipe_entry);
     }
+    // 专家偏好硬约束：库内风格/配色由服务端解析覆盖，客户端传什么都以库为准。
+    const preferences = resolvePreferences(body.preferences);
+    if (preferences?.error) return err("validation_error", "所选风格或配色不在库中，请重新选择", 400, "preferences");
+    if (preferences) applyPreferences(input, preferences);
     const capacity = await capacityAvailable(env, session.userId);
     if (!capacity.available) return err("studio_capacity", "你已有任务正在生成或排队，请等待完成后再提交", 429);
     const assetResult = await assetsForGeneration(env, session.userId, input.asset_ids);
