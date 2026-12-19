@@ -51,13 +51,15 @@ const en = lang === "en";
       <input id="llm-key" name="api_key" type="password" maxlength="300" autocomplete="new-password" placeholder={en ? "Leave blank to keep the saved key" : "留空则保留已保存密钥"} />
       <small id="llm-key-state">{en ? "Checking key status…" : "正在检查密钥状态…"}</small>
     </div>
-    <div class="table-field full">
-      <label class="switch-field"><input id="llm-enabled" name="enabled" type="checkbox" /><span>{en ? "Enable real website generation for signed-in users" : "允许登录用户使用真实网站生成"}</span></label>
-      <small>{en ? "Disabling this switch stops new generation calls without deleting the model configuration." : "关闭后会停止新的生成请求，但不会删除模型配置。"}</small>
-    </div>
-    <div class="admin-actions">
-      <p id="llm-status" class="table-status" role="status" aria-live="polite"></p>
-      <div class="table-actions"><button id="llm-save" class="table-button" type="submit">{en ? "Save configuration" : "保存配置"}</button><button id="llm-test" class="table-button secondary" type="button">{en ? "Test saved connection" : "测试已保存连接"}</button></div>
+    <div class="table-field full switch-actions">
+      <div>
+        <label class="switch-field"><input id="llm-enabled" name="enabled" type="checkbox" /><span>{en ? "Enable real website generation for signed-in users" : "允许登录用户使用真实网站生成"}</span></label>
+        <small>{en ? "Disabling this switch stops new generation calls without deleting the model configuration." : "关闭后会停止新的生成请求，但不会删除模型配置。"}</small>
+      </div>
+      <div class="admin-actions">
+        <p id="llm-status" class="table-status" role="status" aria-live="polite"></p>
+        <div class="table-actions"><button id="llm-save" class="table-button" type="submit">{en ? "Save configuration" : "保存配置"}</button><button id="llm-test" class="table-button secondary" type="button">{en ? "Test saved connection" : "测试已保存连接"}</button></div>
+      </div>
     </div>
   </form>
   <section aria-labelledby="recent-heading">
@@ -70,7 +72,8 @@ const en = lang === "en";
   .stat-cell strong { font-size: clamp(20px, 2.5vw, 30px); }
   .stat-cell i { font-style: normal; }
   .stat-cell small { display: block; margin-top: 6px; color: #656e7f; font-size: 11px; }
-  .admin-actions { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 32px; }
+  .switch-actions { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .admin-actions { display: flex; align-items: center; gap: 20px; }
   .admin-actions > p { margin: 0; }
   .admin-actions .table-actions { margin-top: 0; }
   .queue-heading { grid-column: 1 / -1; padding: 28px 32px 0; }
@@ -89,7 +92,8 @@ const en = lang === "en";
   @media (max-width: 760px) {
     .queue-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .queue-heading { padding: 24px 22px 0; }
-    .admin-actions { align-items: stretch; flex-direction: column; padding: 22px; }
+    .switch-actions { align-items: stretch; flex-direction: column; }
+    .admin-actions { align-items: stretch; flex-direction: column; }
     .admin-actions .table-actions { align-items: stretch; flex-direction: column; }
     .recent-heading { padding: 24px 22px; }
   }
