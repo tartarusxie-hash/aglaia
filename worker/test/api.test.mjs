@@ -1638,7 +1638,7 @@ test("预览文档：独立 HTML 地址允许同站嵌入并保留权限隔离",
   const csp = preview.headers.get("Content-Security-Policy") || "";
   assert.match(csp, /frame-ancestors 'self'/);
   assert.match(csp, /script-src 'unsafe-inline' 'self'/, "允许 Cloudflare 同源邮件解码脚本，不开放第三方脚本");
-  assert.match(csp, /style-src 'unsafe-inline'/);
+  assert.match(csp, /style-src 'unsafe-inline' 'self'/); // 多页共享 styles.css 必须能加载，否则预览无样式
   assert.match(csp, /form-action 'none'/);
   assert.match(csp, /base-uri 'none'/);
   assert.doesNotMatch(csp, /frame-ancestors 'none'/);
