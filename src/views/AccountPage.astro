@@ -49,7 +49,7 @@ const en = lang === "en";
         <div><span>{en ? "SUPPORT" : "客服支持"}</span><strong>{en ? "Talk to us" : "联系我们"}</strong><p>{en ? "Questions about your account, generations or billing — write to official@aglaia.design and include your account email." : "账号、生成或账单问题，写信到 official@aglaia.design，并附上你的账号邮箱。"}</p><div class="table-actions"><a class="table-button secondary" href="mailto:official@aglaia.design">{en ? "Email support" : "写信给客服"}</a></div></div>
       </div>
       <div class="table-row">
-        <div class="table-cell"><span class="table-label">{en ? "DANGER ZONE" : "危险区"}</span><h3>{en ? "Delete account" : "注销账号"}</h3><p>{en ? "Permanently deletes your account, drafts, generated versions, uploaded assets and community content. This cannot be undone." : "永久删除账号、草稿、生成版本、上传素材与社区内容，无法恢复。"}</p></div>
+        <div class="table-cell"><span class="table-label">{en ? "DANGER ZONE" : "危险区"}</span><h3>{en ? "Delete account" : "注销账号"}</h3><p>{en ? "Permanently deletes your account, drafts, generated versions, uploaded assets and everything in it. This cannot be undone." : "永久删除账号、草稿、生成版本、上传素材与其中全部内容，无法恢复。"}</p></div>
         <div class="table-cell">
           <form id="form-delete" class="auth-form" novalidate>
             <label>{en ? "Current password" : "当前密码"}<input id="delete-password" type="password" autocomplete="current-password" maxlength="128" required /></label>
