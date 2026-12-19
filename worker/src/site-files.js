@@ -109,6 +109,9 @@ export function validateSiteFiles(files, pages) {
       }
     }
   }
+  const cssOnly = (htmlAll.match(/<style[^>]*>[\s\S]*?<\/style>/gi) || []).join("\n") + "\n" + (files["styles.css"] || "");
+  if (cssOnly.replace(/<\/?style[^>]*>/gi, "").trim().length < 800) issues.push("样式严重不足（CSS 过少，页面将无排版）");
+  if (!/(^|[\s,{])body\s*\{/m.test(cssOnly)) issues.push("缺少 body 基础样式");
   const hasMotion = /@keyframes|transition\s*:|IntersectionObserver|requestAnimationFrame/.test(cssAll);
   if (!hasMotion) issues.push("缺少动效（入场/滚动显现/悬停反馈至少其一，且应有 transition 或 @keyframes）");
   if (!/prefers-reduced-motion/.test(cssAll)) issues.push("缺少 prefers-reduced-motion 减动效兜底");
@@ -146,4 +149,13 @@ export function pagesMeta(files, plannedPages) {
       const titleMatch = files[path].match(/<title>([^<]{1,80})<\/title>/i);
       return { path, title: planned.get(path)?.title || titleMatch?.[1]?.trim() || path };
     });
+}
+
+// 预览时把共享 styles.css 内联进 HTML，彻底避开外链样式的路由/CSP/写法差异。
+export function inlinePreviewStyles(html, css) {
+  if (!css) return html;
+  const withoutLink = html.replace(/<link[^>]*href=["'][^"']*styles\.css["'][^>]*>/gi, "");
+  const styleTag = `<style data-aglaia-inline-styles>\n${css.replace(/<\/style/gi, "<\\/style")}\n</style>`;
+  if (/<\/head>/i.test(withoutLink)) return withoutLink.replace(/<\/head>/i, `${styleTag}</head>`);
+  return styleTag + withoutLink;
 }

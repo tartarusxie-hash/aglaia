@@ -6,7 +6,7 @@ import { PALETTES, styleAllowed } from "./design-catalog.js";
 import { applyPreferences, paletteForDirection, resolvePreferences } from "./design-library.js";
 import { publicDraft, saveDraft } from "./studio-drafts.js";
 import { downloadGeneration } from "./studio-download.js";
-import { normalizePages, pageCost, rewritePreviewLinks } from "./site-files.js";
+import { normalizePages, pageCost, rewritePreviewLinks, inlinePreviewStyles } from "./site-files.js";
 import { removeAsset } from "./studio-assets.js";
 import { queueSettings, saveQueueSettings } from "./studio-queue.js";
 import {
@@ -368,7 +368,7 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
       return new Response(raw, { headers: { "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, no-store", "X-Content-Type-Options": "nosniff" } });
     }
     const materialized = await materializeGenerationHtml(env, id, raw);
-    const html = rewritePreviewLinks(materialized, id, Object.keys(files));
+    const html = inlinePreviewStyles(rewritePreviewLinks(materialized, id, Object.keys(files)), files["styles.css"]);
     return new Response(html, {
       headers: {
         "Content-Type": "text/html; charset=utf-8",
