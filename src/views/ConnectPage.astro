@@ -17,7 +17,7 @@ const connectPrompt = en
   ? `Use the official Aglaia MCP server at https://aglaia.design/mcp.\n\n1. Call list_facets to inspect the available industries, styles, palettes and collections.\n2. Call search_recipes with my industry, style and product need; compare the returned editorial summaries.\n3. Choose one primary recipe and, only when useful, up to two auxiliary recipes. Call mix_recipes with my real brand and content variables.\n4. Follow the returned generation_prompt, conflict_rules and acceptance criteria. Keep every do_not_copy boundary attached and create an original website.\n\nIf a call fails, report the actual error. Do not pretend a tool was called or invent deeper research.`
   : `使用阿格莱亚官方 MCP：https://aglaia.design/mcp。\n\n1. 调用 list_facets，查看当前可用的行业、风格、调色板与集合。\n2. 调用 search_recipes，传入我的行业、风格和产品需求，比较返回的编辑策展摘要。\n3. 选择一个主配方；确有需要时最多加入两个辅助配方。调用 mix_recipes，带入我的真实品牌与内容变量。\n4. 遵守返回的 generation_prompt、conflict_rules 和验收标准，完整保留 do_not_copy 边界，制作原创网站。\n\n如果调用失败，请报告真实错误。不要假装调用成功，也不要编造更深入的研究结论。`;
 ---
-<Base lang={lang} title={en ? "Connect Aglaia MCP" : "MCP 接入"} description={en ? "Connect the official Aglaia remote MCP and retrieve original website design recipes with three read-only tools." : "接入阿格莱亚官方远程 MCP，通过三个只读工具获取原创网站设计配方。"} current="connect">
+<Base lang={lang} title={en ? "Connect Aglaia MCP" : "MCP 接入"} description={en ? "Connect the official Aglaia remote MCP: free recipe search, plus generate, edit and download websites with your credits." : "接入阿格莱亚官方远程 MCP：免费检索设计配方，用 credits 直接生成、编辑与下载网站。"} current="connect">
   <div class="table-shell connect-shell">
     <div class="continuous-table connect-table">
       <header class="table-heading connect-heading">

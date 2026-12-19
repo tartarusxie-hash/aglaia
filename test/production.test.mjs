@@ -119,7 +119,7 @@ test("接入页发布真实官方 MCP 地址、配置与三个只读工具", () 
   assert.match(account, /MCP TOKEN/);
   assert.match(account, /billing-balance/);
   const legal = read("src/views/LegalPage.astro");
-  assert.match(legal, /MCP 服务处理匿名安全限流记录/);
+  assert.match(legal, /MCP 配方检索可匿名使用/);
 });
 
 test("智能工作台默认只要求自然语言简报，专家模式与完整字段仍可展开", () => {
