@@ -109,7 +109,8 @@ export async function executeGeneration(env, generationId) {
     }
     await stage(env, generationId, "generating");
     const callModel = async (messages) => {
-      const result = await requestModel(env, safe, apiKey, messages);
+      const maxTokens = Math.min(16_000 + 8_000 * Math.max(1, plannedPages.length), 64_000); // 多页输出远超单页 16k 上限，按页数放宽
+      const result = await requestModel(env, safe, apiKey, messages, maxTokens);
       await recordModelUsage(env, { userId: row.user_id, generationId, kind: "website", provider: safe.provider, model: safe.model, promptTokens: result.promptTokens, completionTokens: result.completionTokens, cachedTokens: result.cachedTokens, attempt: Number(row.attempts || 1), status: "succeeded" });
       return result;
     };
