@@ -1,6 +1,7 @@
 ---
 import { INDUSTRIES, STYLES, optionLabel } from "../lib/recipe-options";
 import AssetManager from "./AssetManager.astro";
+import BriefTemplates from "./BriefTemplates.astro";
 import GenerationProgress from "./GenerationProgress.astro";
 import GenerationResult from "./GenerationResult.astro";
 import GenerationHistory from "./GenerationHistory.astro";
@@ -37,6 +38,7 @@ const palettes = ["#5e6ad2", "#06786c", "#c44b34", "#bd8b2c", "#17233d", "#7c4d8
         <option value={en ? "Chinese first, switchable to English" : "以中文为主，可切换为英文"}>{en ? "Chinese / English switch" : "中文为主，可切换英文"}</option>
       </select>
     </div>
+    <BriefTemplates lang={lang} />
     <div class="table-field full">
       <label for="gen-description">03 / {en ? "What do you want to make?" : "你想做一个什么样的网站？"}</label>
       <textarea id="gen-description" name="description" maxlength="4000" required placeholder={en ? "Describe your business, audience and website goal in your own words. You do not need to know design terminology or colours." : "用自己的话介绍你的业务、面向谁、网站用来做什么。不需要懂设计风格，也不用先想配色。"}></textarea>

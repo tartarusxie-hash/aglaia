@@ -1,0 +1,297 @@
+---
+import { PALETTES } from "../../worker/src/design-catalog.js";
+import { REFERENCES } from "../../shared/references.mjs";
+import type { Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+
+// 风格面来自公开配方库 facets（shared/references.mjs），示例站名取真实条目。
+const STYLE_FACETS = [
+  { id: "editorial", zh: "编辑感", en: "Editorial", moodZh: "像一本杂志：大标题、留白、图文节奏分明", moodEn: "Like a magazine: big headlines, whitespace, clear image rhythm" },
+  { id: "minimal", zh: "极简", en: "Minimal", moodZh: "克制安静，只留必要信息，靠间距说话", moodEn: "Quiet and restrained; spacing does the talking" },
+  { id: "luxury", zh: "高奢", en: "Luxury", moodZh: "稀缺感与尺度感，图片主导，文案极少", moodEn: "Scarcity and scale; imagery leads, copy stays minimal" },
+  { id: "product", zh: "产品叙事", en: "Product-led", moodZh: "每屏一个重点，产品本身是主角", moodEn: "One idea per screen; the product is the protagonist" },
+  { id: "immersive", zh: "沉浸式", en: "Immersive", moodZh: "大图与场景带人进入，适合空间与旅行", moodEn: "Large imagery and scenes pull visitors in" },
+  { id: "systematic", zh: "系统化", en: "Systematic", moodZh: "精确、规整、信息密度高，工程师气质", moodEn: "Precise and structured; an engineer's temperament" },
+].map((facet) => ({
+  ...facet,
+  examples: REFERENCES.filter((item) => item.styles.includes(facet.id)).slice(0, 3).map((item) => item.name).join(" · "),
+}));
+const paletteList = Object.entries(PALETTES).map(([id, palette]) => ({ id, ...palette }));
+
+const FIELDS = [
+  { key: "name", zh: "业务名称", en: "Business name" },
+  { key: "city", zh: "城市 / 地点", en: "City / location" },
+  { key: "audience", zh: "面向人群", en: "Audience" },
+  { key: "offering", zh: "主打产品或服务", en: "Main offering" },
+  { key: "price", zh: "价格或档位", en: "Pricing" },
+  { key: "action", zh: "希望访客做的动作", en: "Visitor action" },
+  { key: "extra", zh: "补充细节", en: "Extra details" },
+];
+
+const TEMPLATES = [
+  {
+    id: "cafe", zh: "咖啡馆 / 茶饮", en: "Café / tea house",
+    descZh: "菜单、空间照片与到店信息", descEn: "Menu, space photos and visit info",
+    valuesZh: { name: "山外山咖啡", city: "杭州", audience: "附近上班族与周末探店的人", offering: "手冲咖啡与自制甜点", price: "人均 35–55 元", action: "查看菜单并预约座位", extra: "店里有临窗座位和一面豆单墙，希望突出安静、适合久坐的氛围。" },
+    valuesEn: { name: "Shanwai Coffee", city: "Hangzhou", audience: "nearby office workers and weekend visitors", offering: "pour-over coffee and house-made desserts", price: "$6–10 per person", action: "view the menu and book a seat", extra: "Window seats and a bean-menu wall; emphasise a quiet, linger-friendly mood." },
+    sentenceZh: "我在{city}经营一家咖啡馆「{name}」，主要面向{audience}。主打{offering}，价格{price}。网站需要展示菜单、空间照片、营业时间与地址，并引导访客{action}。{extra}",
+    sentenceEn: "I run a café called {name} in {city}, mainly for {audience}. We focus on {offering}, priced at {price}. The website should show the menu, photos of the space, opening hours and address, and encourage visitors to {action}. {extra}",
+  },
+  {
+    id: "restaurant", zh: "餐厅", en: "Restaurant",
+    descZh: "招牌菜、订位与团购入口", descEn: "Signature dishes, booking and offers",
+    valuesZh: { name: "巷子口小馆", city: "成都", audience: "周边家庭与朋友聚餐", offering: "川味家常菜与招牌毛血旺", price: "人均 60–90 元", action: "在线订位或电话预订", extra: "有包间可坐 10 人，周末建议提前订位。" },
+    valuesEn: { name: "Alley Kitchen", city: "Chengdu", audience: "local families and groups of friends", offering: "Sichuan home cooking and a signature spicy hotpot", price: "$12–18 per person", action: "book a table online or by phone", extra: "Private room seats 10; weekend booking recommended." },
+    sentenceZh: "我在{city}经营一家餐厅「{name}」，主要面向{audience}。主打{offering}，价格{price}。网站需要展示招牌菜、菜单、环境照片与地址，并引导访客{action}。{extra}",
+    sentenceEn: "I run a restaurant called {name} in {city}, mainly for {audience}. We focus on {offering}, priced at {price}. The website should show signature dishes, the menu, photos and address, and encourage visitors to {action}. {extra}",
+  },
+  {
+    id: "studio", zh: "设计工作室", en: "Design studio",
+    descZh: "作品、服务范围与合作咨询", descEn: "Work, services and enquiries",
+    valuesZh: { name: "白鹭设计", city: "深圳", audience: "中小品牌与创业团队", offering: "品牌视觉与网站设计", price: "项目制，3 万元起", action: "提交合作咨询", extra: "希望作品以大图呈现，突出案例前后的对比。" },
+    valuesEn: { name: "Egret Design", city: "Shenzhen", audience: "small brands and startup teams", offering: "brand identity and website design", price: "project-based, from $5,000", action: "send a project enquiry", extra: "Show work in large imagery with before/after case contrasts." },
+    sentenceZh: "我在{city}经营一家设计工作室「{name}」，主要面向{audience}。主打{offering}，价格{price}。网站需要展示代表作品、服务范围与合作流程，并引导访客{action}。{extra}",
+    sentenceEn: "I run a design studio called {name} in {city}, mainly for {audience}. We focus on {offering}, priced {price}. The website should show selected work, services and process, and encourage visitors to {action}. {extra}",
+  },
+  {
+    id: "product", zh: "产品落地页", en: "Product landing page",
+    descZh: "卖点、规格与购买入口", descEn: "Selling points, specs and buy action",
+    valuesZh: { name: "轻衡保温杯", city: "全国线上销售", audience: "通勤与户外人群", offering: "316 不锈钢长效保温杯", price: "199 元，首发价 159 元", action: "立即购买或加入购物车", extra: "突出 24 小时保温实测与三种配色。" },
+    valuesEn: { name: "Lightweight Flask", city: "online, nationwide", audience: "commuters and outdoor users", offering: "a 316 stainless long-retention flask", price: "$39, launch price $29", action: "buy now or add to cart", extra: "Highlight the 24-hour retention test and three colours." },
+    sentenceZh: "我销售一款产品「{name}」，{city}，主要面向{audience}。主打{offering}，价格{price}。落地页需要讲清核心卖点、使用场景、规格参数与售后保障，并引导访客{action}。{extra}",
+    sentenceEn: "I sell a product called {name} ({city}), mainly for {audience}. It is {offering}, priced at {price}. The landing page should explain key selling points, use cases, specifications and warranty, and encourage visitors to {action}. {extra}",
+  },
+  {
+    id: "portfolio", zh: "个人主页 / 作品集", en: "Personal site / portfolio",
+    descZh: "介绍、作品与联系方式", descEn: "Intro, work and contact",
+    valuesZh: { name: "林小满", city: "上海", audience: "潜在雇主与合作方", offering: "插画与视觉设计作品", price: "接受委托，档期需提前预约", action: "通过邮件联系我", extra: "希望页面简洁，作品网格排布，附简历下载。" },
+    valuesEn: { name: "Xiaoman Lin", city: "Shanghai", audience: "potential employers and collaborators", offering: "illustration and visual design work", price: "commissions open, book ahead", action: "contact me by email", extra: "Keep it clean: a work grid plus a résumé download." },
+    sentenceZh: "这是我的个人主页，我叫{name}，在{city}，主要面向{audience}。展示{offering}，{price}。网站需要个人介绍、作品展示与联系方式，并引导访客{action}。{extra}",
+    sentenceEn: "This is my personal site. I am {name}, based in {city}, speaking to {audience}. I show {offering}; {price}. The site needs an intro, selected work and contact details, and should encourage visitors to {action}. {extra}",
+  },
+  {
+    id: "local-service", zh: "本地服务", en: "Local service",
+    descZh: "美容 / 健身 / 维修等到店服务", descEn: "Beauty, fitness, repairs and more",
+    valuesZh: { name: "青禾瑜伽", city: "广州天河", audience: "25–40 岁女性上班族", offering: "小班瑜伽与一对一私教", price: "月卡 699 元，私教 300 元/节", action: "预约免费体验课", extra: "门店在地铁口旁，提供淋浴与储物柜。" },
+    valuesEn: { name: "Qinghe Yoga", city: "Tianhe, Guangzhou", audience: "working women aged 25–40", offering: "small-group yoga and private coaching", price: "$99/month, private sessions $45", action: "book a free trial class", extra: "Next to the metro entrance; showers and lockers provided." },
+    sentenceZh: "我在{city}经营「{name}」，主要面向{audience}。主打{offering}，价格{price}。网站需要展示服务项目、价格表、门店照片与地址，并引导访客{action}。{extra}",
+    sentenceEn: "I run {name} in {city}, mainly for {audience}. We offer {offering}, priced at {price}. The website should show services, a price list, photos and address, and encourage visitors to {action}. {extra}",
+  },
+  {
+    id: "shop", zh: "电商小店", en: "Small online shop",
+    descZh: "商品陈列、故事与下单引导", descEn: "Products, story and ordering",
+    valuesZh: { name: "半亩田手作", city: "线上小店", audience: "喜欢手作与礼物的年轻人", offering: "手工陶器与香薰蜡烛", price: "单品 59–299 元", action: "选购商品并下单", extra: "每件都是小批量制作，希望讲清制作过程与发货时间。" },
+    valuesEn: { name: "Half-Acre Handmade", city: "online shop", audience: "young buyers who love handmade gifts", offering: "handmade ceramics and scented candles", price: "$12–59 per item", action: "browse products and place an order", extra: "Small-batch made; explain the process and shipping times." },
+    sentenceZh: "我经营一家小店「{name}」（{city}），主要面向{audience}。主打{offering}，价格{price}。网站需要商品陈列、品牌故事、购买说明，并引导访客{action}。{extra}",
+    sentenceEn: "I run a small shop called {name} ({city}), mainly for {audience}. We sell {offering}, priced at {price}. The website should display products, tell the brand story, explain ordering, and encourage visitors to {action}. {extra}",
+  },
+  {
+    id: "course", zh: "活动 / 课程页", en: "Event / course page",
+    descZh: "日程、讲师与报名入口", descEn: "Schedule, speakers and sign-up",
+    valuesZh: { name: "城市摄影周末营", city: "北京", audience: "摄影爱好者与新手", offering: "两天实拍课程与作品点评", price: "早鸟价 899 元，限 30 人", action: "填写报名表并缴费", extra: "包含器材借用与结营影展。" },
+    valuesEn: { name: "City Photo Weekend", city: "Beijing", audience: "photography hobbyists and beginners", offering: "a two-day shooting course with portfolio reviews", price: "early bird $129, 30 seats", action: "fill in the sign-up form and pay", extra: "Gear lending and a closing exhibition included." },
+    sentenceZh: "我举办「{name}」，地点在{city}，主要面向{audience}。内容是{offering}，价格{price}。页面需要日程安排、讲师介绍、往期回顾与报名说明，并引导访客{action}。{extra}",
+    sentenceEn: "I host {name} in {city}, mainly for {audience}. It offers {offering}, priced at {price}. The page needs the schedule, speaker bios, past highlights and sign-up details, and should encourage visitors to {action}. {extra}",
+  },
+];
+const templateData = TEMPLATES.map((t) => ({
+  id: t.id,
+  values: en ? t.valuesEn : t.valuesZh,
+  sentence: en ? t.sentenceEn : t.sentenceZh,
+}));
+---
+<section class="brief-templates" data-brief-templates aria-labelledby="brief-templates-heading">
+  <div class="templates-heading">
+    <span class="table-label">TEMPLATES / {en ? "FILL IN THE BLANKS (OPTIONAL)" : "模板填空（可选）"}</span>
+    <h3 id="brief-templates-heading">{en ? "Not sure what to write? Pick a template and fill in the blanks." : "不知道怎么写？选一套模板，改几个空就行。"}</h3>
+    <p>{en ? "Fields come pre-filled with examples — change them to your real details and the brief below updates instantly. You can still edit the brief text directly; editing it does not write back to the fields." : "字段已预填示例，改成你的真实信息，下方简报会实时拼好。简报文本也可以直接改；改文本不会回写到字段。"}</p>
+  </div>
+  <div class="tpl-grid" role="group" aria-label={en ? "Brief templates" : "简报模板"}>
+    {TEMPLATES.map((t, index) => (
+      <button type="button" class="tpl-cell" data-template-select={t.id} aria-pressed="false">
+        <span class="tpl-number">0{index + 1}</span>
+        <strong>{en ? t.en : t.zh}</strong>
+        <span class="tpl-desc">{en ? t.descEn : t.descZh}</span>
+      </button>
+    ))}
+  </div>
+  <div class="tpl-fill" data-template-fill hidden>
+    <div class="tpl-fields">
+      {FIELDS.map((field) => (
+        <div class="table-field tpl-field">
+          <label for={`tpl-${field.key}`}>{en ? field.en : field.zh}</label>
+          <input id={`tpl-${field.key}`} type="text" data-template-field={field.key} maxlength={field.key === "extra" ? 500 : 120} autocomplete="off" />
+        </div>
+      ))}
+      <div class="table-field tpl-field tpl-clear-cell">
+        <button type="button" class="table-button secondary" data-template-clear>{en ? "Clear template, write my own" : "不用模板，自己写"}</button>
+      </div>
+    </div>
+  </div>
+  <div class="templates-heading style-heading">
+    <span class="table-label">STYLE / {en ? "DIRECTION & PALETTE (OPTIONAL)" : "风格与配色（可选）"}</span>
+    <h3>{en ? "Pick a style direction and a colour palette — or leave both to Aglaia." : "选一个风格方向、一套配色——也可以都不选，交给阿格莱亚推荐。"}</h3>
+  </div>
+  <div class="style-grid" role="group" aria-label={en ? "Style directions" : "风格方向"}>
+    {STYLE_FACETS.map((facet) => (
+      <button type="button" class="style-cell" data-style-select={facet.id} data-style-label={en ? facet.en : facet.zh} aria-pressed="false">
+        <strong>{en ? facet.en : facet.zh}</strong>
+        <span class="style-mood">{en ? facet.moodEn : facet.moodZh}</span>
+        <span class="style-examples">{en ? "Reference mood: " : "参考气质："}{facet.examples}</span>
+      </button>
+    ))}
+  </div>
+  <div class="palette-grid" role="group" aria-label={en ? "Colour palettes" : "配色方案"}>
+    {paletteList.map((palette) => (
+      <button type="button" class="palette-cell" data-palette-select={palette.id} data-palette-name={palette.name} data-palette-hex={JSON.stringify({ background: palette.background, text: palette.text, muted: palette.muted, accent: palette.accent, border: palette.border })} aria-pressed="false">
+        <strong>{palette.name}</strong>
+        <span class="palette-bar" aria-hidden="true">
+          <i style={`background:${palette.background}`}></i><i style={`background:${palette.text}`}></i><i style={`background:${palette.muted}`}></i><i style={`background:${palette.accent}`}></i><i style={`background:${palette.border}`}></i>
+        </span>
+        <span class="palette-hex">{palette.background} · {palette.accent}</span>
+      </button>
+    ))}
+  </div>
+</section>
+<script type="application/json" data-template-data set:html={JSON.stringify(templateData)}></script>
+<style>
+  .brief-templates { grid-column: 1 / -1; border-bottom: 1px solid #17233d; }
+  .templates-heading { padding: 28px 32px; border-bottom: 1px solid #17233d; }
+  .templates-heading h3 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.03em; }
+  .templates-heading p { margin: 10px 0 0; color: #586174; font-size: 13px; line-height: 1.7; }
+  .tpl-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .tpl-cell { display: flex; min-width: 0; min-height: 118px; flex-direction: column; gap: 8px; padding: 20px 22px; border: 0; background: transparent; color: #17233d; text-align: left; cursor: pointer; }
+  .tpl-cell:nth-child(n+5) { border-top: 1px solid #17233d; }
+  .tpl-cell:not(:nth-child(4n+1)) { border-left: 1px solid #17233d; }
+  .tpl-cell:hover, .tpl-cell[aria-pressed="true"] { background: #17233d; color: #fff; }
+  .tpl-number { margin: 0; color: #656e7f; font: 10px "JetBrains Mono", monospace; }
+  .tpl-cell:hover .tpl-number, .tpl-cell[aria-pressed="true"] .tpl-number { color: #c8cbd5; }
+  .tpl-cell strong { font-size: 17px; font-weight: 500; }
+  .tpl-desc { margin: 0; color: #586174; font-size: 12px; line-height: 1.6; }
+  .tpl-cell:hover .tpl-desc, .tpl-cell[aria-pressed="true"] .tpl-desc { color: #d7d9df; }
+  .tpl-fill { border-top: 1px solid #17233d; }
+  .tpl-fill[hidden] { display: none; }
+  .tpl-fields { display: grid; grid-template-columns: 1fr 1fr; }
+  .tpl-fields .tpl-field { border-bottom: 1px solid #17233d; border-right: 0; }
+  .tpl-fields .tpl-field:nth-child(even) { border-left: 1px solid #17233d; }
+  .tpl-fields .tpl-field:nth-last-child(-n+2) { border-bottom: 0; }
+  .tpl-clear-cell { display: flex; align-items: center; }
+  .tpl-clear-cell .table-button { min-height: 46px; }
+  .style-heading { border-top: 1px solid #17233d; }
+  .style-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .style-cell { display: flex; min-width: 0; min-height: 118px; flex-direction: column; gap: 8px; padding: 20px 22px; border: 0; background: transparent; color: #17233d; text-align: left; cursor: pointer; }
+  .style-cell:nth-child(n+4) { border-top: 1px solid #17233d; }
+  .style-cell:not(:nth-child(3n+1)) { border-left: 1px solid #17233d; }
+  .style-cell:hover, .style-cell[aria-pressed="true"] { background: #17233d; color: #fff; }
+  .style-cell strong { font-size: 17px; font-weight: 500; }
+  .style-mood { margin: 0; color: #586174; font-size: 12px; line-height: 1.6; }
+  .style-examples { margin: 0; color: #656e7f; font: 10px "JetBrains Mono", monospace; }
+  .style-cell:hover .style-mood, .style-cell[aria-pressed="true"] .style-mood { color: #d7d9df; }
+  .style-cell:hover .style-examples, .style-cell[aria-pressed="true"] .style-examples { color: #c8cbd5; }
+  .palette-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #17233d; }
+  .palette-cell { display: flex; min-width: 0; min-height: 118px; flex-direction: column; gap: 10px; padding: 20px 22px; border: 0; background: transparent; color: #17233d; text-align: left; cursor: pointer; }
+  .palette-cell:nth-child(n+5) { border-top: 1px solid #17233d; }
+  .palette-cell:not(:nth-child(4n+1)) { border-left: 1px solid #17233d; }
+  .palette-cell:hover, .palette-cell[aria-pressed="true"] { background: #17233d; color: #fff; }
+  .palette-cell strong { font-size: 15px; font-weight: 500; }
+  .palette-bar { display: flex; height: 28px; border: 1px solid #17233d; }
+  .palette-cell:hover .palette-bar, .palette-cell[aria-pressed="true"] .palette-bar { border-color: #fff; }
+  .palette-bar i { flex: 1; }
+  .palette-hex { margin: 0; color: #656e7f; font: 10px "JetBrains Mono", monospace; }
+  .palette-cell:hover .palette-hex, .palette-cell[aria-pressed="true"] .palette-hex { color: #c8cbd5; }
+  @media (max-width: 760px) {
+    .templates-heading { padding: 24px 22px; }
+    .tpl-grid, .palette-grid { grid-template-columns: 1fr 1fr; }
+    .tpl-cell, .palette-cell { padding: 18px; }
+    .tpl-cell:not(:nth-child(4n+1)), .palette-cell:not(:nth-child(4n+1)) { border-left: 0; }
+    .tpl-cell:nth-child(even), .palette-cell:nth-child(even) { border-left: 1px solid #17233d; }
+    .tpl-cell:nth-child(n+3), .palette-cell:nth-child(n+3) { border-top: 1px solid #17233d; }
+    .style-grid { grid-template-columns: 1fr 1fr; }
+    .style-cell { padding: 18px; }
+    .style-cell:not(:nth-child(3n+1)) { border-left: 0; }
+    .style-cell:nth-child(even) { border-left: 1px solid #17233d; }
+    .style-cell:nth-child(n+3) { border-top: 1px solid #17233d; }
+    .tpl-fields { grid-template-columns: 1fr; }
+    .tpl-fields .tpl-field:nth-child(even) { border-left: 0; }
+    .tpl-fields .tpl-field:nth-last-child(-n+2) { border-bottom: 1px solid #17233d; }
+    .tpl-fields .tpl-field:last-child { border-bottom: 0; }
+  }
+</style>
+<script>
+  const en = document.documentElement.lang === "en";
+  const root = document.querySelector<HTMLElement>("[data-brief-templates]");
+  const description = document.getElementById("gen-description") as HTMLTextAreaElement | null;
+  const brand = document.getElementById("gen-brand") as HTMLInputElement | null;
+  if (root && description) {
+    const templates = JSON.parse(document.querySelector("[data-template-data]")?.textContent || "[]") as Array<{ id: string; values: Record<string, string>; sentence: string }>;
+    const fill = root.querySelector<HTMLElement>("[data-template-fill]")!;
+    const fieldInputs = [...root.querySelectorAll<HTMLInputElement>("[data-template-field]")];
+    let activeTemplate: (typeof templates)[number] | null = null;
+    let activeStyle: { id: string; label: string } | null = null;
+    let activePalette: { id: string; name: string; hex: Record<string, string> } | null = null;
+
+    const suffix = () => {
+      const parts: string[] = [];
+      if (activeStyle) parts.push(en ? `Style preference: ${activeStyle.label}.` : `风格偏好：${activeStyle.label}。`);
+      if (activePalette) {
+        const h = activePalette.hex;
+        parts.push(en
+          ? `Palette preference: ${activePalette.name} (background ${h.background}, text ${h.text}, muted ${h.muted}, accent ${h.accent}, border ${h.border}).`
+          : `配色偏好：${activePalette.name}（背景 ${h.background}，文字 ${h.text}，次要 ${h.muted}，强调 ${h.accent}，边框 ${h.border}）。`);
+      }
+      return parts.length ? `\n${parts.join(en ? " " : "")}` : "";
+    };
+    const stripSuffix = (text: string) => text.replace(/\n(?:风格偏好：|配色偏好：|Style preference:|Palette preference:)[\s\S]*$/, "").trimEnd();
+    const compose = () => {
+      let base: string;
+      if (activeTemplate) {
+        const values = Object.fromEntries(fieldInputs.map((input) => [input.dataset.templateField!, input.value.trim()]));
+        base = activeTemplate.sentence.replace(/\{(\w+)\}/g, (_, key) => values[key] || (en ? "(to fill in)" : "（待填写）"));
+        if (brand && values.name) { brand.value = values.name; brand.dispatchEvent(new Event("input", { bubbles: true })); }
+      } else {
+        base = stripSuffix(description.value);
+      }
+      description.value = (base + suffix()).slice(0, 4000);
+      description.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    const press = (selector: string, active: HTMLElement | null) => {
+      root.querySelectorAll<HTMLElement>(selector).forEach((cell) => cell.setAttribute("aria-pressed", String(cell === active)));
+    };
+    root.querySelectorAll<HTMLButtonElement>("[data-template-select]").forEach((cell) => {
+      cell.addEventListener("click", () => {
+        const template = templates.find((item) => item.id === cell.dataset.templateSelect) || null;
+        if (activeTemplate?.id === template?.id) { activeTemplate = null; fill.hidden = true; press("[data-template-select]", null); }
+        else {
+          activeTemplate = template;
+          for (const input of fieldInputs) input.value = template?.values[input.dataset.templateField!] || "";
+          fill.hidden = false;
+          press("[data-template-select]", cell);
+        }
+        compose();
+      });
+    });
+    fieldInputs.forEach((input) => input.addEventListener("input", compose));
+    root.querySelector("[data-template-clear]")?.addEventListener("click", () => {
+      activeTemplate = null; fill.hidden = true; press("[data-template-select]", null);
+      description.value = ""; compose();
+    });
+    root.querySelectorAll<HTMLButtonElement>("[data-style-select]").forEach((cell) => {
+      cell.addEventListener("click", () => {
+        const id = cell.dataset.styleSelect!;
+        activeStyle = activeStyle?.id === id ? null : { id, label: cell.dataset.styleLabel! };
+        press("[data-style-select]", activeStyle ? cell : null);
+        compose();
+      });
+    });
+    root.querySelectorAll<HTMLButtonElement>("[data-palette-select]").forEach((cell) => {
+      cell.addEventListener("click", () => {
+        const id = cell.dataset.paletteSelect!;
+        activePalette = activePalette?.id === id ? null : { id, name: cell.dataset.paletteName!, hex: JSON.parse(cell.dataset.paletteHex!) };
+        press("[data-palette-select]", activePalette ? cell : null);
+        compose();
+      });
+    });
+  }
+</script>
