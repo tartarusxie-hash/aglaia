@@ -1,33 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import { lp, type Lang } from "../lib/i18n";
+import PricingSection from "../components/PricingSection.astro";
+import type { Lang } from "../lib/i18n";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const en = lang === "en";
-const plans = [
-  {
-    key: "free", name: "Free", price: "$0", unit: en ? "forever" : "永久免费",
-    lines: en
-      ? ["5 credits on sign-up", "One full website preview", "Recipe MCP, public and read-only", "Download unlocks after first purchase"]
-      : ["注册即得 5 credits", "一次完整新站预览", "配方 MCP 公开只读", "首次付费后解锁下载"],
-    cta: en ? "Create free account" : "免费注册", href: lp(lang, "/account") + "?tab=register", plan: "",
-  },
-  {
-    key: "starter", name: "Starter", price: "$12", unit: en ? "one-time" : "一次性",
-    lines: en
-      ? ["10 credits", "Valid 12 months", "Repeatable purchase", "Permanent download rights", "MCP workspace tools included"]
-      : ["10 credits", "12 个月有效", "可重复购买", "付费版本永久下载", "含 MCP 工作台工具"],
-    cta: en ? "Buy Starter" : "购买 Starter", href: "", plan: "starter",
-  },
-  {
-    key: "pro", name: "Pro", price: "$19", unit: en ? "/ month · $190 / year" : "/ 月 · $190 / 年",
-    lines: en
-      ? ["30 credits every month", "Annual plan still grants monthly", "Rollover one cycle, cap 60", "Permanent download rights", "MCP workspace tools included"]
-      : ["每月 30 credits", "年付也按月发放", "结转一个周期，上限 60", "付费版本永久下载", "含 MCP 工作台工具"],
-    cta: en ? "Buy Pro monthly" : "购买 Pro 月付", href: "", plan: "pro_monthly",
-    ctaAlt: en ? "Buy Pro yearly" : "购买 Pro 年付", planAlt: "pro_yearly",
-  },
-];
 ---
 <Base lang={lang} title={en ? "Pricing" : "定价"} description={en ? "Aglaia pricing: free preview, Starter credits, Pro subscription. One credits pool for the web workspace and MCP." : "阿格莱亚定价：免费预览、Starter credits、Pro 订阅。网页工作台与 MCP 共用一个 credits 池。"} current="pricing">
   <div class="table-shell">
@@ -38,74 +15,7 @@ const plans = [
     </header>
 
     <section class="continuous-table" aria-label={en ? "Plans" : "套餐"}>
-      <div class="pricing-grid">
-        {plans.map((plan) => (
-          <div class="pricing-cell">
-            <span class="table-label">{plan.name.toUpperCase()}</span>
-            <p class="pricing-price">{plan.price}<span>{plan.unit}</span></p>
-            <ul class="pricing-lines">
-              {plan.lines.map((line) => <li>{line}</li>)}
-            </ul>
-            <div class="table-actions">
-              {plan.plan
-                ? <button class="table-button" type="button" data-checkout-plan={plan.plan}>{plan.cta}<span aria-hidden="true">→</span></button>
-                : <a class="table-button" href={plan.href}>{plan.cta}<span aria-hidden="true">→</span></a>}
-              {plan.planAlt && <button class="table-button secondary" type="button" data-checkout-plan={plan.planAlt}>{plan.ctaAlt}</button>}
-            </div>
-          </div>
-        ))}
-      </div>
-      <div class="table-row">
-        <div class="table-cell"><span class="table-label">{en ? "REFUNDS" : "退款"}</span><h3>{en ? "Refund policy" : "退款政策"}</h3></div>
-        <div class="table-cell">
-          <p>{en
-            ? "Within 7 days of purchase, unused credits with no downloads are refunded in full. Partially used purchases are refunded in proportion to consumption and unlocked download rights. Statutory rights always prevail. Contact official@aglaia.design with your account email."
-            : "购买后 7 天内，未使用 credits 且未下载的，全额退款。部分使用的，按消耗与已解锁下载权益比例退款。法定权利优先。联系 official@aglaia.design 并附账号邮箱。"}</p>
-          <p id="pricing-status" class="table-status" role="status" aria-live="polite"></p>
-        </div>
-      </div>
+      <PricingSection lang={lang} />
     </section>
   </div>
-  <style>
-    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid #17233d; }
-    .pricing-cell { display: flex; flex-direction: column; padding: 32px; }
-    .pricing-cell + .pricing-cell { border-left: 1px solid #17233d; }
-    .pricing-price { margin: 16px 0 0; font-size: 44px; font-weight: 500; letter-spacing: -.04em; }
-    .pricing-price span { margin-left: 10px; color: #656e7f; font-size: 13px; letter-spacing: 0; }
-    .pricing-lines { margin: 24px 0 0; padding: 0; list-style: none; }
-    .pricing-lines li { padding: 10px 0; border-top: 1px solid #dcd9d1; color: #465168; font-size: 14px; }
-    .pricing-cell .table-actions { margin-top: auto; padding-top: 28px; }
-    .pricing-cell .table-button { min-height: 46px; }
-    @media (max-width: 760px) {
-      .pricing-grid { grid-template-columns: 1fr; }
-      .pricing-cell { padding: 26px 22px; }
-      .pricing-cell + .pricing-cell { border-top: 1px solid #17233d; border-left: 0; }
-    }
-  </style>
-  <script>
-    import { ApiError, apiRequest } from "../lib/account-client";
-    const en = document.documentElement.lang === "en";
-    const status = document.getElementById("pricing-status")!;
-    document.querySelectorAll<HTMLButtonElement>("[data-checkout-plan]").forEach((button) => {
-      button.addEventListener("click", async () => {
-        button.disabled = true;
-        status.textContent = en ? "Opening secure checkout…" : "正在打开安全结账…";
-        try {
-          const data = await apiRequest<{ checkout_url: string }>("/api/billing/checkout", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ plan: button.dataset.checkoutPlan, lang: en ? "en" : "zh" }),
-          });
-          location.href = data.checkout_url;
-        } catch (error) {
-          button.disabled = false;
-          if (error instanceof ApiError && error.status === 401) {
-            location.href = en ? "/en/account/?tab=login" : "/account/?tab=login";
-            return;
-          }
-          status.textContent = en ? "Checkout is unavailable right now. Please try again later." : "结账暂不可用，请稍后再试。";
-        }
-      });
-    });
-  </script>
 </Base>
