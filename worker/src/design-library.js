@@ -11,16 +11,46 @@ const paletteById = new Map(PALETTE_LIBRARY.map((palette) => [palette.id, palett
 export const libraryStyle = (id) => styleById.get(String(id || "")) || null;
 export const libraryPalette = (id) => paletteById.get(String(id || "")) || null;
 
-// 解析用户偏好 { style_id, palette_id }；任一给了但不在库里返回 { error }。
+// 自选配色：五角色 hex（bg/text/muted/accent/border），与库配色同一硬约束机制。
+const CUSTOM_ROLES = [["bg", "background"], ["text", "text"], ["muted", "muted"], ["accent", "accent"], ["border", "border"]];
+
+export function normalizeHex(value) {
+  if (typeof value !== "string") return null;
+  const match = value.trim().toLowerCase().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);
+  if (!match) return null;
+  const hex = match[1].length === 3 ? [...match[1]].map((char) => char + char).join("") : match[1];
+  return `#${hex}`;
+}
+
+// 解析自选配色；任一角色缺失/非法返回 null（调用方报错，不静默降级）。
+export function resolveCustomPalette(custom) {
+  if (!custom || typeof custom !== "object" || Array.isArray(custom)) return null;
+  const palette = { id: "custom", name_zh: "自选配色", name_en: "Custom palette", custom: true };
+  const normalized = {};
+  for (const [key, field] of CUSTOM_ROLES) {
+    const hex = normalizeHex(custom[key] ?? (key === "bg" ? custom.background : undefined));
+    if (!hex) return null;
+    palette[field] = hex;
+    normalized[key] = hex;
+  }
+  palette.custom_palette = normalized;
+  return palette;
+}
+
+// 解析用户偏好 { style_id, palette_id | custom_palette }；给了但无效返回 { error }。
+// palette_id 与 custom_palette 互斥，同时给出报错。
 export function resolvePreferences(preferences) {
   if (!preferences || typeof preferences !== "object" || Array.isArray(preferences)) return null;
   const styleId = typeof preferences.style_id === "string" ? preferences.style_id : "";
   const paletteId = typeof preferences.palette_id === "string" ? preferences.palette_id : "";
-  if (!styleId && !paletteId) return null;
+  const hasCustom = preferences.custom_palette !== undefined && preferences.custom_palette !== null;
+  if (!styleId && !paletteId && !hasCustom) return null;
+  if (paletteId && hasCustom) return { error: "custom_palette_conflict" };
   const style = styleId ? libraryStyle(styleId) : null;
-  const palette = paletteId ? libraryPalette(paletteId) : null;
+  const palette = paletteId ? libraryPalette(paletteId) : (hasCustom ? resolveCustomPalette(preferences.custom_palette) : null);
   if (styleId && !style) return { error: "style_id" };
   if (paletteId && !palette) return { error: "palette_id" };
+  if (hasCustom && !palette) return { error: "custom_palette" };
   return { style, palette };
 }
 
@@ -39,12 +69,13 @@ export function applyPreferences(input, resolved) {
       background: palette.background, text: palette.text, muted: palette.muted,
       accent: palette.accent, border: palette.border,
     };
-    input.palette_id = palette.id;
+    if (palette.custom) delete input.palette_id;
+    else input.palette_id = palette.id;
     input.color = palette.accent;
   }
   input.preferences = {
     ...(style ? { style_id: style.id } : {}),
-    ...(palette ? { palette_id: palette.id } : {}),
+    ...(palette ? (palette.custom ? { custom_palette: palette.custom_palette } : { palette_id: palette.id }) : {}),
   };
   return input;
 }

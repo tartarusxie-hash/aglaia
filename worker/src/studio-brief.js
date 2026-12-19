@@ -3,7 +3,7 @@ import { clean, requestModel, resolvedSettings } from "./llm.js";
 import { recordModelUsage } from "./model-usage.js";
 import { candidateRecipeLines, matchRecipes, representativeOf } from "./recipe-library.js";
 import { normalizePages } from "./site-files.js";
-import { applyPreferences, paletteForDirection, resolvePreferences } from "./design-library.js";
+import { resolvePreferences } from "./design-library.js";
 
 function parseJson(content) {
   const text = String(content || "").trim();
@@ -33,7 +33,9 @@ export async function createDesignBrief(env, input, context = {}) {
 用户描述：${description}
 ${industryHint ? `用户已选行业：${industryHint}（brief.industry 以此为准）` : ""}
 ${preferences?.style ? `硬约束：用户已选定风格「${preferences.style.zh}」（${preferences.style.id}，代表站 ${preferences.style.representative.site}），三个方向的 style 必须全部为 ${preferences.style.id}，不得改选。` : ""}
-${preferences?.palette ? `硬约束：用户已选定配色「${preferences.palette.name_zh}」（${preferences.palette.id}，背景 ${preferences.palette.background}、强调 ${preferences.palette.accent}），三个方向的 palette_id 必须全部为 ${preferences.palette.id}，不得改选。` : ""}
+${preferences?.palette ? (preferences.palette.custom
+  ? `硬约束：用户已自选配色（背景 ${preferences.palette.background}、文字 ${preferences.palette.text}、次要 ${preferences.palette.muted}、强调 ${preferences.palette.accent}、边框 ${preferences.palette.border}），三个方向必须全部采用这套自选配色，palette_id 填 "custom"，不得改选。`
+  : `硬约束：用户已选定配色「${preferences.palette.name_zh}」（${preferences.palette.id}，背景 ${preferences.palette.background}、强调 ${preferences.palette.accent}），三个方向的 palette_id 必须全部为 ${preferences.palette.id}，不得改选。`) : ""}
 ${catalogPrompt()}
 配方库候选（306 站设计配方中与需求最接近的，方向应借其设计语言；站名只作来源标注，不得复制其文案/logo/资产）：
 ${candidateRecipeLines(`${industryHint} ${description}`).join("\n")}
@@ -74,7 +76,7 @@ pages 为多页站页面计划：首页 index.html 必含，其余按行业与�
     if (!preferences?.style && !styleAllowed(direction.style)) throw new Error("brief_invalid");
     if (!preferences?.palette && !PALETTES[direction.palette_id]) throw new Error("brief_invalid");
     const palette = preferences?.palette
-      ? paletteForDirection(preferences.palette.id)
+      ? { name: preferences.palette.name_zh, background: preferences.palette.background, text: preferences.palette.text, muted: preferences.palette.muted, accent: preferences.palette.accent, border: preferences.palette.border }
       : { ...PALETTES[direction.palette_id] };
     if (!validPalette(palette)) throw new Error("brief_invalid");
     const name = bounded(direction.name, 60);

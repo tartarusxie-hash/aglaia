@@ -1,7 +1,7 @@
 ---
 import type { Lang } from "../lib/i18n";
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; instance?: "simple" | "expert" }
+const { lang, instance = "expert" } = Astro.props;
 const en = lang === "en";
 
 
@@ -17,7 +17,7 @@ const FIELDS = [
 
 const TEMPLATES = [
   {
-    id: "cafe", zh: "咖啡馆 / 茶饮", en: "Café / tea house",
+    id: "cafe", industry: "餐饮", zh: "咖啡馆 / 茶饮", en: "Café / tea house",
     descZh: "菜单、空间照片与到店信息", descEn: "Menu, space photos and visit info",
     valuesZh: { name: "山外山咖啡", city: "杭州", audience: "附近上班族与周末探店的人", offering: "手冲咖啡与自制甜点", price: "人均 35–55 元", action: "查看菜单并预约座位", extra: "店里有临窗座位和一面豆单墙，希望突出安静、适合久坐的氛围。" },
     valuesEn: { name: "Shanwai Coffee", city: "Hangzhou", audience: "nearby office workers and weekend visitors", offering: "pour-over coffee and house-made desserts", price: "$6–10 per person", action: "view the menu and book a seat", extra: "Window seats and a bean-menu wall; emphasise a quiet, linger-friendly mood." },
@@ -25,7 +25,7 @@ const TEMPLATES = [
     sentenceEn: "I run a café called {name} in {city}, mainly for {audience}. We focus on {offering}, priced at {price}. The website should show the menu, photos of the space, opening hours and address, and encourage visitors to {action}. {extra}",
   },
   {
-    id: "restaurant", zh: "餐厅", en: "Restaurant",
+    id: "restaurant", industry: "餐饮", zh: "餐厅", en: "Restaurant",
     descZh: "招牌菜、订位与团购入口", descEn: "Signature dishes, booking and offers",
     valuesZh: { name: "巷子口小馆", city: "成都", audience: "周边家庭与朋友聚餐", offering: "川味家常菜与招牌毛血旺", price: "人均 60–90 元", action: "在线订位或电话预订", extra: "有包间可坐 10 人，周末建议提前订位。" },
     valuesEn: { name: "Alley Kitchen", city: "Chengdu", audience: "local families and groups of friends", offering: "Sichuan home cooking and a signature spicy hotpot", price: "$12–18 per person", action: "book a table online or by phone", extra: "Private room seats 10; weekend booking recommended." },
@@ -33,7 +33,7 @@ const TEMPLATES = [
     sentenceEn: "I run a restaurant called {name} in {city}, mainly for {audience}. We focus on {offering}, priced at {price}. The website should show signature dishes, the menu, photos and address, and encourage visitors to {action}. {extra}",
   },
   {
-    id: "studio", zh: "设计工作室", en: "Design studio",
+    id: "studio", industry: "创意工作室", zh: "设计工作室", en: "Design studio",
     descZh: "作品、服务范围与合作咨询", descEn: "Work, services and enquiries",
     valuesZh: { name: "白鹭设计", city: "深圳", audience: "中小品牌与创业团队", offering: "品牌视觉与网站设计", price: "项目制，3 万元起", action: "提交合作咨询", extra: "希望作品以大图呈现，突出案例前后的对比。" },
     valuesEn: { name: "Egret Design", city: "Shenzhen", audience: "small brands and startup teams", offering: "brand identity and website design", price: "project-based, from $5,000", action: "send a project enquiry", extra: "Show work in large imagery with before/after case contrasts." },
@@ -41,7 +41,7 @@ const TEMPLATES = [
     sentenceEn: "I run a design studio called {name} in {city}, mainly for {audience}. We focus on {offering}, priced {price}. The website should show selected work, services and process, and encourage visitors to {action}. {extra}",
   },
   {
-    id: "product", zh: "产品落地页", en: "Product landing page",
+    id: "product", industry: "消费硬件/电商", zh: "产品落地页", en: "Product landing page",
     descZh: "卖点、规格与购买入口", descEn: "Selling points, specs and buy action",
     valuesZh: { name: "轻衡保温杯", city: "全国线上销售", audience: "通勤与户外人群", offering: "316 不锈钢长效保温杯", price: "199 元，首发价 159 元", action: "立即购买或加入购物车", extra: "突出 24 小时保温实测与三种配色。" },
     valuesEn: { name: "Lightweight Flask", city: "online, nationwide", audience: "commuters and outdoor users", offering: "a 316 stainless long-retention flask", price: "$39, launch price $29", action: "buy now or add to cart", extra: "Highlight the 24-hour retention test and three colours." },
@@ -49,7 +49,7 @@ const TEMPLATES = [
     sentenceEn: "I sell a product called {name} ({city}), mainly for {audience}. It is {offering}, priced at {price}. The landing page should explain key selling points, use cases, specifications and warranty, and encourage visitors to {action}. {extra}",
   },
   {
-    id: "portfolio", zh: "个人主页 / 作品集", en: "Personal site / portfolio",
+    id: "portfolio", industry: "创意作品集/3D", zh: "个人主页 / 作品集", en: "Personal site / portfolio",
     descZh: "介绍、作品与联系方式", descEn: "Intro, work and contact",
     valuesZh: { name: "林小满", city: "上海", audience: "潜在雇主与合作方", offering: "插画与视觉设计作品", price: "接受委托，档期需提前预约", action: "通过邮件联系我", extra: "希望页面简洁，作品网格排布，附简历下载。" },
     valuesEn: { name: "Xiaoman Lin", city: "Shanghai", audience: "potential employers and collaborators", offering: "illustration and visual design work", price: "commissions open, book ahead", action: "contact me by email", extra: "Keep it clean: a work grid plus a résumé download." },
@@ -57,7 +57,7 @@ const TEMPLATES = [
     sentenceEn: "This is my personal site. I am {name}, based in {city}, speaking to {audience}. I show {offering}; {price}. The site needs an intro, selected work and contact details, and should encourage visitors to {action}. {extra}",
   },
   {
-    id: "local-service", zh: "本地服务", en: "Local service",
+    id: "local-service", industry: "家居/生活方式", zh: "本地服务", en: "Local service",
     descZh: "美容 / 健身 / 维修等到店服务", descEn: "Beauty, fitness, repairs and more",
     valuesZh: { name: "青禾瑜伽", city: "广州天河", audience: "25–40 岁女性上班族", offering: "小班瑜伽与一对一私教", price: "月卡 699 元，私教 300 元/节", action: "预约免费体验课", extra: "门店在地铁口旁，提供淋浴与储物柜。" },
     valuesEn: { name: "Qinghe Yoga", city: "Tianhe, Guangzhou", audience: "working women aged 25–40", offering: "small-group yoga and private coaching", price: "$99/month, private sessions $45", action: "book a free trial class", extra: "Next to the metro entrance; showers and lockers provided." },
@@ -65,7 +65,7 @@ const TEMPLATES = [
     sentenceEn: "I run {name} in {city}, mainly for {audience}. We offer {offering}, priced at {price}. The website should show services, a price list, photos and address, and encourage visitors to {action}. {extra}",
   },
   {
-    id: "shop", zh: "电商小店", en: "Small online shop",
+    id: "shop", industry: "电商平台", zh: "电商小店", en: "Small online shop",
     descZh: "商品陈列、故事与下单引导", descEn: "Products, story and ordering",
     valuesZh: { name: "半亩田手作", city: "线上小店", audience: "喜欢手作与礼物的年轻人", offering: "手工陶器与香薰蜡烛", price: "单品 59–299 元", action: "选购商品并下单", extra: "每件都是小批量制作，希望讲清制作过程与发货时间。" },
     valuesEn: { name: "Half-Acre Handmade", city: "online shop", audience: "young buyers who love handmade gifts", offering: "handmade ceramics and scented candles", price: "$12–59 per item", action: "browse products and place an order", extra: "Small-batch made; explain the process and shipping times." },
@@ -73,7 +73,7 @@ const TEMPLATES = [
     sentenceEn: "I run a small shop called {name} ({city}), mainly for {audience}. We sell {offering}, priced at {price}. The website should display products, tell the brand story, explain ordering, and encourage visitors to {action}. {extra}",
   },
   {
-    id: "course", zh: "活动 / 课程页", en: "Event / course page",
+    id: "course", industry: "教育", zh: "活动 / 课程页", en: "Event / course page",
     descZh: "日程、讲师与报名入口", descEn: "Schedule, speakers and sign-up",
     valuesZh: { name: "城市摄影周末营", city: "北京", audience: "摄影爱好者与新手", offering: "两天实拍课程与作品点评", price: "早鸟价 899 元，限 30 人", action: "填写报名表并缴费", extra: "包含器材借用与结营影展。" },
     valuesEn: { name: "City Photo Weekend", city: "Beijing", audience: "photography hobbyists and beginners", offering: "a two-day shooting course with portfolio reviews", price: "early bird $129, 30 seats", action: "fill in the sign-up form and pay", extra: "Gear lending and a closing exhibition included." },
@@ -83,14 +83,15 @@ const TEMPLATES = [
 ];
 const templateData = TEMPLATES.map((t) => ({
   id: t.id,
+  industry: t.industry,
   values: en ? t.valuesEn : t.valuesZh,
   sentence: en ? t.sentenceEn : t.sentenceZh,
 }));
 ---
-<section class="brief-templates" data-brief-templates aria-labelledby="brief-templates-heading">
+<section class="brief-templates" data-brief-templates={instance} aria-labelledby={`brief-templates-heading-${instance}`}>
   <div class="templates-heading">
     <span class="table-label">TEMPLATES / {en ? "FILL IN THE BLANKS (OPTIONAL)" : "模板填空（可选）"}</span>
-    <h3 id="brief-templates-heading">{en ? "Not sure what to write? Pick a template and fill in the blanks." : "不知道怎么写？选一套模板，改几个空就行。"}</h3>
+    <h3 id={`brief-templates-heading-${instance}`}>{en ? "Not sure what to write? Pick a template and fill in the blanks." : "不知道怎么写？选一套模板，改几个空就行。"}</h3>
     <p>{en ? "Fields come pre-filled with examples — change them to your real details and the brief below updates instantly. You can still edit the brief text directly; editing it does not write back to the fields." : "字段已预填示例，改成你的真实信息，下方简报会实时拼好。简报文本也可以直接改；改文本不会回写到字段。"}</p>
   </div>
   <div class="tpl-grid" role="group" aria-label={en ? "Brief templates" : "简报模板"}>
@@ -106,8 +107,8 @@ const templateData = TEMPLATES.map((t) => ({
     <div class="tpl-fields">
       {FIELDS.map((field) => (
         <div class="table-field tpl-field">
-          <label for={`tpl-${field.key}`}>{en ? field.en : field.zh}</label>
-          <input id={`tpl-${field.key}`} type="text" data-template-field={field.key} maxlength={field.key === "extra" ? 500 : 120} autocomplete="off" />
+          <label for={`tpl-${instance}-${field.key}`}>{en ? field.en : field.zh}</label>
+          <input id={`tpl-${instance}-${field.key}`} type="text" data-template-field={field.key} maxlength={field.key === "extra" ? 500 : 120} autocomplete="off" />
         </div>
       ))}
       <div class="table-field tpl-field tpl-clear-cell">
@@ -116,7 +117,7 @@ const templateData = TEMPLATES.map((t) => ({
     </div>
   </div>
 </section>
-<script type="application/json" data-template-data set:html={JSON.stringify(templateData)}></script>
+<script type="application/json" data-template-data={instance} set:html={JSON.stringify(templateData)}></script>
 <style>
   .brief-templates { grid-column: 1 / -1; border-bottom: 1px solid #17233d; }
   .templates-heading { padding: 28px 32px; border-bottom: 1px solid #17233d; }
@@ -156,59 +157,74 @@ const templateData = TEMPLATES.map((t) => ({
 </style>
 <script>
   const en = document.documentElement.lang === "en";
-  const root = document.querySelector<HTMLElement>("[data-brief-templates]");
-  const description = document.getElementById("gen-description") as HTMLTextAreaElement | null;
-  const brand = document.getElementById("gen-brand") as HTMLInputElement | null;
-  if (root && description) {
-    const templates = JSON.parse(document.querySelector("[data-template-data]")?.textContent || "[]") as Array<{ id: string; values: Record<string, string>; sentence: string }>;
+  const descriptions = ["simple-description", "gen-description"]
+    .map((id) => document.getElementById(id) as HTMLTextAreaElement | null).filter(Boolean) as HTMLTextAreaElement[];
+  const brands = ["simple-brand", "gen-brand"]
+    .map((id) => document.getElementById(id) as HTMLInputElement | null).filter(Boolean) as HTMLInputElement[];
+  const industrySelect = document.getElementById("simple-industry") as HTMLSelectElement | null;
+  // 两模式描述/品牌互同步：改一处，另一处跟上（赋值不触发 input，无回环）。
+  const mirror = (fields: (HTMLInputElement | HTMLTextAreaElement)[]) => {
+    fields.forEach((field) => field.addEventListener("input", () => {
+      fields.forEach((other) => { if (other !== field && other.value !== field.value) other.value = field.value; });
+    }));
+  };
+  mirror(descriptions); mirror(brands);
+
+  document.querySelectorAll<HTMLElement>("[data-brief-templates]").forEach((root) => {
+    const instance = root.dataset.briefTemplates || "expert";
+    const templates = JSON.parse(document.querySelector("[data-template-data]")?.textContent || "[]") as Array<{ id: string; industry?: string; values: Record<string, string>; sentence: string }>;
     const fill = root.querySelector<HTMLElement>("[data-template-fill]")!;
     const fieldInputs = [...root.querySelectorAll<HTMLInputElement>("[data-template-field]")];
     let activeTemplate: (typeof templates)[number] | null = null;
 
+    const fieldValues = () => Object.fromEntries(fieldInputs.map((input) => [input.dataset.templateField!, input.value.trim()]));
     const compose = () => {
-      let base: string;
+      const values = fieldValues();
       if (activeTemplate) {
-        const values = Object.fromEntries(fieldInputs.map((input) => [input.dataset.templateField!, input.value.trim()]));
-        base = activeTemplate.sentence.replace(/\{(\w+)\}/g, (_, key) => values[key] || (en ? "(to fill in)" : "（待填写）"));
-        if (brand && values.name) { brand.value = values.name; brand.dispatchEvent(new Event("input", { bubbles: true })); }
-      } else {
-        base = description.value;
+        const base = activeTemplate.sentence.replace(/\{(\w+)\}/g, (_, key) => values[key] || (en ? "(to fill in)" : "（待填写）"));
+        descriptions.forEach((field) => { field.value = base.slice(0, 4000); });
+        if (values.name) brands.forEach((field) => { field.value = values.name; });
+        if (industrySelect && activeTemplate.industry && [...industrySelect.options].some((option) => option.value === activeTemplate!.industry)) {
+          industrySelect.value = activeTemplate.industry;
+        }
       }
-      description.value = base.slice(0, 4000);
-      description.dispatchEvent(new Event("input", { bubbles: true }));
-      const values = Object.fromEntries(fieldInputs.map((input) => [input.dataset.templateField!, input.value.trim()]));
-      document.dispatchEvent(new CustomEvent("aglaia:template-change", { detail: { id: activeTemplate?.id || null, values } }));
+      descriptions[0]?.dispatchEvent(new Event("input", { bubbles: true }));
+      document.dispatchEvent(new CustomEvent("aglaia:template-change", { detail: { id: activeTemplate?.id || null, values, source: instance } }));
     };
-    const press = (selector: string, active: HTMLElement | null) => {
-      root.querySelectorAll<HTMLElement>(selector).forEach((cell) => cell.setAttribute("aria-pressed", String(cell === active)));
+    const press = (active: HTMLElement | null) => {
+      root.querySelectorAll<HTMLElement>("[data-template-select]").forEach((cell) => cell.setAttribute("aria-pressed", String(cell === active)));
+    };
+    const applyTemplate = (template: (typeof templates)[number] | null, values?: Record<string, string>) => {
+      activeTemplate = template;
+      if (template) {
+        for (const input of fieldInputs) input.value = values?.[input.dataset.templateField!] ?? template.values[input.dataset.templateField!] ?? "";
+        fill.hidden = false;
+        press(root.querySelector(`[data-template-select="${template.id}"]`));
+      } else { fill.hidden = true; press(null); }
     };
     root.querySelectorAll<HTMLButtonElement>("[data-template-select]").forEach((cell) => {
       cell.addEventListener("click", () => {
         const template = templates.find((item) => item.id === cell.dataset.templateSelect) || null;
-        if (activeTemplate?.id === template?.id) { activeTemplate = null; fill.hidden = true; press("[data-template-select]", null); }
-        else {
-          activeTemplate = template;
-          for (const input of fieldInputs) input.value = template?.values[input.dataset.templateField!] || "";
-          fill.hidden = false;
-          press("[data-template-select]", cell);
-        }
+        applyTemplate(activeTemplate?.id === template?.id ? null : template);
         compose();
       });
     });
     fieldInputs.forEach((input) => input.addEventListener("input", compose));
+    // 两模式模板状态互同步：另一实例的选择/填空镜像到本实例（不重复 dispatch）。
+    document.addEventListener("aglaia:template-change", (event) => {
+      const detail = (event as CustomEvent<{ id: string | null; values?: Record<string, string>; source?: string }>).detail;
+      if (detail.source === instance) return;
+      const template = templates.find((item) => item.id === detail.id) || null;
+      if (template?.id !== activeTemplate?.id || template) applyTemplate(template, detail.values);
+    });
     document.addEventListener("aglaia:template-restore", (event) => {
       const detail = (event as CustomEvent<{ id: string | null; values?: Record<string, string> }>).detail;
-      const template = templates.find((item) => item.id === detail.id) || null;
-      activeTemplate = template;
-      if (template) {
-        for (const input of fieldInputs) input.value = detail.values?.[input.dataset.templateField!] ?? template.values[input.dataset.templateField!] ?? "";
-        fill.hidden = false;
-        press("[data-template-select]", root.querySelector(`[data-template-select="${template.id}"]`));
-      } else { fill.hidden = true; press("[data-template-select]", null); }
+      applyTemplate(templates.find((item) => item.id === detail.id) || null, detail.values);
     });
     root.querySelector("[data-template-clear]")?.addEventListener("click", () => {
-      activeTemplate = null; fill.hidden = true; press("[data-template-select]", null);
-      description.value = ""; compose();
+      applyTemplate(null);
+      descriptions.forEach((field) => { field.value = ""; });
+      compose();
     });
-  }
+  });
 </script>

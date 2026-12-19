@@ -30,7 +30,7 @@ const steps = en
     <div class="mode-switch" role="group" aria-label={en ? "Workspace mode" : "工作台模式"}>
       <button type="button" data-mode-select="simple" aria-pressed="true">
         <strong>{en ? "Simple mode" : "简易模式"}</strong>
-        <span>{en ? "Pick an industry, describe your idea — Aglaia matches styles and palettes for you." : "选行业、说想法，阿格莱亚从收录库匹配风格与配色方案给你选。"}</span>
+        <span>{en ? "Pick a template, fill in the blanks — Aglaia matches styles and palettes for you." : "选模板、填几个空，阿格莱亚从收录库匹配风格与配色方案给你选。"}</span>
       </button>
       <button type="button" data-mode-select="expert" aria-pressed="false">
         <strong>{en ? "Expert mode" : "专家模式"}</strong>
@@ -49,6 +49,9 @@ const steps = en
           <label for="simple-brand">02 / {en ? "Brand name" : "品牌名"}</label>
           <input id="simple-brand" name="brand" type="text" maxlength="80" autocomplete="organization" placeholder={en ? "Your brand" : "输入你的品牌名"} />
         </div>
+      </div>
+      <BriefTemplates lang={lang} instance="simple" />
+      <div class="simple-fields">
         <div class="table-field full">
           <label for="simple-description">03 / {en ? "Describe your idea" : "描述你的想法"}</label>
           <textarea id="simple-description" name="description" maxlength="4000" placeholder={en ? "Describe your business, audience and website goal in your own words. You do not need to know design terminology or colours." : "用自己的话介绍你的业务、面向谁、网站用来做什么。不需要懂设计风格，也不用先想配色。"}></textarea>
@@ -130,7 +133,7 @@ const steps = en
             </select>
           </div>
         </div>
-        <BriefTemplates lang={lang} />
+        <BriefTemplates lang={lang} instance="expert" />
         <div class="simple-fields">
           <div class="table-field full">
             <label for="gen-description">{en ? "Brief (composed from the template, editable)" : "简报（由模板拼好，可直接改）"}</label>
@@ -456,13 +459,13 @@ const steps = en
         language: fieldValue("expert-language") || (en ? "English" : "中文"),
         style: selectedStyle?.id || "", color: selectedPalette?.accent || "#5e6ad2",
         palette: selectedPalette ? { name: selectedPalette.name_zh, background: selectedPalette.background, text: selectedPalette.text, muted: selectedPalette.muted, accent: selectedPalette.accent, border: selectedPalette.border } : undefined,
-        palette_id: selectedPalette?.id,
+        palette_id: selectedPalette && !selectedPalette.custom ? selectedPalette.id : undefined,
         need: description, content: fieldValue("expert-content"), asset_ids: assetIds,
         page_count: Number(pageCountSelect.value) || 4, pages: briefPages,
         recipe_entry: selectedStyle?.representative?.entry,
         preferences: {
           ...(selectedStyle ? { style_id: selectedStyle.id } : {}),
-          ...(selectedPalette ? { palette_id: selectedPalette.id } : {}),
+          ...(selectedPalette ? (selectedPalette.custom ? { custom_palette: selectedPalette.custom_palette } : { palette_id: selectedPalette.id }) : {}),
         },
         mode, template_id: templateId || undefined, template_values: templateValues,
       } as StudioInput;
@@ -478,7 +481,7 @@ const steps = en
       content: fieldValue("brief-content"), asset_ids: assetIds,
       page_count: Number(pageCountSelect.value) || 4, pages: briefPages,
       recipe_entry: currentDirection?.recipe_entry || undefined,
-      mode,
+      mode, template_id: templateId || undefined, template_values: templateValues,
     } as StudioInput;
   }
   function updateDirectionSummary() {
@@ -572,12 +575,12 @@ const steps = en
     templateId = input.template_id || null; templateValues = input.template_values || {};
     document.dispatchEvent(new CustomEvent("aglaia:template-restore", { detail: { id: templateId, values: templateValues } }));
     const preferences = input.preferences || {};
-    document.dispatchEvent(new CustomEvent("aglaia:library-restore", { detail: { style_id: preferences.style_id || null, palette_id: preferences.palette_id || null } }));
+    document.dispatchEvent(new CustomEvent("aglaia:library-restore", { detail: { style_id: preferences.style_id || null, palette_id: preferences.palette_id || null, custom_palette: preferences.custom_palette || null } }));
     if (draft.direction && "id" in draft.direction && draft.direction.id) {
       currentDirection = draft.direction as DesignDirection; directions = [currentDirection]; recommendedId = "";
       smartBrief.hidden = false; renderDirections();
       setMode("simple");
-    } else if (input.mode === "expert" || preferences.style_id || preferences.palette_id || input.template_id) {
+    } else if (input.mode === "expert" || preferences.style_id || preferences.palette_id || preferences.custom_palette) {
       currentDirection = null; directions = []; smartBrief.hidden = true;
       setMode("expert");
     } else {

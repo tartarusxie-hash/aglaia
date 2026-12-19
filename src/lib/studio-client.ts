@@ -25,7 +25,7 @@ export type StudioInput = {
   page_count?: number;
   pages?: { path: string; title: string; purpose?: string }[];
   recipe_entry?: number;
-  preferences?: { style_id?: string; palette_id?: string };
+  preferences?: { style_id?: string; palette_id?: string; custom_palette?: { bg: string; text: string; muted: string; accent: string; border: string } };
   mode?: "simple" | "expert";
   template_id?: string;
   template_values?: Record<string, string>;

@@ -39,7 +39,7 @@ export function generationPrompt(input, assetPrompt = "") {
 ${assetPrompt}
 ${input.preferences ? `## 用户选定硬约束（不得改选）
 ${input.preferences.style_id ? `- 风格必须为「${input.style_name || input.style}」（${input.style}），按主配方设计语言落地。` : ""}
-${input.preferences.palette_id ? `- 配色必须精确使用所选调色板：背景 ${input.palette?.background}、文字 ${input.palette?.text}、次要 ${input.palette?.muted}、强调 ${input.palette?.accent}、边框 ${input.palette?.border}。CSS 变量中必须出现这些 hex 值，不得替换为近似色。` : ""}` : ""}
+${input.preferences.palette_id || input.preferences.custom_palette ? `- 配色必须精确使用${input.preferences.custom_palette ? "用户自选配色" : "所选调色板"}：背景 ${input.palette?.background}、文字 ${input.palette?.text}、次要 ${input.palette?.muted}、强调 ${input.palette?.accent}、边框 ${input.palette?.border}。CSS 变量中必须出现这些 hex 值，不得替换为近似色。` : ""}` : ""}
 ${recipePromptBlock(primary, supporting)}
 ${fileProtocol(pages)}
 要求：
@@ -121,7 +121,7 @@ export async function executeGeneration(env, generationId) {
     let files = parseSiteFiles(result.content);
     let issues = validateSiteFiles(files, plannedPages);
     const paletteIssue = (candidate) => {
-      if (!input.preferences?.palette_id || !input.palette?.accent) return null;
+      if (!(input.preferences?.palette_id || input.preferences?.custom_palette) || !input.palette?.accent) return null;
       const joined = Object.values(candidate).join("\n").toLowerCase();
       return joined.includes(String(input.palette.accent).toLowerCase()) && joined.includes(String(input.palette.background).toLowerCase())
         ? null : "未使用用户选定配色 hex（硬约束）";

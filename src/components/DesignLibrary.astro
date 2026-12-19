@@ -1,5 +1,12 @@
 ---
 import { STYLE_LIBRARY, PALETTE_LIBRARY } from "../../worker/src/design-library-data.js";
+const customRoles = [
+  { key: "bg", field: "background", zh: "背景", en: "Background" },
+  { key: "text", field: "text", zh: "文字", en: "Text" },
+  { key: "muted", field: "muted", zh: "次要文字", en: "Muted text" },
+  { key: "accent", field: "accent", zh: "强调", en: "Accent" },
+  { key: "border", field: "border", zh: "边框", en: "Border" },
+];
 import type { Lang } from "../lib/i18n";
 interface Props { lang: Lang; kind: "style" | "palette" }
 const { lang, kind } = Astro.props;
@@ -43,6 +50,37 @@ const hueFilters = [
     <p class="library-count" data-library-count aria-live="polite"></p>
   </div>
   <div class="library-grid" data-library-grid role="group" aria-label={isStyle ? (en ? "Style library" : "风格库") : (en ? "Palette library" : "配色库")}></div>
+  {!isStyle && (
+    <section class="custom-palette" data-custom-palette aria-labelledby="custom-palette-heading">
+      <div class="custom-heading">
+        <span class="table-label">CUSTOM / {en ? "YOUR OWN PALETTE" : "自选配色"}</span>
+        <h3 id="custom-palette-heading">{en ? "Or mix your own five colours." : "或者自己调一套五色配色。"}</h3>
+        <p>{en ? "Starts from your selected palette (or warm paper). Applied exactly as a hard constraint, same as library palettes." : "从当前选中配色（或自然暖纸）改起，与库配色一样作为生成硬约束精确采用。"}</p>
+      </div>
+      <div class="custom-body">
+        <div class="custom-roles">
+          {customRoles.map((role) => (
+            <div class="custom-role">
+              <label for={`custom-${role.key}-hex`}>{en ? role.en : role.zh}</label>
+              <input type="color" data-custom-picker={role.key} aria-label={en ? `${role.en} colour picker` : `${role.zh}取色器`} />
+              <input type="text" id={`custom-${role.key}-hex`} data-custom-hex={role.key} maxlength="7" spellcheck="false" autocomplete="off" aria-label={en ? `${role.en} hex` : `${role.zh} hex 值`} />
+            </div>
+          ))}
+        </div>
+        <div class="custom-preview">
+          <span class="custom-preview-bar" data-custom-bar aria-hidden="true">{customRoles.map(() => <i></i>)}</span>
+          <div class="custom-sample" data-custom-sample>
+            <strong data-custom-sample-title>{en ? "Your headline here" : "你的标题放这里"}</strong>
+            <p data-custom-sample-body>{en ? "Body text in the muted colour, on your background." : "正文用次要文字色，落在你的背景上。"}</p>
+            <span class="custom-sample-button" data-custom-sample-button>{en ? "Accent button" : "强调按钮"}</span>
+          </div>
+          <p class="custom-contrast" data-custom-contrast aria-live="polite"></p>
+          <p class="custom-error" data-custom-error aria-live="polite"></p>
+          <button type="button" class="custom-use" data-custom-use aria-pressed="false">{en ? "Use custom palette" : "使用自选配色"}</button>
+        </div>
+      </div>
+    </section>
+  )}
   <p class="library-summary" data-library-summary aria-live="polite"></p>
 </section>
 <script type="application/json" data-library-data={kind} set:html={JSON.stringify(data)}></script>
@@ -77,6 +115,45 @@ const hueFilters = [
   :global(.library-bar) { display: flex; height: 28px; margin: 0; border: 1px solid #17233d; }
   :global(.library-cell[aria-pressed="true"] .library-bar) { border-color: #fff; }
   :global(.library-bar i) { flex: 1; }
+  .custom-palette { border-top: 1px solid #17233d; }
+  .custom-palette.is-selected { background: #17233d; color: #fff; }
+  .custom-heading { padding: 28px 32px; border-bottom: 1px solid #17233d; }
+  .custom-palette.is-selected .custom-heading { border-bottom-color: #fff; }
+  .custom-heading h3 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.03em; }
+  .custom-heading p { margin: 10px 0 0; color: #586174; font-size: 13px; line-height: 1.7; }
+  .custom-palette.is-selected .custom-heading p { color: #d7d9df; }
+  .custom-body { display: grid; grid-template-columns: 1.15fr .85fr; align-items: stretch; }
+  .custom-roles { display: flex; flex-direction: column; }
+  .custom-role { display: grid; grid-template-columns: 120px 64px 1fr; align-items: center; gap: 16px; flex: 1; padding: 14px 32px; }
+  .custom-role + .custom-role { border-top: 1px solid #17233d; }
+  .custom-palette.is-selected .custom-role + .custom-role { border-top-color: rgba(255,255,255,.35); }
+  .custom-role label { color: #465168; font-size: 13px; font-weight: 500; }
+  .custom-palette.is-selected .custom-role label { color: #d7d9df; }
+  .custom-role input[type="color"] { width: 56px; height: 40px; padding: 0; border: 1px solid #17233d; background: transparent; cursor: pointer; }
+  .custom-palette.is-selected .custom-role input[type="color"] { border-color: #fff; }
+  .custom-role input[type="text"] { min-width: 0; min-height: 40px; padding: 6px 0; border: 0; border-bottom: 1px solid #9b9b96; background: transparent; color: inherit; font: 14px "JetBrains Mono", monospace; }
+  .custom-role input[type="text"]:focus { border-bottom-color: #06786c; outline: 0; }
+  .custom-role input[type="text"][aria-invalid="true"] { border-bottom: 2px solid #b3261e; }
+  .custom-preview { display: flex; flex-direction: column; gap: 16px; padding: 24px 32px; border-left: 1px solid #17233d; }
+  .custom-palette.is-selected .custom-preview { border-left-color: #fff; }
+  .custom-preview-bar { display: flex; height: 32px; margin: 0; border: 1px solid #17233d; }
+  .custom-palette.is-selected .custom-preview-bar { border-color: #fff; }
+  .custom-preview-bar i { flex: 1; }
+  .custom-sample { padding: 22px; border: 1px solid; }
+  .custom-sample strong { display: block; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+  .custom-sample p { margin: 10px 0 16px; font-size: 13px; line-height: 1.7; }
+  .custom-sample-button { display: inline-block; padding: 10px 18px; font-size: 13px; font-weight: 500; }
+  .custom-contrast { margin: 0; color: #465168; font-size: 12px; line-height: 1.7; }
+  .custom-palette.is-selected .custom-contrast { color: #d7d9df; }
+  .custom-contrast .contrast-warn { color: #b3261e; font-weight: 600; }
+  .custom-palette.is-selected .custom-contrast .contrast-warn { color: #ffb4ab; }
+  .custom-error { margin: 0; color: #b3261e; font-size: 12px; font-weight: 600; }
+  .custom-palette.is-selected .custom-error { color: #ffb4ab; }
+  .custom-error:empty { display: none; }
+  .custom-use { margin-top: auto; min-height: 52px; padding: 12px 20px; border: 1px solid #17233d; background: transparent; color: inherit; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .custom-use:hover { background: #eeeae1; color: #17233d; }
+  .custom-palette.is-selected .custom-use { border-color: #fff; background: #fff; color: #17233d; }
+  .custom-use:disabled { opacity: .4; cursor: not-allowed; }
   .library-summary { margin: 0; padding: 18px 32px; border-top: 1px solid #17233d; font-size: 14px; font-weight: 500; }
   @media (max-width: 760px) {
     .library-heading { padding: 24px 22px; }
@@ -89,6 +166,11 @@ const hueFilters = [
     .library-grid { grid-template-columns: 1fr 1fr; }
     :global(.library-cell) { min-height: 118px; padding: 18px; }
     .library-summary { padding: 16px 22px; }
+    .custom-heading { padding: 24px 22px; }
+    .custom-body { grid-template-columns: 1fr; }
+    .custom-role { grid-template-columns: 92px 56px 1fr; gap: 12px; padding: 12px 22px; }
+    .custom-preview { padding: 20px 22px; border-top: 1px solid #17233d; border-left: 0; }
+    .custom-palette.is-selected .custom-preview { border-top-color: #fff; }
   }
 </style>
 <script>
@@ -102,6 +184,23 @@ const hueFilters = [
     let selectedId: string | null = null;
     let query = "";
     let filter = "all";
+    // 自选配色状态（仅配色库）：与库配色互斥选中。
+    const customRoot = root.querySelector<HTMLElement>("[data-custom-palette]");
+    const CUSTOM_KEYS = ["bg", "text", "muted", "accent", "border"] as const;
+    const CUSTOM_FIELDS: Record<string, string> = { bg: "background", text: "text", muted: "muted", accent: "accent", border: "border" };
+    let customActive = false;
+    let customValues: Record<string, string> = {};
+    const normalizeHex = (value: string) => {
+      const match = String(value || "").trim().toLowerCase().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);
+      if (!match) return null;
+      return `#${match[1].length === 3 ? [...match[1]].map((char) => char + char).join("") : match[1]}`;
+    };
+    const customItem = () => ({
+      id: "custom", custom: true, name_zh: "自选配色", name_en: "Custom palette",
+      background: customValues.bg, text: customValues.text, muted: customValues.muted,
+      accent: customValues.accent, border: customValues.border,
+      custom_palette: { ...customValues },
+    });
 
     const cols = () => (matchMedia("(max-width: 760px)").matches ? 2 : 4);
     const hueFamily = (item: any) => {
@@ -120,6 +219,12 @@ const hueFilters = [
       return hueFamily(item) === filter;
     });
     const updateSummary = () => {
+      if (kind === "palette" && customActive) {
+        summary.textContent = en
+          ? `Selected palette: Custom palette · ${customValues.bg} / ${customValues.accent}`
+          : `已选配色：自选配色 · ${customValues.bg} / ${customValues.accent}`;
+        return;
+      }
       const item = items.find((entry) => entry.id === selectedId);
       if (!item) {
         summary.textContent = kind === "style"
@@ -170,6 +275,12 @@ const hueFilters = [
         cell.addEventListener("click", (event) => {
           if ((event.target as HTMLElement).closest("a")) return;
           selectedId = selectedId === item.id ? null : item.id;
+          if (kind === "palette" && selectedId) {
+            // 选库配色取消自选，并把自选区预填为这套配色，方便改起。
+            customActive = false;
+            for (const key of CUSTOM_KEYS) customValues[key] = item[CUSTOM_FIELDS[key]];
+            syncCustomInputs(); renderCustom();
+          }
           render(); updateSummary();
           document.dispatchEvent(new CustomEvent(`aglaia:${kind}-select`, { detail: { id: selectedId, item: selectedId ? item : null } }));
         });
@@ -210,10 +321,124 @@ const hueFilters = [
       });
     });
     document.addEventListener("aglaia:library-restore", (event) => {
-      const detail = (event as CustomEvent<{ style_id?: string | null; palette_id?: string | null }>).detail;
+      const detail = (event as CustomEvent<{ style_id?: string | null; palette_id?: string | null; custom_palette?: Record<string, string> | null }>).detail;
       const id = kind === "style" ? detail.style_id : detail.palette_id;
-      if (id !== undefined) { selectedId = id && items.some((item) => item.id === id) ? id : null; render(); updateSummary(); }
+      if (id !== undefined) { selectedId = id && items.some((item) => item.id === id) ? id : null; }
+      if (kind === "palette" && detail.custom_palette) {
+        const restored: Record<string, string> = {};
+        let valid = true;
+        for (const key of CUSTOM_KEYS) {
+          const hex = normalizeHex(detail.custom_palette[key] || "");
+          if (!hex) { valid = false; break; }
+          restored[key] = hex;
+        }
+        if (valid) {
+          customValues = restored; customActive = true; selectedId = null;
+          syncCustomInputs(); renderCustom();
+          document.dispatchEvent(new CustomEvent("aglaia:palette-select", { detail: { id: "custom", item: customItem() } }));
+        }
+      } else if (kind === "palette" && selectedId) {
+        const item = items.find((entry) => entry.id === selectedId);
+        if (item) for (const key of CUSTOM_KEYS) customValues[key] = item[CUSTOM_FIELDS[key]];
+        customActive = false; syncCustomInputs(); renderCustom();
+      }
+      render(); updateSummary();
     });
+    // ---- 自选配色区 ----
+    const luminance = (hex: string) => {
+      const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    };
+    const contrastRatio = (a: string, b: string) => {
+      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+    function syncCustomInputs() {
+      if (!customRoot) return;
+      for (const key of CUSTOM_KEYS) {
+        const picker = customRoot.querySelector<HTMLInputElement>(`[data-custom-picker="${key}"]`)!;
+        const hexInput = customRoot.querySelector<HTMLInputElement>(`[data-custom-hex="${key}"]`)!;
+        picker.value = customValues[key];
+        hexInput.value = customValues[key];
+        hexInput.removeAttribute("aria-invalid");
+      }
+    }
+    function renderCustom() {
+      if (!customRoot) return;
+      customRoot.classList.toggle("is-selected", customActive);
+      const useButton = customRoot.querySelector<HTMLButtonElement>("[data-custom-use]")!;
+      useButton.setAttribute("aria-pressed", String(customActive));
+      useButton.textContent = customActive
+        ? (en ? "Custom palette selected (click to clear)" : "已选自选配色（点击取消）")
+        : (en ? "Use custom palette" : "使用自选配色");
+      const bar = customRoot.querySelector<HTMLElement>("[data-custom-bar]")!;
+      [...bar.children].forEach((swatch, index) => { (swatch as HTMLElement).style.background = customValues[CUSTOM_KEYS[index]]; });
+      const sample = customRoot.querySelector<HTMLElement>("[data-custom-sample]")!;
+      sample.style.background = customValues.bg;
+      sample.style.borderColor = customValues.border;
+      sample.querySelector<HTMLElement>("[data-custom-sample-title]")!.style.color = customValues.text;
+      sample.querySelector<HTMLElement>("[data-custom-sample-body]")!.style.color = customValues.muted;
+      const sampleButton = sample.querySelector<HTMLElement>("[data-custom-sample-button]")!;
+      sampleButton.style.background = customValues.accent;
+      sampleButton.style.color = contrastRatio(customValues.accent, "#ffffff") >= contrastRatio(customValues.accent, customValues.bg) ? "#ffffff" : customValues.bg;
+      const textRatio = contrastRatio(customValues.text, customValues.bg);
+      const accentRatio = contrastRatio(customValues.accent, customValues.bg);
+      const line = (label: string, ratio: number) => {
+        const warn = ratio < 4.5;
+        return `${label} ${ratio.toFixed(2)}:1${warn ? ` <span class="contrast-warn">${en ? "below 4.5 — hard to read, use at your own risk" : "低于 4.5，阅读吃力，专家自负"}</span>` : ""}`;
+      };
+      customRoot.querySelector<HTMLElement>("[data-custom-contrast]")!.innerHTML =
+        `${line(en ? "Text on background" : "文字对背景", textRatio)}<br>${line(en ? "Accent on background" : "强调对背景", accentRatio)}`;
+    }
+    function dispatchCustom() {
+      document.dispatchEvent(new CustomEvent("aglaia:palette-select", { detail: { id: customActive ? "custom" : null, item: customActive ? customItem() : null } }));
+    }
+    if (customRoot) {
+      const fallback = items.find((item) => item.id === "warm-natural") || items[0];
+      for (const key of CUSTOM_KEYS) customValues[key] = fallback[CUSTOM_FIELDS[key]];
+      const errorLine = customRoot.querySelector<HTMLElement>("[data-custom-error]")!;
+      const useButton = customRoot.querySelector<HTMLButtonElement>("[data-custom-use]")!;
+      for (const key of CUSTOM_KEYS) {
+        const picker = customRoot.querySelector<HTMLInputElement>(`[data-custom-picker="${key}"]`)!;
+        const hexInput = customRoot.querySelector<HTMLInputElement>(`[data-custom-hex="${key}"]`)!;
+        picker.addEventListener("input", () => {
+          customValues[key] = picker.value.toLowerCase();
+          hexInput.value = customValues[key];
+          hexInput.removeAttribute("aria-invalid");
+          errorLine.textContent = ""; useButton.disabled = false;
+          renderCustom(); updateSummary();
+          if (customActive) dispatchCustom();
+        });
+        hexInput.addEventListener("input", () => {
+          const hex = normalizeHex(hexInput.value);
+          if (!hex) {
+            hexInput.setAttribute("aria-invalid", "true");
+            errorLine.textContent = en ? "Invalid hex (use #rrggbb). Not applied." : "hex 格式不对（用 #rrggbb），未入选。";
+            useButton.disabled = true;
+            return;
+          }
+          hexInput.removeAttribute("aria-invalid");
+          errorLine.textContent = ""; useButton.disabled = false;
+          customValues[key] = hex;
+          picker.value = hex;
+          renderCustom(); updateSummary();
+          if (customActive) dispatchCustom();
+        });
+        hexInput.addEventListener("change", () => { hexInput.value = customValues[key]; });
+      }
+      useButton.addEventListener("click", () => {
+        if (customActive) {
+          customActive = false;
+          renderCustom(); updateSummary(); dispatchCustom();
+          return;
+        }
+        selectedId = null;
+        customActive = true;
+        render(); renderCustom(); updateSummary(); dispatchCustom();
+      });
+      syncCustomInputs(); renderCustom();
+    }
     matchMedia("(max-width: 760px)").addEventListener("change", render);
     render(); updateSummary();
   });

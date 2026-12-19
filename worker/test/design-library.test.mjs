@@ -193,3 +193,103 @@ test("专家偏好透传生成：未知 id 400，合法偏好冻结扣费并入�
   assert.equal(ok.status, 202, ok.text);
   assert.equal(env.GENERATION_QUEUE.messages.length, 1);
 });
+
+const CUSTOM = { bg: "#101418", text: "#f2f0ea", muted: "#9aa3ad", accent: "#ff7847", border: "#2a3138" };
+
+test("自选配色：resolve/apply 硬覆盖，非法 hex 与互斥报错，提示词含确切 hex", () => {
+  const resolved = resolvePreferences({ style_id: "continuous-table", custom_palette: CUSTOM });
+  assert.ok(!resolved.error);
+  assert.equal(resolved.palette.custom, true);
+  assert.equal(resolved.palette.background, CUSTOM.bg);
+  const input = applyPreferences({ brand: "测试", style: "minimalism", color: "#000000", palette_id: "minimal-paper" }, resolved);
+  assert.equal(input.palette_id, undefined, "自选时清掉库 palette_id");
+  assert.equal(input.palette.accent, CUSTOM.accent);
+  assert.equal(input.color, CUSTOM.accent);
+  assert.deepEqual(input.preferences.custom_palette, CUSTOM);
+  assert.equal(input.preferences.palette_id, undefined);
+  // #rgb 缩写与大写归一
+  const short = resolvePreferences({ custom_palette: { ...CUSTOM, bg: "#ABC" } });
+  assert.equal(short.palette.background, "#aabbcc");
+  // 非法 / 缺角色 / 互斥
+  assert.ok(resolvePreferences({ custom_palette: { ...CUSTOM, accent: "orange" } }).error);
+  assert.ok(resolvePreferences({ custom_palette: { bg: "#000000" } }).error);
+  assert.ok(resolvePreferences({ palette_id: "warm-natural", custom_palette: CUSTOM }).error, "palette_id 与 custom_palette 互斥");
+  const prompt = generationPrompt({ ...input, industry: "科技", audience: "开发者", language: "中文", need: "官网", page_count: 4 });
+  assert.match(prompt, /用户自选配色/);
+  assert.ok(prompt.includes(CUSTOM.bg) && prompt.includes(CUSTOM.accent), "提示词带自选确切 hex");
+});
+
+test("自选配色透传 brief：三方向全部采用自选 hex", async () => {
+  const env = freshEnv();
+  const owner = await register(env, "tartarusxie@gmail.com");
+  env.DB.users.get(owner.user.id).role = "admin";
+  await enableModel(env, owner.cookie);
+  const user = await register(env, "custom-brief@example.com");
+  let seenPrompt = "";
+  env.LLM_FETCH = async (_url, init) => {
+    seenPrompt = JSON.parse(init.body).messages.map((m) => m.content).join("\n");
+    return modelResponse(BRIEF_JSON);
+  };
+  const res = await call(env, "POST", "/api/studio/briefs", {
+    cookie: user.cookie,
+    json: { brand: "山外山咖啡", description: "社区咖啡馆", preferences: { custom_palette: CUSTOM } },
+  });
+  assert.equal(res.status, 200, res.text);
+  assert.match(seenPrompt, /用户已自选配色/);
+  for (const direction of res.data.directions) {
+    assert.equal(direction.palette_id, "custom");
+    assert.equal(direction.palette.background, CUSTOM.bg);
+    assert.equal(direction.palette.accent, CUSTOM.accent);
+  }
+  const bad = await call(env, "POST", "/api/studio/briefs", {
+    cookie: user.cookie,
+    json: { brand: "x", description: "y", preferences: { custom_palette: { ...CUSTOM, bg: "red" } } },
+  });
+  assert.equal(bad.status, 400, bad.text);
+});
+
+test("自选配色透传生成：合法入队且 input 带 custom_palette，非法/互斥 400", async () => {
+  const env = freshEnv();
+  const owner = await register(env, "tartarusxie@gmail.com");
+  env.DB.users.get(owner.user.id).role = "admin";
+  await enableModel(env, owner.cookie);
+  const user = await register(env, "custom-gen@example.com");
+  const base = {
+    brand: "山外山咖啡", industry: "餐饮/咖啡", audience: "上班族", language: "中文",
+    style: "minimalism", color: CUSTOM.accent, need: "咖啡馆官网", page_count: 4,
+  };
+  const ok = await call(env, "POST", "/api/studio/generations", {
+    cookie: user.cookie,
+    json: { ...base, preferences: { custom_palette: CUSTOM } },
+    headers: { "Idempotency-Key": "custom-palette-ok-1" },
+  });
+  assert.equal(ok.status, 202, ok.text);
+  assert.deepEqual(ok.data.generation.input.preferences.custom_palette, CUSTOM);
+  assert.equal(ok.data.generation.input.palette.background, CUSTOM.bg);
+  assert.equal(ok.data.generation.input.palette_id, undefined);
+  const invalid = await call(env, "POST", "/api/studio/generations", {
+    cookie: user.cookie,
+    json: { ...base, preferences: { custom_palette: { ...CUSTOM, border: "#12345" } } },
+    headers: { "Idempotency-Key": "custom-palette-bad-1" },
+  });
+  assert.equal(invalid.status, 400, invalid.text);
+  const conflict = await call(env, "POST", "/api/studio/generations", {
+    cookie: user.cookie,
+    json: { ...base, preferences: { palette_id: "warm-natural", custom_palette: CUSTOM } },
+    headers: { "Idempotency-Key": "custom-palette-conflict-1" },
+  });
+  assert.equal(conflict.status, 400, conflict.text);
+});
+
+test("MCP generate_website schema 支持 custom_palette", async () => {
+  const env = freshEnv();
+  const res = await call(env, "POST", "/mcp", {
+    json: { jsonrpc: "2.0", id: 1, method: "tools/list" },
+  });
+  assert.equal(res.status, 200, res.text);
+  const tool = res.data.result.tools.find((item) => item.name === "generate_website");
+  assert.ok(tool, "generate_website 在工具列表");
+  const custom = tool.inputSchema.properties.preferences.properties.custom_palette;
+  assert.ok(custom, "preferences 含 custom_palette");
+  assert.deepEqual([...custom.required].sort(), ["accent", "bg", "border", "muted", "text"]);
+});
