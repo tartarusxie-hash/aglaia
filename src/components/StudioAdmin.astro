@@ -22,14 +22,13 @@ const en = lang === "en";
   <form id="queue-settings" class="table-form" novalidate>
     <div class="queue-heading"><span class="table-label">QUEUE / {en ? "LIVE CONTROL" : "实时控制"}</span><h3>{en ? "Generation queue" : "生成队列"}</h3><p>{en ? "The execution layer checks these limits again before every model call. Pausing only stops new submissions; existing previews and downloads remain available." : "每次调用模型前，执行层都会再次检查这些限制。暂停只阻止新提交，已有预览与下载不受影响。"}</p></div>
     <div class="table-field"><label for="queue-concurrency">{en ? "Site-wide concurrency (1–10)" : "全站并发（1–10）"}</label><input id="queue-concurrency" name="concurrency" type="number" min="1" max="10" step="1" required /><small>{en ? "Each user can still run only one task at a time." : "每位用户仍同时只能运行一个任务。"}</small></div>
-    <div class="table-field"><label class="switch-field"><input id="queue-paused" name="paused" type="checkbox" /><span>{en ? "Pause new generation submissions" : "暂停接收新的生成任务"}</span></label><small>{en ? "Tasks already queued continue to run." : "已经入队的任务会继续执行。"}</small></div>
+    <div class="table-field queue-pause"><div><label class="switch-field"><input id="queue-paused" name="paused" type="checkbox" /><span>{en ? "Pause new generation submissions" : "暂停接收新的生成任务"}</span></label><small>{en ? "Tasks already queued continue to run." : "已经入队的任务会继续执行。"}</small></div><div class="admin-actions"><p id="queue-status" class="table-status" role="status" aria-live="polite"></p><button id="queue-save" class="table-button" type="submit">{en ? "Apply queue settings" : "应用队列设置"}</button></div></div>
     <div class="table-field full queue-metrics" aria-label={en ? "Queue telemetry" : "队列运行指标"}>
       <span>{en ? "Queued / running" : "排队 / 运行"}<strong><i data-queue="queued">—</i> / <i data-queue="running">—</i></strong></span>
       <span>{en ? "Average wait" : "平均等待"}<strong data-queue="average_wait_seconds">—</strong></span>
       <span>{en ? "Average generation" : "平均生成"}<strong data-queue="average_generation_seconds">—</strong></span>
       <span>{en ? "429 / timeout / truncation" : "限流 / 超时 / 截断"}<strong><i data-queue="rate_limit_errors">—</i> / <i data-queue="timeout_errors">—</i> / <i data-queue="truncation_errors">—</i></strong></span>
     </div>
-    <div class="admin-actions"><p id="queue-status" class="table-status" role="status" aria-live="polite"></p><button id="queue-save" class="table-button" type="submit">{en ? "Apply queue settings" : "应用队列设置"}</button></div>
   </form>
   <form id="llm-settings" class="table-form" novalidate>
     <div class="table-field">
@@ -79,8 +78,10 @@ const en = lang === "en";
   .queue-heading { grid-column: 1 / -1; padding: 28px 32px 0; }
   .queue-heading h3 { margin: 0; font-size: 26px; font-weight: 500; }
   .queue-heading p { margin: 8px 0 0; color: #586174; font-size: 13px; }
-  .queue-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; padding: 0; background: #17233d; border: 1px solid #17233d; }
-  .queue-metrics > span { display: grid; gap: 10px; padding: 18px; background: #fff; color: #586174; font-size: 12px; }
+  .queue-pause { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-left: 1px solid #17233d; border-right: 0; }
+  .queue-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; }
+  .queue-metrics > span { display: grid; gap: 10px; padding: 20px 32px; color: #586174; font-size: 12px; }
+  .queue-metrics > span + span { border-left: 1px solid #17233d; }
   .queue-metrics strong { color: #111d32; font-size: 18px; font-weight: 500; }
   .queue-metrics i { font-style: normal; }
   .recent-heading { padding: 28px 32px; border-bottom: 1px solid #17233d; }
@@ -91,6 +92,10 @@ const en = lang === "en";
   .run-status.failed { color: #913b32; }
   @media (max-width: 760px) {
     .queue-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .queue-pause { align-items: stretch; flex-direction: column; }
+    .queue-metrics > span { padding: 18px 22px; }
+    .queue-metrics > span:nth-child(3) { border-left: 0; border-top: 1px solid #17233d; }
+    .queue-metrics > span:nth-child(4) { border-top: 1px solid #17233d; }
     .queue-heading { padding: 24px 22px 0; }
     .switch-actions { align-items: stretch; flex-direction: column; }
     .admin-actions { align-items: stretch; flex-direction: column; }
