@@ -1463,7 +1463,7 @@ test("DeepSeek 网页生成：使用官方接口并关闭默认思考，避免�
   assert.equal(created.status, 200, created.text);
   assert.equal(observed.url, "https://api.deepseek.com/chat/completions");
   assert.equal(observed.payload.model, "deepseek-flash");
-  assert.equal(observed.payload.max_tokens, 16_000);
+  assert.equal(observed.payload.max_tokens, 48_000); // 默认 4 页：16k + 8k×4，多页输出放宽
   assert.deepEqual(observed.payload.thinking, { type: "disabled" });
   assert.ok(!created.text.includes("deepseek-server-only"));
 });
