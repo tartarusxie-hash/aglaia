@@ -35,7 +35,7 @@ const en = lang === "en";
       <label for="llm-provider">{en ? "Model provider" : "模型服务商"}</label>
       <select id="llm-provider" name="provider" required></select>
     </div>
-    <div class="table-field">
+    <div class="table-field field-right">
       <label for="llm-base">{en ? "Server endpoint" : "服务端接口"}</label>
       <input id="llm-base" type="text" readonly aria-readonly="true" />
     </div>
@@ -45,7 +45,7 @@ const en = lang === "en";
       <datalist id="llm-model-options"></datalist>
       <small>{en ? "DeepSeek website generation uses non-thinking mode to reserve the output budget for HTML." : "DeepSeek 网页生成使用非思考模式，将输出额度留给完整 HTML。"}</small>
     </div>
-    <div class="table-field">
+    <div class="table-field field-right">
       <label for="llm-key">{en ? "API Key (write only)" : "API Key（只写不读）"}</label>
       <input id="llm-key" name="api_key" type="password" maxlength="300" autocomplete="new-password" placeholder={en ? "Leave blank to keep the saved key" : "留空则保留已保存密钥"} />
       <small id="llm-key-state">{en ? "Checking key status…" : "正在检查密钥状态…"}</small>
@@ -78,6 +78,8 @@ const en = lang === "en";
   .queue-heading { grid-column: 1 / -1; padding: 28px 32px; border-bottom: 1px solid #17233d; }
   .queue-heading h3 { margin: 0; font-size: 26px; font-weight: 500; }
   .queue-heading p { margin: 8px 0 0; color: #586174; font-size: 13px; }
+  #queue-settings .table-field, #llm-settings .table-field { border-right: 0; }
+  .field-right { border-left: 1px solid #17233d; }
   .queue-pause { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-left: 1px solid #17233d; border-right: 0; }
   .queue-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; }
   .queue-metrics > span { display: grid; gap: 10px; margin: 0; padding: 20px 32px; color: #586174; font-size: 12px; }
