@@ -50,7 +50,8 @@ const SECURITY_HEADERS = {
 function withSecurityHeaders(response) {
   const secured = new Response(response.body, response);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
-    if ((name === "Content-Security-Policy" || name === "X-Frame-Options") && response.headers.has(name)) continue; // 预览页自带 SAMEORIGIN，不得被全局 DENY 覆盖
+    if (name === "Content-Security-Policy" && response.headers.has(name)) continue;
+    if (name === "X-Frame-Options" && response.headers.has("Content-Security-Policy")) continue; // 预览页靠 CSP frame-ancestors 管嵌入；沙箱 iframe 源不透明，XFO SAMEORIGIN/DENY 都会误杀
     secured.headers.set(name, value);
   }
   return secured;

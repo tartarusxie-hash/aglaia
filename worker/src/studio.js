@@ -374,7 +374,6 @@ export function createStudioHandlers({ json, err, readJsonBody, clientIp }) {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "public, no-store, no-transform",
         "X-Content-Type-Options": "nosniff",
-        "X-Frame-Options": "SAMEORIGIN",
         "Referrer-Policy": "no-referrer",
         "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline' 'self'; img-src data: blob: https:; font-src data:; connect-src 'none'; object-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
       },

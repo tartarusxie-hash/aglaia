@@ -1634,7 +1634,7 @@ test("预览文档：独立 HTML 地址允许同站嵌入并保留权限隔离",
   assert.equal(preview.headers.get("Content-Type"), "text/html; charset=utf-8");
   assert.match(preview.headers.get("Cache-Control") || "", /no-store/);
   assert.match(preview.headers.get("Cache-Control") || "", /no-transform/, "私有预览不得被 Cloudflare 注入统计脚本");
-  assert.equal(preview.headers.get("X-Frame-Options"), "SAMEORIGIN");
+  assert.equal(preview.headers.get("X-Frame-Options"), null); // 沙箱 iframe 源不透明，嵌入只靠 CSP frame-ancestors
   const csp = preview.headers.get("Content-Security-Policy") || "";
   assert.match(csp, /frame-ancestors 'self'/);
   assert.match(csp, /script-src 'unsafe-inline' 'self'/, "允许 Cloudflare 同源邮件解码脚本，不开放第三方脚本");
