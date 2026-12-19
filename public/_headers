@@ -9,6 +9,8 @@
 
 /api/*
   Cache-Control: no-store
+  ! X-Frame-Options
+  ! Content-Security-Policy
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
