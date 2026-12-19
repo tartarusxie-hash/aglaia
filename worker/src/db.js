@@ -60,6 +60,14 @@ const STUDIO_QUEUE_COLUMNS = [
   ["updated_at", "INTEGER"],
 ];
 
+async function ensureUserColumns(db) {
+  const { results } = await db.prepare("PRAGMA table_info(users)").all();
+  const existing = new Set((results || []).map((column) => column.name));
+  if (!existing.has("email_verified_at")) {
+    await db.prepare("ALTER TABLE users ADD COLUMN email_verified_at INTEGER").run();
+  }
+}
+
 async function ensureStudioQueueMigration(db) {
   const { results } = await db.prepare("PRAGMA table_info(generation_runs)").all();
   const existing = new Set((results || []).map((column) => column.name));
@@ -84,6 +92,7 @@ export async function ensureDb(env) {
         await env.DB.prepare(stmt).run();
       }
       await ensureStudioQueueMigration(env.DB);
+      await ensureUserColumns(env.DB);
       const now = Math.floor(Date.now() / 1000);
       await env.DB.prepare(OFFICIAL_SEED_SQL)
         .bind(
@@ -129,6 +138,7 @@ export function publicUser(row) {
     avatar_url: avatarUrl,
     bio: row.bio || "",
     role: row.role,
+    email_verified: Boolean(row.email_verified_at),
     created_at: new Date(row.created_at * 1000).toISOString(),
   };
 }

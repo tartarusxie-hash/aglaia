@@ -28,6 +28,7 @@ import { createStudioHandlers } from "./studio.js";
 import { executeGeneration } from "./studio-generation.js";
 import { serveStudioAsset } from "./studio-assets.js";
 import { handleMcp } from "./mcp.js";
+import { handlePasswordReset, handlePasswordResetRequest, handleVerify, handleVerifyRequest, sendVerificationEmail } from "./email-auth.js";
 
 const handleStudio = createStudioHandlers({ json, err, readJsonBody, clientIp });
 
@@ -137,7 +138,7 @@ async function getSessionUser(request, env) {
     return null;
   }
   const row = await env.DB.prepare(
-    "SELECT id, nickname, email, avatar_type, avatar_preset_id, avatar_url, bio, role, created_at FROM users WHERE id = ?",
+    "SELECT id, nickname, email, avatar_type, avatar_preset_id, avatar_url, bio, role, email_verified_at, created_at FROM users WHERE id = ?",
   )
     .bind(session.user_id)
     .first();
@@ -147,7 +148,7 @@ async function getSessionUser(request, env) {
 
 async function fetchUserById(env, userId) {
   const row = await env.DB.prepare(
-    "SELECT id, nickname, email, avatar_type, avatar_preset_id, avatar_url, bio, role, created_at FROM users WHERE id = ?",
+    "SELECT id, nickname, email, avatar_type, avatar_preset_id, avatar_url, bio, role, email_verified_at, created_at FROM users WHERE id = ?",
   )
     .bind(userId)
     .first();
@@ -281,6 +282,7 @@ async function handleRegister(request, env) {
     .run();
   const token = await createSession(env, userId);
   const user = await fetchUserById(env, userId);
+  try { await sendVerificationEmail(env, user); } catch { /* 邮件未配置或发送失败不阻塞注册 */ }
   return json({ user }, 201, { "Set-Cookie": sessionSetCookie(token) });
 }
 
@@ -299,7 +301,7 @@ async function handleLogin(request, env) {
     return badCredentials();
   }
   const row = await env.DB.prepare(
-    "SELECT id, nickname, email, password_hash, avatar_type, avatar_preset_id, avatar_url, bio, role, created_at FROM users WHERE email = ?",
+    "SELECT id, nickname, email, password_hash, avatar_type, avatar_preset_id, avatar_url, bio, role, email_verified_at, created_at FROM users WHERE email = ?",
   )
     .bind(email)
     .first();
@@ -544,6 +546,15 @@ export default {
         if (!session) return err("unauthorized", "未登录", 401);
         return json({ user: session.user });
       }
+      if (path === "/api/auth/verify" && request.method === "GET") {
+        return handleVerify(env, url);
+      }
+      if (path === "/api/auth/password-reset-request" && request.method === "POST") {
+        return handlePasswordResetRequest(request, env, readJsonBody, validEmail, rateLimited, clientIp);
+      }
+      if (path === "/api/auth/password-reset" && request.method === "POST") {
+        return handlePasswordReset(request, env, readJsonBody, validPassword);
+      }
 
       if (path === "/api/studio/internal/executions" && request.method === "POST") {
         return handleInternalExecution(request, env);
@@ -562,6 +573,7 @@ export default {
         (path === "/api/account/avatar" && request.method === "POST") ||
         (path === "/api/account/password" && request.method === "POST") ||
         (path === "/api/account/export" && request.method === "GET") ||
+        (path === "/api/auth/verify-request" && request.method === "POST") ||
         (path === "/api/account/delete" && request.method === "POST") ||
         path.startsWith("/api/studio/") ||
         (path === "/api/admin/users" && request.method === "GET");
@@ -572,6 +584,7 @@ export default {
         if (path === "/api/account/avatar") return handleAvatar(request, env, session);
         if (path === "/api/account/password") return handlePassword(request, env, session);
         if (path === "/api/account/export") return handleAccountExport(env, session);
+        if (path === "/api/auth/verify-request") return handleVerifyRequest(env, session);
         if (path === "/api/account/delete") {
           const response = await handleAccountDelete(request, env, session);
           if (response.status === 200) response.headers.set("Set-Cookie", sessionClearCookie());

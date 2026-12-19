@@ -10,6 +10,7 @@ export interface User {
   avatar_url: string;
   bio: string;
   role: string;
+  email_verified?: boolean;
   created_at: string;
 }
 
@@ -125,3 +126,9 @@ export function formatDate(iso: string, lang: "zh" | "en"): string {
 export function notifyAuthChanged() {
   window.dispatchEvent(new CustomEvent("aglaia:auth-changed"));
 }
+
+export const requestVerification = () => request<{ ok: boolean }>("/api/auth/verify-request", json({}));
+export const requestPasswordReset = (email: string) =>
+  request<{ ok: boolean }>("/api/auth/password-reset-request", json({ email }));
+export const resetPassword = (token: string, password: string) =>
+  request<{ ok: boolean }>("/api/auth/password-reset", json({ token, password }));

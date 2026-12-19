@@ -108,7 +108,7 @@ test("迁移 SQL 文件与 worker 内联的 SQL 一致", () => {
   assert.equal(MIGRATION_SQL, fileSql);
 });
 
-test("迁移拆分：基础 39 条 DDL 保持完整，队列新增 14 条可重复 DDL", async () => {
+test("迁移拆分：基础 39 条 DDL 保持完整，队列新增 16 条可重复 DDL", async () => {
   const stmts = splitMigrationStatements(MIGRATION_SQL);
   assert.equal(stmts.length, 39);
   assert.ok(stmts.every((s) => !s.includes("--")), "拆出的语句里不得残留注释");
@@ -120,7 +120,7 @@ test("迁移拆分：基础 39 条 DDL 保持完整，队列新增 14 条可重�
   const env = freshEnv();
   const res = await register(env);
   assert.equal(res.status, 201);
-  assert.equal(env.DB.ddlCalls.length, 53);
+  assert.equal(env.DB.ddlCalls.length, 55);
   assert.equal(env.DB.ddlCalls.slice(0, 39).length, 39);
   assert.equal(env.DB.execCalls.length, 0);
 });
@@ -1994,4 +1994,42 @@ test("MCP 匿名限流按 IP 隔离且不影响其他地址", async () => {
   assert.equal(limited.status, 429);
   const other = await mcpCall(env, "tools/list", {}, { ip: "10.250.1.10" });
   assert.equal(other.status, 200, other.text);
+});
+
+test("邮箱验证与密码找回：令牌单次有效，重置后旧会话吊销", async () => {
+  const env = freshEnv();
+  const sent = [];
+  env.RESEND_API_KEY = "test-key";
+  env.EMAIL_FETCH = async (url, init) => {
+    sent.push(JSON.parse(init.body));
+    return new Response("{}", { status: 200 });
+  };
+  const registered = await register(env, { email: "verify@example.com" });
+  assert.equal(registered.status, 201);
+  assert.equal(registered.data.user.email_verified, false);
+  const verifyMail = sent.find((mail) => mail.subject.includes("验证"));
+  assert.ok(verifyMail, "注册后应发送验证邮件");
+  const verifyToken = verifyMail.text.match(/token=([a-f0-9]{64})/)[1];
+  const verified = await call(env, "GET", `/api/auth/verify?token=${verifyToken}`);
+  assert.equal(verified.status, 302);
+  assert.ok((verified.headers.get("location") || "").includes("verified=1"));
+  const me = await call(env, "GET", "/api/auth/me", { cookie: cookieOf(registered) });
+  assert.equal(me.data.user.email_verified, true);
+  // 令牌复用失效
+  const reused = await call(env, "GET", `/api/auth/verify?token=${verifyToken}`);
+  assert.ok((reused.headers.get("location") || "").includes("verified=0"));
+
+  const resetReq = await call(env, "POST", "/api/auth/password-reset-request", { json: { email: "verify@example.com" } });
+  assert.equal(resetReq.status, 200);
+  const resetMail = sent.find((mail) => mail.subject.includes("重置"));
+  const resetToken = resetMail.text.match(/reset_token=([a-f0-9]{64})/)[1];
+  const reset = await call(env, "POST", "/api/auth/password-reset", { json: { token: resetToken, password: "newpassword456" } });
+  assert.equal(reset.status, 200);
+  const meAfter = await call(env, "GET", "/api/auth/me", { cookie: cookieOf(registered) });
+  assert.equal(meAfter.status, 401, "重置后旧会话应被吊销");
+  const login = await call(env, "POST", "/api/auth/login", { json: { email: "verify@example.com", password: "newpassword456" } });
+  assert.equal(login.status, 200);
+  // 未注册邮箱申请找回也返回 ok，不泄露
+  const ghost = await call(env, "POST", "/api/auth/password-reset-request", { json: { email: "ghost@example.com" } });
+  assert.equal(ghost.status, 200);
 });

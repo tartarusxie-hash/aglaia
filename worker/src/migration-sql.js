@@ -258,4 +258,16 @@ CREATE TABLE IF NOT EXISTS model_usage (
 CREATE INDEX IF NOT EXISTS idx_model_usage_kind ON model_usage (kind, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_model_usage_generation ON model_usage (generation_id);
 CREATE INDEX IF NOT EXISTS idx_model_usage_user ON model_usage (user_id, created_at DESC);
+
+-- 邮箱验证与密码找回令牌（只存哈希）
+CREATE TABLE IF NOT EXISTS auth_tokens (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('verify', 'reset')),
+  token_hash TEXT NOT NULL,
+  expires_at INTEGER NOT NULL,
+  used_at INTEGER,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_auth_tokens_hash ON auth_tokens (token_hash);
 `;

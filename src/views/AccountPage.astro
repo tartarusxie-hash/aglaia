@@ -22,6 +22,17 @@ const en = lang === "en";
             <label>{en ? "Email" : "邮箱"}<input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" /></label>
             <label>{en ? "Password" : "密码"}<input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required /></label>
             <button class="table-button" type="submit">{en ? "Log in" : "登录"}</button>
+            <p class="auth-alt"><button id="forgot-link" type="button" class="text-link">{en ? "Forgot password?" : "忘记密码？"}</button></p>
+          </form>
+          <form id="form-forgot" class="auth-form" novalidate hidden>
+            <label>{en ? "Account email" : "账号邮箱"}<input id="forgot-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" /></label>
+            <button class="table-button" type="submit">{en ? "Send reset link" : "发送重置链接"}</button>
+            <p class="auth-alt"><button id="forgot-back" type="button" class="text-link">{en ? "Back to log in" : "返回登录"}</button></p>
+          </form>
+          <form id="form-reset" class="auth-form" novalidate hidden>
+            <label>{en ? "New password" : "新密码"}<input id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required /><small>{en ? "8–128 characters." : "8–128 位。"}</small></label>
+            <label>{en ? "Confirm new password" : "确认新密码"}<input id="reset-password-confirm" name="password_confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required /></label>
+            <button class="table-button" type="submit">{en ? "Set new password" : "设置新密码"}</button>
           </form>
           <form id="form-register" class="auth-form" novalidate hidden>
             <label>{en ? "Nickname" : "昵称"}<input id="reg-nickname" name="nickname" type="text" autocomplete="nickname" maxlength="20" required /></label>
@@ -36,7 +47,7 @@ const en = lang === "en";
 
     <section id="account-profile" class="continuous-table" hidden aria-label={en ? "Account details" : "账号详情"}>
       <div class="table-row">
-        <div class="table-cell"><span class="table-label">{en ? "SIGNED IN" : "已登录"}</span><h2 id="profile-nickname"></h2><p id="profile-email"></p></div>
+        <div class="table-cell"><span class="table-label">{en ? "SIGNED IN" : "已登录"}</span><h2 id="profile-nickname"></h2><p id="profile-email"></p><p id="profile-verified" class="data-status" hidden></p><div class="table-actions" id="verify-actions" hidden><button id="verify-resend" class="table-button secondary" type="button">{en ? "Resend verification email" : "重发验证邮件"}</button></div></div>
         <div class="table-cell"><p>{en ? "Your workspace uses the same account session. Model calls are recorded only after a real request is submitted." : "工作台使用同一个账号会话。只有提交真实生成请求后，才会记录模型调用。"}</p><div class="table-actions"><a class="table-button" href={lp(lang, "/pick")}>{en ? "Open workspace" : "进入工作台"}<span aria-hidden="true">→</span></a><button id="profile-logout" class="table-button secondary" type="button">{en ? "Log out" : "退出登录"}</button></div></div>
       </div>
       <div class="access-grid">
@@ -84,6 +95,8 @@ const en = lang === "en";
     .connect-link { display: flex; min-height: 64px; border-bottom: 1px solid #17233d; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 32px; color: #17233d; font-size: 14px; font-weight: 500; text-decoration: none; }
     .connect-link:hover { background: #17233d; color: #fff; }
     .data-status { margin: 12px 0 0; color: #586174; font-size: 13px; }
+    .auth-alt { margin: 16px 0 0; }
+    .text-link { padding: 0; border: 0; background: transparent; color: #06786c; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .table-button.danger { border-color: #a44a3f; background: transparent; color: #823c34; }
     .table-button.danger:hover, .table-button.danger:focus-visible { background: #a44a3f; color: #fff; }
     .auth-form label.delete-confirm { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; cursor: pointer; font-size: 13px; line-height: 1.6; }
@@ -96,7 +109,7 @@ const en = lang === "en";
     }
   </style>
   <script>
-    import { ApiError, getMe, login, register, logout, exportAccount, deleteAccount, type User } from "../lib/account-client";
+    import { ApiError, getMe, login, register, logout, exportAccount, deleteAccount, requestVerification, requestPasswordReset, resetPassword, type User } from "../lib/account-client";
     const en = document.documentElement.lang === "en";
     const $ = (id: string) => document.getElementById(id)!;
     const loading = $("account-loading"); const auth = $("account-auth"); const profile = $("account-profile"); const alert = $("auth-alert");
@@ -104,7 +117,13 @@ const en = lang === "en";
     const loginTab = $("tab-login") as HTMLButtonElement; const registerTab = $("tab-register") as HTMLButtonElement;
     function showAlert(message: string) { alert.textContent = message; alert.hidden = !message; }
     function showAuth() { loading.hidden = true; profile.hidden = true; auth.hidden = false; }
-    function showProfile(user: User) { $("profile-nickname").textContent = user.nickname; $("profile-email").textContent = user.email; loading.hidden = true; auth.hidden = true; profile.hidden = false; }
+    function showProfile(user: User) {
+      $("profile-nickname").textContent = user.nickname; $("profile-email").textContent = user.email;
+      const verified = $("profile-verified"); const actions = $("verify-actions");
+      if (user.email_verified) { verified.textContent = en ? "Email verified." : "邮箱已验证。"; verified.hidden = false; actions.hidden = true; }
+      else { verified.textContent = en ? "Email not verified yet." : "邮箱尚未验证。"; verified.hidden = false; actions.hidden = false; }
+      loading.hidden = true; auth.hidden = true; profile.hidden = false;
+    }
     function switchTab(registerMode: boolean) {
       loginTab.setAttribute("aria-selected", String(!registerMode)); registerTab.setAttribute("aria-selected", String(registerMode));
       loginForm.hidden = registerMode; registerForm.hidden = !registerMode; showAlert("");
@@ -166,6 +185,42 @@ const en = lang === "en";
         status.hidden = false; button.disabled = false;
       }
     });
-    getMe().then(showProfile).catch(() => showAuth());
+    $("verify-resend").addEventListener("click", async () => {
+      const button = $("verify-resend") as HTMLButtonElement; button.disabled = true;
+      try { await requestVerification(); $("profile-verified").textContent = en ? "Verification email sent. Check your inbox." : "验证邮件已发送，请查收邮箱。"; }
+      catch { $("profile-verified").textContent = en ? "Could not send. Please try again later." : "发送失败，请稍后再试。"; }
+      finally { button.disabled = false; }
+    });
+    const forgotForm = $("form-forgot") as HTMLFormElement; const resetForm = $("form-reset") as HTMLFormElement;
+    $("forgot-link").addEventListener("click", () => { loginForm.hidden = true; registerForm.hidden = true; resetForm.hidden = true; forgotForm.hidden = false; showAlert(""); });
+    $("forgot-back").addEventListener("click", () => { forgotForm.hidden = true; switchTab(false); });
+    forgotForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = ($("forgot-email") as HTMLInputElement).value.trim();
+      if (!validEmail(email)) { showAlert(en ? "Enter a valid email." : "请输入有效邮箱。"); return; }
+      const button = forgotForm.querySelector("button[type=submit]") as HTMLButtonElement; button.disabled = true;
+      try { await requestPasswordReset(email); showAlert(en ? "If this email has an account, a reset link is on its way." : "如果该邮箱已注册，重置链接已发送。"); }
+      catch { showAlert(en ? "Email service is unavailable. Please try again later." : "邮件服务暂不可用，请稍后再试。"); }
+      finally { button.disabled = false; }
+    });
+    const resetToken = new URLSearchParams(location.search).get("reset_token");
+    resetForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const password = ($("reset-password") as HTMLInputElement).value;
+      const confirm = ($("reset-password-confirm") as HTMLInputElement).value;
+      if (password.length < 8 || password.length > 128) { showAlert(en ? "Password must be 8–128 characters." : "密码需为 8–128 位。"); return; }
+      if (password !== confirm) { showAlert(en ? "The passwords do not match." : "两次输入的密码不一致。"); return; }
+      const button = resetForm.querySelector("button[type=submit]") as HTMLButtonElement; button.disabled = true;
+      try {
+        await resetPassword(resetToken || "", password);
+        history.replaceState(null, "", location.pathname);
+        resetForm.hidden = true; switchTab(false);
+        showAlert(en ? "Password updated. Log in with your new password." : "密码已更新，请用新密码登录。");
+      } catch { showAlert(en ? "This link has expired. Request a new reset link." : "链接已失效，请重新申请找回密码。"); }
+      finally { button.disabled = false; }
+    });
+    const verifiedParam = new URLSearchParams(location.search).get("verified");
+    if (resetToken) { loading.hidden = true; profile.hidden = true; auth.hidden = false; loginForm.hidden = true; registerForm.hidden = true; forgotForm.hidden = true; resetForm.hidden = false; }
+    else getMe().then((user) => { showProfile(user); if (verifiedParam === "1") $("profile-verified").textContent = en ? "Email verified." : "邮箱验证成功。"; }).catch(() => { showAuth(); if (verifiedParam === "0") showAlert(en ? "This verification link has expired. Log in and resend it." : "验证链接已失效，请登录后重发。"); });
   </script>
 </Base>

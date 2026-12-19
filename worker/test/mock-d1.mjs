@@ -39,6 +39,8 @@ export class MockD1 {
     this.draftAssets = new Map(); // `${draft_id}:${asset_id}` -> row
     this.generationDownloads = new Map();
     this.modelUsage = new Map();
+    this.authTokens = new Map();
+    this.userColumns = new Set(["id", "nickname", "email", "password_hash", "avatar_type", "avatar_preset_id", "avatar_url", "bio", "role", "created_at"]);
     this.schemaMigrations = new Map();
     this.generationRunColumns = new Set(["id", "user_id", "status", "input_json", "html", "model", "prompt_tokens", "completion_tokens", "error_message", "created_at", "completed_at"]);
     this.execCalls = [];
@@ -119,6 +121,19 @@ export class MockD1 {
     }
     if (q.startsWith("select id, nickname, email, avatar_type") && q.includes("where id = ?")) {
       return this._userById(p[0]);
+    }
+    if (q.startsWith("select id, user_id, expires_at, used_at from auth_tokens where token_hash = ? and kind = ?")) {
+      const row = [...this.authTokens.values()].find((r) => r.token_hash === p[0] && r.kind === p[1]);
+      return row ? { ...row } : null;
+    }
+    if (q.startsWith("select id, nickname, email, email_verified_at from users where id = ?")) {
+      const row = this.users.get(p[0]);
+      return row ? { id: row.id, nickname: row.nickname, email: row.email, email_verified_at: row.email_verified_at || null } : null;
+    }
+    if (q.startsWith("select id, nickname, email from users where email = ?")) {
+      const id = this.usersByEmail.get(p[0]);
+      const row = id ? this.users.get(id) : null;
+      return row ? { id: row.id, nickname: row.nickname, email: row.email } : null;
     }
     if (q.startsWith("select nickname, bio from users where id = ?")) {
       const u = this._userById(p[0]);
@@ -347,6 +362,9 @@ export class MockD1 {
     if (q.startsWith("select r2_key, preview_key, text_key from studio_assets where user_id = ?")) {
       return [...this.studioAssets.values()].filter((row) => row.user_id === p[0]).map((row) => ({ r2_key: row.r2_key, preview_key: row.preview_key, text_key: row.text_key }));
     }
+    if (q.startsWith("pragma table_info(users)")) {
+      return [...this.userColumns].map((name) => ({ name }));
+    }
     if (q.startsWith("pragma table_info(generation_runs)")) {
       return [...this.generationRunColumns].map((name) => ({ name }));
     }
@@ -488,6 +506,39 @@ export class MockD1 {
   }
 
   _run(q, p) {
+    if (q.startsWith("alter table users add column ")) {
+      const match = q.match(/^alter table users add column ([a-z_]+)/);
+      if (!match) throw new Error(`Unsupported ALTER: ${q}`);
+      if (this.userColumns.has(match[1])) throw new Error(`duplicate column: ${match[1]}`);
+      this.userColumns.add(match[1]);
+      this.alterCalls.push(q);
+      return { success: true, meta: { changes: 0 } };
+    }
+    if (q.startsWith("insert into auth_tokens")) {
+      const [id, userId, kind, tokenHash, expiresAt, createdAt] = p;
+      this.authTokens.set(id, { id, user_id: userId, kind, token_hash: tokenHash, expires_at: expiresAt, used_at: null, created_at: createdAt });
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (q.startsWith("delete from auth_tokens where user_id = ? and kind = ?")) {
+      let changes = 0;
+      for (const [key, row] of this.authTokens) if (row.user_id === p[0] && row.kind === p[1] && !row.used_at) { this.authTokens.delete(key); changes++; }
+      return { success: true, meta: { changes } };
+    }
+    if (q.startsWith("update auth_tokens set used_at = ? where id = ?")) {
+      const row = this.authTokens.get(p[1]);
+      if (row) row.used_at = p[0];
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update users set email_verified_at = ? where id = ?")) {
+      const row = this.users.get(p[1]);
+      if (row) row.email_verified_at = p[0];
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
+    if (q.startsWith("update users set password_hash = ? where id = ?")) {
+      const row = this.users.get(p[1]);
+      if (row) row.password_hash = p[0];
+      return { success: true, meta: { changes: row ? 1 : 0 } };
+    }
     if (q.startsWith("alter table generation_runs add column ")) {
       const match = q.match(/^alter table generation_runs add column ([a-z_]+)/);
       if (!match) throw new Error(`Unsupported ALTER: ${q}`);
